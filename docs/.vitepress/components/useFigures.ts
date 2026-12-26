@@ -2,12 +2,44 @@ import { nextTick, onBeforeUnmount, onMounted, shallowRef, watch, type Ref } fro
 import { useData } from 'vitepress'
 import { useEventListener } from '@vueuse/core'
 
+// 跳转到长笔记的锚点时，前面的异步演示可能还没有占据高度。
+// 等这些组件首次出现后校正一次。用户已经开始操作或正在从历史记录恢复时不抢滚动位置。
+function keepAnchor(target: HTMLElement, labs: HTMLElement[]) {
+  const preceding = labs.filter(el => el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)
+  if (!preceding.length || history.state?.scrollPosition) return
+  const controller = new AbortController()
+  const { signal } = controller
+  const url = location.href
+  const observer = new MutationObserver(() => {
+    if (!preceding.every(el => el.querySelector('.figure-lab'))) return
+    observer.disconnect()
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!signal.aborted && url === location.href && target.isConnected) {
+        target.scrollIntoView({ block: 'start', behavior: 'instant' })
+      }
+      stop()
+    }))
+  })
+  const timeout = window.setTimeout(stop, 10000)
+  function stop() {
+    window.clearTimeout(timeout)
+    observer.disconnect()
+    controller.abort()
+  }
+  for (const event of ['keydown', 'pointerdown', 'touchstart', 'wheel', 'popstate', 'hashchange']) {
+    window.addEventListener(event, stop, { once: true, passive: true, signal })
+  }
+  for (const el of preceding) observer.observe(el, { childList: true, subtree: true })
+  return stop
+}
+
 // 用一组事件监听管理整篇长笔记。翻页、切换演示或隐藏窗口时停止计时。
 export function useFigures(article: Ref<HTMLElement | undefined>) {
   const { page } = useData()
   const labs = shallowRef<HTMLElement[]>([])
   let active: HTMLElement | undefined
   let timer: number | undefined
+  let stopAnchor: (() => void) | undefined
 
   function pause() {
     if (timer !== undefined) window.clearInterval(timer)
@@ -53,12 +85,18 @@ export function useFigures(article: Ref<HTMLElement | undefined>) {
 
   async function setup() {
     pause()
+    stopAnchor?.()
     labs.value = []
     await nextTick()
     const root = article.value
     if (!root) return
     root.classList.add('figures-ready')
     labs.value = [...root.querySelectorAll<HTMLElement>('.note-figure [data-lab]')]
+    if (!location.hash || !labs.value.length) return
+    let id: string
+    try { id = decodeURIComponent(location.hash.slice(1)) } catch { return }
+    const target = document.getElementById(id)
+    if (target && root.contains(target)) stopAnchor = keepAnchor(target, labs.value)
   }
 
   useEventListener(article, 'click', control)
@@ -69,6 +107,7 @@ export function useFigures(article: Ref<HTMLElement | undefined>) {
   watch(() => page.value.relativePath, setup, { flush: 'post' })
   onBeforeUnmount(() => {
     pause()
+    stopAnchor?.()
     document.removeEventListener('visibilitychange', pause)
   })
   return labs

@@ -22,6 +22,19 @@ export default defineConfig({
   // 大型代码笔记只在访问时下载，避免侧栏出现时同时预取几十篇。
   router: { prefetchLinks: false },
   ignoreDeadLinks: false,
+  vite: {
+    plugins: [{
+      // VitePress 1.6.4 在页面卸载后仍可能执行最后一次滚动回调。
+      // 仅保护默认主题的目录标记，升级 VitePress 后可移除。
+      name: 'guard-unmounted-outline',
+      enforce: 'pre',
+      transform(code, id) {
+        if (!id.endsWith('/vitepress/dist/client/theme-default/composables/outline.js')) return
+        return code.replace('function activateLink(hash) {',
+          'function activateLink(hash) { if (!container.value || !marker.value) return;')
+      },
+    }],
+  },
 
   head: [
     ['link', { rel: 'icon', type: 'image/webp', href: '/avatar.webp' }],
@@ -108,9 +121,10 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       {
-        text: '学习笔记', activeMatch: '^/notes/',
+        text: '学习笔记', activeMatch: '^/(notes|labs)/',
         items: [
           { text: '全部笔记', link: '/notes/' },
+          { text: '互动演示', link: '/labs/' },
           ...notes.map(({ name }) => ({ text: name, link: `/notes/${name}/` }))
         ],
       },

@@ -100,6 +100,21 @@ test('笔记图解按原图内容匹配，输出可读正文且不下载图片',
   assert.doesNotMatch(future, /<script>|<img/)
 })
 
+test('互动目录忽略代码里的图片，重复插入同一演示时只生成一个定位锚点', async () => {
+  const { listLabs, renderFigure } = await import('../docs/.vitepress/lib/figures.ts')
+  const { default: MarkdownIt } = await import('markdown-it')
+  const md = new MarkdownIt()
+  const src = '/Draven_Note_Images/Pasted%20image%2020260526164910.png'
+  const example = '![工作台](' + src + ')'
+  const labs = listLabs(md, ['~~~md', example, '~~~', '', example].join('\n'))
+  assert.deepEqual(labs.map(x => x.lab), ['workspace'])
+  const anchors = new Set()
+  const output = [1, 2].map(() => renderFigure(md, src, '工作台', false, anchors)).join('')
+  assert.equal(output.match(/id="lab-workspace"/g)?.length, 1)
+  assert.equal(output.match(/data-lab="workspace"/g)?.length, 2)
+  assert.equal(output.match(/class="note-illustration"/g)?.length, 2)
+})
+
 test('Python 切片区分省略的终点、负下标与方向，越界时按序列长度截取', async () => {
   const { sliceIndexes } = await import('../docs/.vitepress/lib/slice.ts')
   assert.deepEqual(sliceIndexes(8, 1, 7, 2), [1, 3, 5])

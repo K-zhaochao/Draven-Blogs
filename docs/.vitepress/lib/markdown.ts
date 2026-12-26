@@ -12,7 +12,7 @@ export function configureMarkdown(md: MarkdownIt) {
     const token = tokens[index]
     const source = token.attrGet('src') || ''
     if (token.meta?.linkedFigure) return `<span v-pre>${md.utils.escapeHtml(token.meta.caption)}</span>`
-    if (token.meta?.figure) return renderFigure(md, source, token.meta.caption, token.meta.compact)
+    if (token.meta?.figure) return renderFigure(md, source, token.meta.caption, token.meta.compact, env.labAnchors ??= new Set())
     const image = renderImage(tokens, index, options, env, self)
     if (!token.meta?.zoom) return image
     const url = md.utils.escapeHtml(source)

@@ -5,6 +5,11 @@ import { RotateCcw } from 'lucide-vue-next'
 defineProps<{ kind?: string }>()
 
 const TreeLab = defineAsyncComponent(() => import('./labs/TreeLab.vue'))
+const JavaBasicsLab = defineAsyncComponent(() => import('./labs/JavaBasicsLab.vue'))
+const BackendLab = defineAsyncComponent(() => import('./labs/BackendLab.vue'))
+const SetLab = defineAsyncComponent(() => import('./labs/SetLab.vue'))
+const RebuildLab = defineAsyncComponent(() => import('./labs/RebuildLab.vue'))
+const WorkspaceLab = defineAsyncComponent(() => import('./labs/WorkspaceLab.vue'))
 const ConcurrentLab = defineAsyncComponent(() => import('./labs/ConcurrentLab.vue'))
 const SqlLab = defineAsyncComponent(() => import('./labs/SqlLab.vue'))
 const WebLab = defineAsyncComponent(() => import('./labs/WebLab.vue'))
@@ -86,6 +91,11 @@ const bits = computed(() => {
     <small>试试先放 10 个，再加 1 个。重置后，比较一次加入 100 个时的容量。</small>
   </div>
   <TreeLab v-else-if="kind === 'rotation' || kind === 'traversal'" :rotation="kind === 'rotation'" />
+  <JavaBasicsLab v-else-if="kind === 'logic' || kind === 'loop' || kind === 'rows'" :kind="kind" />
+  <BackendLab v-else-if="kind === 'maven' || kind === 'propagation' || kind === 'conditions'" :kind="kind" />
+  <SetLab v-else-if="kind === 'sets'" />
+  <RebuildLab v-else-if="kind === 'rebuild'" />
+  <WorkspaceLab v-else-if="kind === 'workspace'" />
   <ConcurrentLab v-else-if="kind === 'cas' || kind === 'queue' || kind === 'pool'" :kind="kind" />
   <SqlLab v-else-if="kind === 'query' || kind === 'pagination' || kind === 'join'" :kind="kind" />
   <WebLab v-else-if="kind === 'box' || kind === 'sparse' || kind === 'binding'" :kind="kind" />

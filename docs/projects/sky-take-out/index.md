@@ -20,8 +20,9 @@ description: 跟着课程完成一套点餐系统，从小程序购物车和下�
 
 这是我跟随课程完成的点餐系统。可以从[苍穹外卖实战笔记](/notes/苍穹外卖/)按顺序学习，也可以挑一笔订单，沿着它从购物车走到报表。
 
-- **加一份菜**。在[购物车笔记](/notes/苍穹外卖/8.缓存商品&购物车.html)试着增减数量，对照[购物车服务](https://github.com/K-zhaochao/sky-take-out/blob/main/sky-server/src/main/java/com/sky/service/impl/ShoppingCartServiceImpl.java)看同一道菜什么时候合并。
-- **看这一天的营收**。切换[图形报表](/notes/苍穹外卖/13.数据统计-图形报表.html)里的日期，再看[统计服务](https://github.com/K-zhaochao/sky-take-out/blob/main/sky-server/src/main/java/com/sky/service/impl/ReportServiceImpl.java)怎样把订单汇总成图表需要的数据。
+- **加一份菜**。在[购物车笔记](/notes/苍穹外卖/8.缓存商品&购物车.html#lab-cart)试着增减数量，对照[购物车服务](https://github.com/K-zhaochao/sky-take-out/blob/main/sky-server/src/main/java/com/sky/service/impl/ShoppingCartServiceImpl.java)看同一道菜什么时候合并。
+- **看这一天的营收**。切换[图形报表](/notes/苍穹外卖/13.数据统计-图形报表.html#lab-turnover)里的日期，再看[统计服务](https://github.com/K-zhaochao/sky-take-out/blob/main/sky-server/src/main/java/com/sky/service/impl/ReportServiceImpl.java)怎样把订单汇总成图表需要的数据。
+- **拆分工作台接口**。点击[工作台原型](/notes/苍穹外卖/14.数据统计-Excel报表.html#lab-workspace)里的各个区域，到[工作台控制器](https://github.com/K-zhaochao/sky-take-out/blob/main/sky-server/src/main/java/com/sky/controller/admin/WorkSpaceController.java)中查找对应的请求。
 
 <!-- @sync-readme:start -->
 

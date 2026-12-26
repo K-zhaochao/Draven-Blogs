@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowRight, FileText, Search } from 'lucide-vue-next'
+import { ArrowRight, FileText, MousePointerClick, Search } from 'lucide-vue-next'
 import { data } from '../../directory.data'
 
 const category = ref('')
@@ -34,10 +34,13 @@ const count = computed(() => groups.value.reduce((total, group) => total + group
         <input v-model="query" type="search" placeholder="按标题或章节筛选" aria-label="按标题或章节筛选" />
       </label>
     </div>
-    <p role="status" class="results">
-      {{ count ? `共 ${count} 篇笔记` : '没有符合条件的笔记。' }}
-      <button v-if="category || query" class="reset" @click="category = ''; query = ''">重置筛选</button>
-    </p>
+    <div class="results">
+      <p role="status">
+        {{ count ? `共 ${count} 篇笔记` : '没有符合条件的笔记。' }}
+        <button v-if="category || query" class="reset" @click="category = ''; query = ''">重置筛选</button>
+      </p>
+      <a href="/labs/"><MousePointerClick :size="17" />互动演示<ArrowRight :size="15" /></a>
+    </div>
     <section v-for="group in groups" :key="group.name" :aria-labelledby="group.name.toLowerCase()">
       <div class="group-head">
         <h2 :id="group.name.toLowerCase()">{{ group.name }}</h2>
@@ -67,7 +70,9 @@ const count = computed(() => groups.value.reduce((total, group) => total + group
 .filter-query { border: 1px solid var(--vp-c-divider); border-radius: 10px; padding: 0 14px; gap: 10px; color: var(--vp-c-text-2); }
 .filter-query:focus-within { outline: 2px solid var(--vp-c-brand-1); }
 .filter-query input { min-width: 0; padding-block: 8px; flex: 1; background: transparent; color: var(--vp-c-text-1); outline: none; }
-.results { color: var(--vp-c-text-2); font-size: 14px; }
+.results { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: var(--vp-c-text-2); font-size: 14px; }
+.results a { margin-left: auto; gap: 5px; color: var(--vp-c-brand-1); padding: 5px 0; }
+.results a:hover { text-decoration: underline; }
 .reset { color: var(--vp-c-brand-1); padding-inline: 12px; }
 section { margin-top: 26px; }
 .group-head { justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--vp-c-divider); }

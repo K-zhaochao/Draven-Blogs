@@ -21,7 +21,7 @@ description: 从 Obsidian 到静态站，把课堂截图整理成文字、表格
 
 你正在读的就是这个项目。在 Obsidian 写好笔记后，由[同步脚本](https://github.com/K-zhaochao/Draven-Blogs/blob/main/scripts/sync.mjs)处理双链和附件，VitePress 生成静态页面，GitHub Actions 负责构建、检查和发布。
 
-想看一张图怎样变成互动内容，可以打开[外卖报表笔记](/notes/苍穹外卖/13.数据统计-图形报表.html)，切换日期后再点「原图」核对。对应的[图解渲染代码](https://github.com/K-zhaochao/Draven-Blogs/blob/main/docs/.vitepress/lib/figures.ts)在构建时生成文字和表格，浏览器等到需要操作时才接手。
+想看一张图怎样变成互动内容，可以打开[外卖报表笔记](/notes/苍穹外卖/13.数据统计-图形报表.html#lab-turnover)，切换日期后再点「原图」核对。对应的[图解渲染代码](https://github.com/K-zhaochao/Draven-Blogs/blob/main/docs/.vitepress/lib/figures.ts)在构建时生成文字和表格，浏览器等到需要操作时才接手。
 
 <!-- @sync-readme:start -->
 
@@ -33,7 +33,7 @@ description: 从 Obsidian 到静态站，把课堂截图整理成文字、表格
 
 - 首页用 Git 中源文件的提交时间排序，支持浅色、深色和跟随系统三种主题。
 - 站内搜索支持中文词组和代码关键字。按 `Ctrl + K` 或 `⌘ + K` 打开，按 `Esc` 退出。
-- 笔记原图已整理成正文、表格、可播放的步骤和交互示例。浏览器只在点击「原图」时请求对应文件，按钮旁标出下载大小。
+- 笔记原图已整理成正文、表格、可播放的步骤和[互动演示](https://matehub.top/labs/)。浏览器只在点击「原图」时请求对应文件，按钮旁标出下载大小。
 - [项目实战](https://matehub.top/projects/)按用途整理 GitHub 作品，可以搜项目名或技术栈，预览导读，再从详情页进入源码、在线体验或配套笔记。博客按栏目列出文章，友链支持 RSS 和邮件申请。
 - [订阅本站 RSS](https://matehub.top/feed.xml) 可以在阅读器里查看最近更新的 20 篇笔记和博客文章。
 

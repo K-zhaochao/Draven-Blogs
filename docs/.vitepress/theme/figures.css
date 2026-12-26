@@ -9,6 +9,8 @@
   overflow-wrap: anywhere;
 }
 .note-figure figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.note-figure[id], .VPDoc .vp-doc :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: calc(var(--vp-nav-height) + 60px); }
+.vp-doc .note-figure:target { border-color: var(--vp-c-brand-1); }
 .note-figure figcaption strong { line-height: 1.55; font-size: 16px; }
 .vp-doc .note-illustration[data-caption], .note-figure button {
   flex: none;
@@ -52,7 +54,8 @@
 .vp-doc .figure-table { border: 1px solid var(--vp-c-divider); }
 .vp-doc .figure-table table { display: table; margin: 0; width: 100%; font-size: 14px; }
 .vp-doc .figure-table tr { border: none; background: transparent; }
-.vp-doc .figure-table th, .vp-doc .figure-table td { min-width: 5.5em; padding: 9px 12px; border: none; line-height: 1.7; text-align: left; }
+.vp-doc .figure-table th, .vp-doc .figure-table td { min-width: 5.5em; padding: 9px 12px; border: none; line-height: 1.7; text-align: left; overflow-wrap: break-word; }
+.vp-doc .figure-table code { overflow-wrap: break-word; }
 .vp-doc .figure-table th { background: var(--vp-c-bg-soft); font-weight: 600; }
 .vp-doc .figure-table td { border-top: 1px solid var(--vp-c-divider); }
 .vp-doc .figure-table th:first-child, .vp-doc .figure-table td:first-child { min-width: 5em; font-weight: 550; }
@@ -92,7 +95,11 @@
 .figure-player li[aria-current] { background: var(--vp-c-brand-soft); }
 .figure-player li[aria-current]::before { background: var(--vp-c-brand-3); color: white; }
 .step-controls { display: none; gap: 8px; align-items: center; }
-.figures-ready .step-controls { display: flex; }
+/* 预留控件高度，避免脚本就绪后把下方内容推离锚点。 */
+@media (scripting: enabled) {
+  .step-controls { display: flex; visibility: hidden; }
+}
+.figures-ready .step-controls { display: flex; visibility: visible; }
 .step-controls button { min-width: 34px; background: var(--vp-c-brand-soft); border-color: transparent; }
 .step-controls button:first-child { margin-right: auto; }
 .step-controls button:not(:first-child) { font: 22px/1 var(--vp-font-family-base); }
@@ -116,6 +123,7 @@
 @media print {
   .vp-doc .note-illustration[data-caption], .figures-ready .step-controls, .figure-lab { display: none; }
   .vp-doc .figure-table table { table-layout: fixed; font-size: 10pt; }
+  .vp-doc .figure-table :is(td, th, code) { overflow-wrap: anywhere; }
   .vp-doc .figure-code { white-space: pre-wrap; }
 }
 
@@ -163,3 +171,12 @@
   li[aria-current] .packet.reply i::before { animation-direction: reverse; }
   @keyframes send-packet { to { left: calc(100% - 8px); } }
 }
+
+.figure-lab.exercise { display: grid; gap: 12px; margin-top: 14px; font-size: 14px; }
+.exercise .choices, .exercise label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.exercise button[aria-pressed="true"] { background: var(--vp-c-brand-3); color: white; border-color: transparent; }
+.exercise input { accent-color: var(--vp-c-brand-1); }
+.exercise input[type="range"] { flex: 1; min-width: 60px; }
+.exercise small { color: var(--vp-c-text-2); font-size: 13px; }
+.exercise output { font-variant-numeric: tabular-nums; }
+.exercise > code { justify-self: start; }

@@ -31,7 +31,7 @@ I write my notes in Obsidian and keep project examples alongside the problems th
 
 - Git history on the source files determines the update dates. The theme can follow the system or use a saved light or dark preference.
 - Local search accepts Chinese phrases and code terms. Use `Ctrl + K` or `⌘ + K` to open search and `Esc` to close it.
-- Illustrated notes include searchable text, tables, step players and interactive examples. The original image is requested only when a reader activates its link. The link shows the file size.
+- Illustrated notes include searchable text, tables, step-by-step explanations and [interactive examples](https://matehub.top/labs/). The original image is requested only when a reader activates its link. The link shows the file size.
 - [Projects](https://matehub.top/projects/) are grouped by purpose. Search by name or technology, preview a guide, then open the source, live site or related notes. Blog entries appear in their sections automatically. Friend links can include an RSS feed.
 - [Subscribe to the site feed](https://matehub.top/feed.xml) for the 20 most recently updated notes and blog posts.
 

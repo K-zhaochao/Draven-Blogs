@@ -27,6 +27,7 @@ for (const name of readdirSync(directory, { recursive: true, encoding: 'utf8' })
   for (const entry of entries) {
     const fragments = [entry.text, ...(entry.points ?? []), ...(entry.steps ?? []), ...(entry.table?.flat() ?? [])]
     if (!entry.title || !entry.image || !/^[a-f0-9]{20}$/.test(entry.id) || figures.has(entry.id)
+      || (entry.lab && !/^[a-z][a-z0-9-]*$/.test(entry.lab))
       || !(entry.text || entry.code || entry.points?.length || entry.steps?.length || entry.table?.length)
       || fragments.some(text => text && (text.match(/\x60/g)?.length ?? 0) % 2 !== 0)
       || (entry.table && entry.table.length < 2)
@@ -57,15 +58,34 @@ function sizeLabel(size?: number) {
   return size < 1048576 ? `${Math.ceil(size / 1024)} KB` : `${(size / 1048576).toFixed(1)} MB`
 }
 
-export function renderFigure(md: MarkdownIt, src: string, fallback: string, compact = false) {
-  const { escapeHtml: escape, lib } = md.utils
+function resolveFigure(md: MarkdownIt, src: string) {
+  const filename = md.utils.lib.mdurl.decode(src.split(/[?#]/)[0]).replace(/^\/Draven_Note_Images\//, '')
+  const image = lookup(filename)
+  return { figure: image && figures.get(image.id), size: sizeLabel(image?.size) }
+}
+
+// 从实际笔记中收集入口，避免复制图片后目录指向已经不存在的旧路径。
+export function listLabs(md: MarkdownIt, source: string) {
+  if (!source.includes('/Draven_Note_Images/')) return []
+  const results = []
+  for (const token of md.parse(source, {})) {
+    for (const child of token.children || []) {
+      if (child.type !== 'image') continue
+      const src = child.attrGet('src') || ''
+      if (!src.startsWith('/Draven_Note_Images/')) continue
+      const { figure } = resolveFigure(md, src)
+      if (figure?.lab) results.push({ lab: figure.lab, title: figure.title, id: figure.id })
+    }
+  }
+  return results
+}
+
+export function renderFigure(md: MarkdownIt, src: string, fallback: string, compact = false, anchors = new Set<string>()) {
+  const { escapeHtml: escape } = md.utils
   // 讲解只接受纯文本和行内代码，禁止将截图中的 HTML 或 Vue 模板作为指令执行。
   const inline = (text: string) => escape(text).replace(/\x60([^\x60]+)\x60/g, '<code>$1</code>')
-  const filename = lib.mdurl.decode(src.split(/[?#]/)[0]).replace(/^\/Draven_Note_Images\//, '')
-  const image = lookup(filename)
-  const figure = image && figures.get(image.id)
+  const { figure, size } = resolveFigure(md, src)
   const title = escape(figure?.title || fallback || '笔记插图')
-  const size = sizeLabel(image?.size)
   // 普通链接可以在禁用脚本时使用。初始 HTML 里没有原图、缩略图或预加载标签。
   const button = `<a class="note-illustration" href="${escape(src)}" target="_blank" rel="noopener noreferrer" data-caption="${title}" aria-label="原图${size ? ' ' + size : ''}，${title}">原图${size ? ` <small>${size}</small>` : ''}</a>`
   if (compact) return `<span v-pre>${button}</span>`
@@ -99,5 +119,7 @@ export function renderFigure(md: MarkdownIt, src: string, fallback: string, comp
       </div><ol>${items}</ol></div>`)
   }
   if (figure?.lab && !messages) body.push(`<div data-lab="${escape(figure.lab)}"></div>`)
-  return `<figure v-pre class="note-figure" data-figure="${figure?.id || ''}"><figcaption><strong>${title}</strong>${button}</figcaption>${body.join('')}</figure>`
+  const anchor = figure?.lab && !anchors.has(figure.lab) ? ` id="lab-${figure.lab}"` : ''
+  if (figure?.lab) anchors.add(figure.lab)
+  return `<figure v-pre class="note-figure"${anchor} data-figure="${figure?.id || ''}"><figcaption><strong>${title}</strong>${button}</figcaption>${body.join('')}</figure>`
 }

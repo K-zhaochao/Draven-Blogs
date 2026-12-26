@@ -26,4 +26,4 @@ description: 把链表、树和图的操作拆成动画，暂停后逐步执行�
 
 ## 从步骤到画面
 
-从[执行器](https://github.com/K-zhaochao/DataStructure/blob/main/src/algorithms/AlgorithmExecutor.ts)看每一步怎样被推进，再对照[树的绘制组件](https://github.com/K-zhaochao/DataStructure/blob/main/src/components/TreeVisualizer.tsx)看状态怎样变成节点和连线。[仓库说明](https://github.com/K-zhaochao/DataStructure#readme)列出了本地启动方法和可用算法。也可以回到[集合进阶笔记](/notes/Java/15.集合/2.集合进阶.html)动手试试树的遍历。
+从[执行器](https://github.com/K-zhaochao/DataStructure/blob/main/src/algorithms/AlgorithmExecutor.ts)看每一步怎样被推进，再对照[树的绘制组件](https://github.com/K-zhaochao/DataStructure/blob/main/src/components/TreeVisualizer.tsx)看状态怎样变成节点和连线。[仓库说明](https://github.com/K-zhaochao/DataStructure#readme)列出了本地启动方法和可用算法。也可以回到[集合进阶笔记](/notes/Java/15.集合/2.集合进阶.html#lab-traversal)动手试试树的遍历。

@@ -1,6 +1,6 @@
 [
   {"image": "Pasted image 20260526164204.png", "id": "8f4d756cd1f5b1e74d25", "title": "工作台把哪些运营信息放在一起", "table": [["区域", "数据与操作"], ["今日数据", "营业额、有效订单、完成率、平均客单价、新增用户"], ["订单管理", "按状态汇总数量，提供处理订单的入口"], ["菜品与套餐总览", "查看启售、停售数量及新增入口"], ["待处理列表", "查看明细、接单或拒单"]]},
-  {"image": "Pasted image 20260526164910.png", "id": "0d58c21408cd614c7e2d", "title": "从工作台原型拆分接口", "text": "按页面区域划分为今日数据、订单管理、菜品总览和套餐总览四个接口。上方汇总当天的经营表现，下方分别展示订单状态、菜品和套餐的售卖情况。"},
+  {"image": "Pasted image 20260526164910.png", "id": "0d58c21408cd614c7e2d", "title": "从工作台原型拆分接口", "text": "今天要展示哪些数据，可以从原型中圈出的区域反推。新增的四个查询接口分别负责今日数据、订单管理、菜品总览和套餐总览。下方订单信息区沿用已完成的订单搜索和各状态数量统计。", "lab": "workspace"},
   {"image": "Pasted image 20260526164951.png", "id": "b23ed1d5aeb29e45095c", "title": "今日经营数据接口", "text": "`GET /admin/workspace/businessData` 返回当天的五项指标。", "table": [["字段", "含义"], ["turnover", "营业额"], ["validOrderCount", "有效订单数"], ["orderCompletionRate", "订单完成率"], ["unitPrice", "平均客单价"], ["newUsers", "新增用户数"]]},
   {"image": "Pasted image 20260526165001.png", "id": "b07a2a10d8c3d72cd83a", "title": "订单总览接口的状态分组", "text": "`GET /admin/workspace/overviewOrders` 返回订单计数。", "table": [["字段", "含义"], ["allOrders", "全部订单"], ["cancelledOrders", "已取消"], ["completedOrders", "已完成"], ["deliveredOrders", "待派送"], ["waitingOrders", "待接单"]]},
   {"image": "Pasted image 20260526165019.png", "id": "a63a35d6d4de201ee0e8", "title": "菜品总览接口", "text": "`GET /admin/workspace/overviewDishes` 不需要查询参数。响应 data 中的 discontinued 是已停售菜品数，sold 是已启售菜品数。"},
