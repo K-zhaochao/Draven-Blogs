@@ -80,10 +80,17 @@ export function listLabs(md: MarkdownIt, source: string) {
   return results
 }
 
+// 包名和版本号之间允许折行。这样 Cloudflare 也不会把安装命令当作邮箱改写，
+// 复制命令时 <wbr> 不会产生空格或换行。
+function wrapVersion(text: string) {
+  return text.replace(/([\w.-])@(?=\d+\.\d+\.\d+\b)/g, '$1<wbr>@')
+}
+
 export function renderFigure(md: MarkdownIt, src: string, fallback: string, compact = false, anchors = new Set<string>()) {
   const { escapeHtml: escape } = md.utils
   // 讲解只接受纯文本和行内代码，禁止将截图中的 HTML 或 Vue 模板作为指令执行。
-  const inline = (text: string) => escape(text).replace(/\x60([^\x60]+)\x60/g, '<code>$1</code>')
+  const inline = (text: string) => escape(text).replace(/\x60([^\x60]+)\x60/g,
+    (_, code: string) => '<code>' + wrapVersion(code) + '</code>')
   const { figure, size } = resolveFigure(md, src)
   const title = escape(figure?.title || fallback || '笔记插图')
   // 普通链接可以在禁用脚本时使用。初始 HTML 里没有原图、缩略图或预加载标签。
@@ -92,7 +99,7 @@ export function renderFigure(md: MarkdownIt, src: string, fallback: string, comp
   const body: string[] = []
   if (figure?.text) body.push(`<p>${inline(figure.text)}</p>`)
   if (figure?.points) body.push(`<ul>${figure.points.map(p => `<li>${inline(p)}</li>`).join('')}</ul>`)
-  if (figure?.code) body.push(`<pre class="figure-code" tabindex="0"><code>${escape(figure.code)}</code></pre>`)
+  if (figure?.code) body.push(`<pre class="figure-code" tabindex="0"><code>${wrapVersion(escape(figure.code))}</code></pre>`)
   if (figure?.table) {
     const [head, ...rows] = figure.table
     const header = head.map(s => `<th scope="col">${inline(s)}</th>`).join('')

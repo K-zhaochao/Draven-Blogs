@@ -59,6 +59,8 @@
 .vp-doc .figure-table th { background: var(--vp-c-bg-soft); font-weight: 600; }
 .vp-doc .figure-table td { border-top: 1px solid var(--vp-c-divider); }
 .vp-doc .figure-table th:first-child, .vp-doc .figure-table td:first-child { min-width: 5em; font-weight: 550; }
+/* 双列表格为「连接方式」等四字短标题留足空间，多列表格保持紧凑。 */
+.vp-doc .figure-table th:first-child:nth-last-child(2) { min-width: 6em; }
 .vp-doc .figure-table td:not(:first-child) { min-width: 7em; }
 .vp-doc .figure-player ol { padding: 0; counter-reset: stage; list-style: none; }
 .vp-doc .figure-player li {
