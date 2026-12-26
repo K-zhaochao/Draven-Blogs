@@ -5,7 +5,7 @@ title: "附录2：常用API"
 
 # 附录2 常用API
 
-#### `DigestUtils`：
+## `DigestUtils`
 
 ```
 是 Java 开发中高频使用的工具类，用于数据摘要加密。生成不可逆的哈希摘要，用于数据校验、密码加密、文件完整性验证。
@@ -25,7 +25,7 @@ title: "附录2：常用API"
 | `sha256Hex(byte[] data)` | 计算字节数组的 SHA-256 摘要，返回十六进制字符串 | `data`：待摘要的字节数组 | 64位十六进制字符串 | 目前主流的安全摘要算法，推荐用于密码/数据校验    |
 | `md5(byte[] data)`       | 计算字节数组的 MD5 摘要，返回字节数组        | `data`：待摘要的字节数组 | 16字节字节数组   | 底层实现，需手动转十六进制才易读           |
 
-#### `BeanUtils`：
+## `BeanUtils`
 
 是 Java 开发中高频使用的工具类，用于 **JavaBean属性操作** 。简化 JavaBean 的反射操作，实现属性获取、设置、拷贝、实例化等。
 
@@ -46,7 +46,7 @@ title: "附录2：常用API"
 | `instantiateClass(Class<?> clazz)` | 实例化指定类（无参构造函数） | `clazz`：待实例化的类 | 类的实例 | 简化反射创建对象，替代`clazz.newInstance()`（已废弃） |
 | `findPropertyType(Class<?> beanClass, String propertyName)` | 查找 JavaBean 中指定属性的类型 | `beanClass`：Bean的类；`propertyName`：属性名 | Class\<?> | 无需通过实例即可获取属性类型，适用于动态解析场景 |
 
-#### `ThreadLocal＜T＞ `：
+## `ThreadLocal＜T＞`
 
 **`ThreadLocal<T>`**  是 **JDK 原生** 的线程本地变量工具类（位于 `java.lang` 包），是多线程开发的核心工具。
 
@@ -65,7 +65,7 @@ title: "附录2：常用API"
 
 ***
 
-#### ObjectMapper（JSON 转换工具）
+## ObjectMapper（JSON 转换工具）
 
 最常用的手动序列化、反序列化、配置方法，Jackson 框架的 **核心工具类** ，实现 **Java 对象 ↔ JSON** 的序列化 / 反序列化。
 
@@ -78,7 +78,7 @@ title: "附录2：常用API"
 | `configure(Feature, boolean)` | 全局配置转换规则 | 忽略未知字段、格式化日期、空值不序列化 |
 | `setDateFormat(DateFormat)` | 统一日期序列化格式 | 解决后端日期返回时间戳问题 |
 
-#### HttpMessageConverter（Spring HTTP 消息转换接口）
+## HttpMessageConverter（Spring HTTP 消息转换接口）
 
 Spring 提供的 **消息转换接口** ，处理 HTTP 请求 / 响应体的格式转换，Spring 提供了默认实现 **`MappingJackson2HttpMessageConverter`**（基于 Jackson），是前后端交互的核心。
 
@@ -103,7 +103,7 @@ Spring 提供的 **消息转换接口** ，处理 HTTP 请求 / 响应体的格�
 
 ***
 
-#### `HttpClient`：
+## `HttpClient`
 
 ![img](/Draven_Note_Images/苍穹外卖/附录2常用API/附录2%20常用API_`HttpClient`：_01.png)
 

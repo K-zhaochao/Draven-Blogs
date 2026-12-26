@@ -1,18 +1,18 @@
 ﻿# Redis
 
-### `Redis`入门
+## `Redis`入门
 
-#### 介绍：
+### 介绍
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_介绍：_01.png]]
 
-#### 下载与安装：
+### 下载与安装
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_下载与安装：_02.png]]
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_下载与安装：_03.png]]
 
-#### 服务启动与停止：
+### 服务启动与停止
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_服务启动与停止：_04.png]]
 
@@ -24,53 +24,53 @@
 
 ***
 
-### `Redis`数据类型
+## `Redis`数据类型
 
-#### 常用数据类型：
+### 常用数据类型
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_常用数据类型：_06.png]]
 
-#### 数据类型详解：
+### 数据类型详解
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_数据类型详解：_07.png]]
 
 ***
 
-### `Redis`常用命令
+## `Redis`常用命令
 
-#### 字符串操作命令：
+### 字符串操作命令
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_字符串操作命令：_08.png]]
 
-#### 哈希操作命令：
+### 哈希操作命令
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_哈希操作命令：_09.png]]
 
-#### 列表操作命令：
+### 列表操作命令
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_列表操作命令：_10.png]]
 
-#### 集合操作命令：
+### 集合操作命令
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_集合操作命令：_11.png]]
 
-#### 有序集合操作命令：
+### 有序集合操作命令
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_有序集合操作命令：_12.png]]
 
-#### 通用命令：
+### 通用命令
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_通用命令：_13.png]]
 
 ***
 
-### Java中的`Redis`操作
+## Java中的`Redis`操作
 
-#### `Redis`的Java客户端：
+### `Redis`的Java客户端
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_`Redis`的Java客户端：_14.png]]
 
-#### `Spring-Data-Redis`使用方式：
+### `Spring-Data-Redis`使用方式
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_`Spring-Data-Redis`使_15.png]]
 
@@ -78,7 +78,7 @@
 
 ![[Draven_Note_Images/JavaWeb/Redis/Redis_`Spring-Data-Redis`使_17.png]]
 
-#### 案例：
+### 案例
 
 ```java
 /**

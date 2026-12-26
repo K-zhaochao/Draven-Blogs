@@ -7,7 +7,7 @@ title: "IO基础"
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_01.png)
 
-### IO流的分类
+## IO流的分类
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_IO流的分类_02.png)
 
@@ -15,18 +15,17 @@ title: "IO基础"
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_IO流的分类_03.png)
 
-
-### IO流体系
+## IO流体系
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_IO流体系_04.png)
 
 **注意：** 上面均是抽象类。
 
-#### 字节流：
+### 字节流
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字节流：_05.png)
 
-##### FileOutputStream类：
+#### FileOutputStream类
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_FileOutputStream类：_06.png)
 
@@ -36,8 +35,7 @@ title: "IO基础"
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_FileOutputStream类：_08.png)
 
-
-##### FileInputStream类：
+#### FileInputStream类
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_FileInputStream类：_09.png)
 
@@ -70,12 +68,11 @@ public class FileStreamDemo2 {
 }
 ```
 
-
-#### 字符流：
+### 字符流
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字符流：_12.png)
 
-##### FileReader类：
+#### FileReader类
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_FileReader类：_13.png)
 
@@ -85,7 +82,7 @@ public class FileStreamDemo2 {
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_FileReader类：_15.png)
 
-##### FileWriter类：
+#### FileWriter类
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_FileWriter类：_16.png)
 
@@ -95,64 +92,63 @@ public class FileStreamDemo2 {
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_FileWriter类：_18.png)
 
-##### 字符流底层逻辑：
+#### 字符流底层逻辑
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字符流底层逻辑：_19.png)
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字符流底层逻辑：_20.png)
 
-##### flush和close：
+#### flush和close
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_flush和close：_21.png)
 
 **注意：** flush只是将存储在内存的缓冲区中的数据弄进硬盘中，并没有彻底关闭通道。
 
-##### 例题：
+#### 例题
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_例题：_22.png)
 
+## IO高级流
 
-### IO高级流
-
-#### 缓冲流：
+### 缓冲流
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_缓冲流：_23.png)
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_缓冲流：_24.png)
 
-##### 字节缓冲流底层逻辑：
+#### 字节缓冲流底层逻辑
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字节缓冲流底层逻辑：_25.png)
 
-##### 字符缓冲流构造方法：
+#### 字符缓冲流构造方法
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字符缓冲流构造方法：_26.png)
 
 **注意：** 字节缓冲流的构造方法同理。
 
-##### 字符缓冲流的特有方法：
+#### 字符缓冲流的特有方法
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字符缓冲流的特有方法：_27.png)
 
 **注意：** readLine方法在读取的时候，一次读一整行，遇到回车换行结束，但是它不会把回车换行读到内存当中。
 
-#### 转换流：
+### 转换流
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_转换流：_28.jpeg)
 
-##### 特点：
+#### 特点
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_特点：_29.jpeg)
 
 **注意：** 转换流的主要作用就是让字节流可以使用字符流中特有的方法。
 
-#### 序列化/对象流：
+### 序列化/对象流
 
 **注：** 就是能隐藏对象中的具体信息，弄成只有反序列化流才能读懂的字符。
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_序列化_对象流：_30.jpeg)
 
-##### 常用方法：
+#### 常用方法
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_常用方法：_31.png)
 
@@ -166,7 +162,7 @@ public class FileStreamDemo2 {
 
 **注：** 若不希望该属性被写入文件，那么可以在属性类型前面加上transient。
 
-##### 细节汇总：
+#### 细节汇总
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_细节汇总：_35.png)
 
@@ -174,35 +170,35 @@ public class FileStreamDemo2 {
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_细节汇总：_36.png)
 
-#### 打印流：
+### 打印流
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_打印流：_37.png)
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_打印流：_38.png)
 
-##### 字节打印流：
+#### 字节打印流
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字节打印流：_39.png)
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字节打印流：_40.png)
 
-##### 字符打印流：
+#### 字符打印流
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字符打印流：_41.png)
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_字符打印流：_42.png)
 
-#### 解压缩/压缩流：
+### 解压缩/压缩流
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_解压缩_压缩流：_43.png)
 
-##### 解压缩流：
+#### 解压缩流
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_解压缩流：_44.png)
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_解压缩流：_45.png)
 
-##### 压缩流：
+#### 压缩流
 
 ![img](/Draven_Note_Images/Java/22.IO流/index/22.%20IO流_压缩流：_46.png)
 

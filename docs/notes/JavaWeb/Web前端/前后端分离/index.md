@@ -9,25 +9,25 @@ title: "前后端分离"
 - [作用域插槽](作用域插槽.md)
 <!-- @auto-index:end -->
 
-### 前后端分离开发
+## 前后端分离开发
 
 ![img](/Draven_Note_Images/JavaWeb/Web前端/前后端分离/index/前后端分离_前后端分离开发_01.png)
 
-### 接口文档管理
+## 接口文档管理
 
 ![img](/Draven_Note_Images/JavaWeb/Web前端/前后端分离/index/前后端分离_接口文档管理_02.png)
 
-**Mock服务是用于自动生成测试数据**
+**Mock服务是用于自动生成测试数据**。
 
 ![img](/Draven_Note_Images/JavaWeb/Web前端/前后端分离/index/前后端分离_接口文档管理_03.png)
 
-### 实际前端开发
+## 实际前端开发
 
 ![img](/Draven_Note_Images/JavaWeb/Web前端/前后端分离/index/前后端分离_实际前端开发_04.png)
 
-### 案例
+## 案例
 
-#### 学员管理界面：
+### 学员管理界面
 
 ![img](/Draven_Note_Images/JavaWeb/Web前端/前后端分离/index/前后端分离_学员管理界面_05.png)
 

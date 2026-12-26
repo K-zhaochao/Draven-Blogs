@@ -5,7 +5,7 @@ title: "附录3：关于IDEA"
 
 # 附录3：关于IDEA
 
-### 快捷键：
+## 快捷键
 
 1. **`shift + F6`：** 重构的快捷键。
 2. **`Fn+Alt+Insert`：** 快速生成构造方法/常用的方法（如get/set）。
@@ -23,7 +23,7 @@ title: "附录3：关于IDEA"
 14. **`Ctrl+Alt+B`：** 向下转型，可在接口类中打开实现类。
 15. **`Ctrl+h`：** 查看该接口有哪些实现类。
 
-### IDEA项目结构：
+## IDEA项目结构
 
 ![img](/Draven_Note_Images/Java/附录3：关于IDEA/附录3：关于IDEA_IDEA项目结构：_01.png)
 
@@ -31,6 +31,6 @@ title: "附录3：关于IDEA"
 
 ![img](/Draven_Note_Images/Java/附录3：关于IDEA/附录3：关于IDEA_IDEA项目结构：_03.png)
 
-#### 导包的注意事项：
+### 导包的注意事项
 
 ![img](/Draven_Note_Images/Java/附录3：关于IDEA/附录3：关于IDEA_导包的注意事项：_04.png)

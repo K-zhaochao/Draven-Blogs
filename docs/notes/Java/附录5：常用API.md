@@ -7,7 +7,7 @@ title: "附录5：常用API"
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_01.png)
 
-### Math：
+## Math
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Math：_02.png)
 
@@ -21,19 +21,19 @@ public static int/long absExact(int/long a)   返回a的绝对值，能抛出异
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Math：_03.png)
 
-### System：
+## System
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_System：_04.png)
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_System：_05.png)
 
-### Runtime：
+## Runtime
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Runtime：_06.png)
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Runtime：_07.png)
 
-### Objec：
+## Objec
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Objec：_08.png)
 
@@ -43,13 +43,13 @@ public static int/long absExact(int/long a)   返回a的绝对值，能抛出异
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Objec：_11.png)
 
-### Objects：
+## Objects
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Objects：_12.png)
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Objects：_13.png)
 
-### BigInteger：
+## BigInteger
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_BigInteger：_14.png)
 
@@ -61,25 +61,25 @@ public static int/long absExact(int/long a)   返回a的绝对值，能抛出异
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_BigInteger：_17.png)
 
-### BigDecimal：
+## BigDecimal
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_BigDecimal：_18.png)
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_BigDecimal：_19.png)
 
-### 时间相关类（JDK7以前）
+## 时间相关类（JDK7以前）
 
-#### Date(时间)：
+### Date(时间)
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Date_时间_：_20.png)
 
-#### SimpleDateFormat(格式化时间)：
+### SimpleDateFormat(格式化时间)
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_SimpleDateFormat_格式化_21.png)![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_SimpleDateFormat_格式化_22.png)
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_SimpleDateFormat_格式化_23.png)
 
-##### 练习1：
+#### 练习1
 
 ```java
 public static void main(String[] args) throws ParseException {
@@ -99,7 +99,7 @@ public static void main(String[] args) throws ParseException {
 }
 ```
 
-##### 练习2：
+#### 练习2
 
 ```java
 public static void main(String[] args) throws ParseException {
@@ -135,7 +135,7 @@ public static void main(String[] args) throws ParseException {
 }
 ```
 
-#### Calendar(日历)：
+### Calendar(日历)
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Calendar_日历_：_24.png)
 
@@ -145,19 +145,19 @@ public static void main(String[] args) throws ParseException {
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Calendar_日历_：_27.png)
 
-### 时间相关类（JDK8）
+## 时间相关类（JDK8）
 
 **注意：** 时间日期对象都是不可变的。
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_时间相关类（JDK8）_28.png)
 
-#### ZoneId：
+### ZoneId
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_ZoneId：_29.png)
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_ZoneId：_30.png)
 
-#### Instant：
+### Instant
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Instant：_31.png)
 
@@ -195,7 +195,7 @@ public static void main(String[] args) {
 }
 ```
 
-#### ZoneDateTime：
+### ZoneDateTime
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_ZoneDateTime：_32.png)
 
@@ -226,19 +226,19 @@ public static void main(String[] args) {
 }
 ```
 
-#### DateTimeFormatter：
+### DateTimeFormatter
 
 用于时间的格式化和解析。
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_DateTimeFormatter：_33.png)
 
-#### LocalDate、LocalTime、LocalDateTime：
+### LocalDate、LocalTime、LocalDateTime
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_LocalDate、LocalTime、_34.png)
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_LocalDate、LocalTime、_35.png)
 
-#### Duration、Period、ChronoUnit：
+### Duration、Period、ChronoUnit
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Duration、Period、Chro_36.png)
 
@@ -256,7 +256,7 @@ public static void main(String[] args) {
 
 **注意：** 方法是用第二个参数减去第一个参数。
 
-### 包装类
+## 包装类
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_包装类_40.png)
 
@@ -270,7 +270,7 @@ public static void main(String[] args) {
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_包装类_44.png)
 
-#### Integer：
+### Integer
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Integer：_45.png)
 
@@ -354,7 +354,7 @@ public static String toBinaryString(int num) {
 }
 ```
 
-### Arrays：
+## Arrays
 
 ![img](/Draven_Note_Images/Java/附录5：常用API/附录5：常用API_Arrays：_46.png)
 

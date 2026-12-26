@@ -46,10 +46,10 @@ Java中I/O操作主要是指使用`java.io`包下的内容，进行输入、输�
 
 ## 2.2 字节输出流【OutputStream】
 
-`java.io.OutputStream `抽象类是表示字节输出流的所有类的超类，将指定的字节信息写出到目的地。它定义了字节输出流的基本共性功能方法。
+`java.io.OutputStream` 抽象类是表示字节输出流的所有类的超类，将指定的字节信息写出到目的地。它定义了字节输出流的基本共性功能方法。
 
 * `public void close()` ：关闭此输出流并释放与此流相关联的任何系统资源。
-* `public void flush() ` ：刷新此输出流并强制任何缓冲的输出字节被写出。
+* `public void flush()` ：刷新此输出流并强制任何缓冲的输出字节被写出。
 * `public void write(byte[] b)`：将 b.length字节从指定的字节数组写入此输出流。
 * `public void write(byte[] b, int off, int len)` ：从指定的字节数组写入 len字节，从偏移量 off开始输出到此输出流。
 * `public abstract void write(int b)` ：将指定的字节输出流。
@@ -62,7 +62,7 @@ Java中I/O操作主要是指使用`java.io`包下的内容，进行输入、输�
 
 `OutputStream`有很多子类，我们从最简单的一个子类开始。
 
-`java.io.FileOutputStream `类是文件输出流，用于将数据写出到文件。
+`java.io.FileOutputStream` 类是文件输出流，用于将数据写出到文件。
 
 ### 构造方法
 
@@ -109,10 +109,10 @@ abc
 
 > 小贴士：
 >
-> 1. 虽然参数为int类型四个字节，但是只会保留一个字节的信息写出。
+> 1\. 虽然参数为int类型四个字节，但是只会保留一个字节的信息写出。
 > 2. 流操作完毕后，必须释放系统资源，调用close方法，千万记得。
 
-2. **写出字节数组**：`write(byte[] b)`，每次可以写出数组中的数据，代码使用演示：
+2\. **写出字节数组**：`write(byte[] b)`，每次可以写出数组中的数据，代码使用演示：
 
 ```java
 public class FOSWrite {
@@ -131,7 +131,7 @@ public class FOSWrite {
 黑马程序员
 ```
 
-3. **写出指定长度字节数组**：`write(byte[] b, int off, int len)` ,每次写出从off索引开始，len个字节，代码使用演示：
+3\. **写出指定长度字节数组**：`write(byte[] b, int off, int len)` ,每次写出从off索引开始，len个字节，代码使用演示：
 
 ```java
 public class FOSWrite {
@@ -209,17 +209,17 @@ d
 e
 ```
 
->   * 回车符`\r`和换行符`\n` ：
->   * 回车符：回到一行的开头（return）。
->   * 换行符：下一行（newline）。
->   * 系统中的换行：
->   * Windows系统里，每行结尾是 `回车+换行` ，即`\r\n`；
->   * Unix系统里，每行结尾只有 `换行` ，即`\n`；
->   * Mac系统里，每行结尾是 `回车` ，即`\r`。从 Mac OS X开始与Linux统一。
+> * 回车符`\r`和换行符`\n` ：
+> * 回车符：回到一行的开头（return）。
+> * 换行符：下一行（newline）。
+> * 系统中的换行：
+> * Windows系统里，每行结尾是 `回车+换行` ，即`\r\n`；
+> * Unix系统里，每行结尾只有 `换行` ，即`\n`；
+> * Mac系统里，每行结尾是 `回车` ，即`\r`。从 Mac OS X开始与Linux统一。
 
 ## 2.4 字节输入流【InputStream】
 
-`java.io.InputStream `抽象类是表示字节输入流的所有类的超类，可以读取字节信息到内存中。它定义了字节输入流的基本共性功能方法。
+`java.io.InputStream` 抽象类是表示字节输入流的所有类的超类，可以读取字节信息到内存中。它定义了字节输入流的基本共性功能方法。
 
 * `public void close()` ：关闭此输入流并释放与此流相关联的任何系统资源。
 * `public abstract int read()`： 从输入流读取数据的下一个字节。
@@ -231,7 +231,7 @@ e
 
 ## 2.5 FileInputStream类
 
-`java.io.FileInputStream `类是文件输入流，从文件中读取字节。
+`java.io.FileInputStream` 类是文件输入流，从文件中读取字节。
 
 ### 构造方法
 
@@ -318,10 +318,10 @@ e
 
 > 小贴士：
 >
-> 1. 虽然读取了一个字节，但是会自动提升为int类型。
+> 1\. 虽然读取了一个字节，但是会自动提升为int类型。
 > 2. 流操作完毕后，必须释放系统资源，调用close方法，千万记得。
 
-2. **使用字节数组读取**：`read(byte[] b)`，每次读取b的长度个字节到数组中，返回读取到的有效字节个数，读取到末尾时，返回`-1` ，代码使用演示：
+2\. **使用字节数组读取**：`read(byte[] b)`，每次读取b的长度个字节到数组中，返回读取到的有效字节个数，读取到末尾时，返回`-1` ，代码使用演示：
 
 ```java
 public class FISRead {
@@ -434,15 +434,15 @@ public class Copy {
 
 ## 3.2 FileReader类
 
-`java.io.FileReader `类是读取字符文件的便利类。构造时使用系统默认的字符编码和默认字节缓冲区。
+`java.io.FileReader` 类是读取字符文件的便利类。构造时使用系统默认的字符编码和默认字节缓冲区。
 
 > 小贴士：
 >
-> 1. 字符编码：字节与字符的对应规则。Windows系统的中文编码默认是GBK编码表。
+> 1\. 字符编码：字节与字符的对应规则。Windows系统的中文编码默认是GBK编码表。
 >
 > idea中UTF-8
 >
-> 2. 字节缓冲区：一个字节数组，用来临时存储字节数据。
+> 2\. 字节缓冲区：一个字节数组，用来临时存储字节数据。
 
 ### 构造方法
 
@@ -468,7 +468,7 @@ public class FileReaderConstructor throws IOException{
 
 ### 读取字符数据
 
-1. **读取字符**：`read`方法，每次可以读取一个字符的数据，提升为int类型，读取到文件末尾，返回`-1`，循环读取，代码使用演示：
+1\. **读取字符**：`read`方法，每次可以读取一个字符的数据，提升为int类型，读取到文件末尾，返回`-1`，循环读取，代码使用演示：
 
 ```java
 public class FRRead {
@@ -495,7 +495,7 @@ public class FRRead {
 
 > 小贴士：虽然读取了一个字符，但是会自动提升为int类型。
 
-2. **使用字符数组读取**：`read(char[] cbuf)`，每次读取b的长度个字符到数组中，返回读取到的有效字符个数，读取到末尾时，返回`-1` ，代码使用演示：
+2\. **使用字符数组读取**：`read(char[] cbuf)`，每次读取b的长度个字符到数组中，返回读取到的有效字符个数，读取到末尾时，返回`-1` ，代码使用演示：
 
 ```java
 public class FRRead {
@@ -548,19 +548,19 @@ public class FISRead {
 
 ## 3.3 字符输出流【Writer】
 
-`java.io.Writer `抽象类是表示用于写出字符流的所有类的超类，将指定的字符信息写出到目的地。它定义了字节输出流的基本共性功能方法。
+`java.io.Writer` 抽象类是表示用于写出字符流的所有类的超类，将指定的字符信息写出到目的地。它定义了字节输出流的基本共性功能方法。
 
 * `void write(int c)` 写入单个字符。
-* `void write(char[] cbuf) `写入字符数组。
-* `abstract void write(char[] cbuf, int off, int len) `写入字符数组的某一部分,off数组的开始索引,len写的字符个数。
-* `void write(String str) `写入字符串。
+* `void write(char[] cbuf)` 写入字符数组。
+* `abstract void write(char[] cbuf, int off, int len)` 写入字符数组的某一部分,off数组的开始索引,len写的字符个数。
+* `void write(String str)` 写入字符串。
 * `void write(String str, int off, int len)` 写入字符串的某一部分,off字符串的开始索引,len写的字符个数。
-* `void flush() `刷新该流的缓冲。
+* `void flush()` 刷新该流的缓冲。
 * `void close()` 关闭此流，但要先刷新它。
 
 ## 3.4 FileWriter类
 
-`java.io.FileWriter `类是写出字符到文件的便利类。构造时使用系统默认的字符编码和默认字节缓冲区。
+`java.io.FileWriter` 类是写出字符到文件的便利类。构造时使用系统默认的字符编码和默认字节缓冲区。
 
 ### 构造方法
 
@@ -620,7 +620,7 @@ abC田
 因为内置缓冲区的原因，如果不关闭输出流，无法写出字符到文件中。但是关闭的流对象，是无法继续写出数据的。如果我们既想写出数据，又想继续使用流，就需要`flush` 方法了。
 
 * `flush` ：刷新缓冲区，流对象可以继续使用。
-* `close `:先刷新缓冲区，然后通知系统释放资源。流对象不可以再被使用了。
+* `close`:先刷新缓冲区，然后通知系统释放资源。流对象不可以再被使用了。
 
 代码使用演示：
 
@@ -648,7 +648,7 @@ public class FWWrite {
 
 ### 写出其他数据
 
-1. **写出字符数组** ：`write(char[] cbuf)` 和 `write(char[] cbuf, int off, int len)` ，每次可以写出字符数组中的数据，用法类似FileOutputStream，代码使用演示：
+1\. **写出字符数组** ：`write(char[] cbuf)` 和 `write(char[] cbuf, int off, int len)` ，每次可以写出字符数组中的数据，用法类似FileOutputStream，代码使用演示：
 
 ```java
 public class FWWrite {
@@ -670,7 +670,7 @@ public class FWWrite {
 }
 ```
 
-2. **写出字符串**：`write(String str)` 和 `write(String str, int off, int len)` ，每次可以写出字符串中的数据，更为方便，代码使用演示：
+2\. **写出字符串**：`write(String str)` 和 `write(String str, int off, int len)` ，每次可以写出字符串中的数据，更为方便，代码使用演示：
 
 ```java
 public class FWWrite {
@@ -692,7 +692,7 @@ public class FWWrite {
 }
 ```
 
-3. **续写和换行**：操作类似于FileOutputStream。
+3\. **续写和换行**：操作类似于FileOutputStream。
 
 ```java
 public class FWWrite {
@@ -720,7 +720,7 @@ public class FWWrite {
 
 # 4. IO异常的处理
 
-### JDK7前处理
+## JDK7前处理
 
 之前的入门练习，我们一直把异常抛出，而实际开发中并不能这样处理，建议使用`try...catch...finally` 代码块，处理异常部分，代码使用演示：
 
@@ -749,7 +749,7 @@ public class HandleException1 {
 }
 ```
 
-### JDK7的处理(扩展知识点了解内容)
+## JDK7的处理(扩展知识点了解内容)
 
 还可以使用JDK7优化后的`try-with-resource` 语句，该语句确保了每个资源在语句结束时关闭。所谓的资源（resource）是指在程序完成后，必须关闭的对象。
 
@@ -779,7 +779,7 @@ public class HandleException2 {
 }
 ```
 
-### JDK9的改进(扩展知识点了解内容)
+## JDK9的改进(扩展知识点了解内容)
 
 JDK9中`try-with-resource` 的改进，对于**引入对象**的方式，支持的更加简洁。被引入的对象，同样可以自动关闭，无需手动close，我们来了解一下格式。
 

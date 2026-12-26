@@ -5,7 +5,7 @@ title: "Maven高阶"
 
 # Maven高阶
 
-### 分模块设计与开发
+## 分模块设计与开发
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776787572966-50bfe7c5-8f6a-43e6-bc1f-026a64edf3a3-807055.png)
 
@@ -13,9 +13,9 @@ title: "Maven高阶"
 
 ***
 
-### 继承
+## 继承
 
-#### 继承关系：
+### 继承关系
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776787744170-278cd2b6-7c3e-47a2-b726-8f6be00f81b9-557693.png)
 
@@ -29,33 +29,33 @@ title: "Maven高阶"
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776855280105-c90cd79b-b796-4597-b519-6c62c50bc183-282742.png)
 
-#### 版本锁定：
+### 版本锁定
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776855296680-b404fd45-7daa-4426-9f2f-787d1af1406b-430377.png)
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776855308622-9e89926a-bfc3-4c7d-9829-9af28a3c6942-352835.png)
 
-### 聚合
+## 聚合
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776855327452-07ad555b-5f11-46c5-893c-45765241b661-487546.png)
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776855339812-1762c2b7-9b3b-48c9-b735-0f87ef288282-471774.png)
 
-### 继承&聚合对比
+## 继承&聚合对比
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776855367533-ccd979a6-0644-44d9-a672-b4c099563a68-382862.png)
 
-### 私服
+## 私服
 
-#### 介绍：
+### 介绍
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776855460735-4a6f7a3d-05d3-4f39-9272-19174ecd5a49-539877.png)
 
-#### 资源上传与下载：
+### 资源上传与下载
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776855478045-a7b85fa6-8be3-4364-91dc-665154ee1784-883416.png)
 
-##### 简单入门：
+#### 简单入门
 
 ![img](/Draven_Note_Images/JavaWeb/Maven/j-Tt1odScD67GPzy/1776855494382-9cd9d239-3bf4-4908-b9cb-a39e775786dd-146890.png)
 

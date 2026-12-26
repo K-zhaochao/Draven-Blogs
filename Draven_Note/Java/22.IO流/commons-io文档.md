@@ -2,7 +2,7 @@
 
 ## 1、IOUtils（数据相关）
 
-### 拷贝方法：
+### 拷贝方法
 
 ``` java
 // copy方法有多个重载方法，满足不同的输入输出流
@@ -20,7 +20,7 @@ IOUtils.copy(Reader input, Writer output)
 IOUtils.copy(Reader input, OutputStream output, String outputEncoding)
 ```
 
-### 拷贝大文件的方法：
+### 拷贝大文件的方法
 
 ``` java
 // 这个方法适合拷贝较大的数据流，比如2G以上
@@ -31,7 +31,6 @@ IOUtils.copyLarge(Reader input, Writer output)
 //可指定缓冲区大小
 IOUtils.copyLarge(Reader input, Writer output, char[] buffer)
 ```
-
 
 ### 将输入流转换成字符串
 
@@ -80,7 +79,6 @@ IOUtils.writeLines(Collection<?> lines, String lineEnding, OutputStream output, 
 
 IOUtils.writeLines(Collection<?> lines, String lineEnding, OutputStream output, String encoding)
 ```
-
 
 ### 从一个流中读取内容
 
@@ -188,7 +186,6 @@ FileUtils.copyURLToFile(URL source, File destination)
 FileUtils.copyURLToFile(URL source, File destination, int connectionTimeout, int readTimeout)
 ```
 
-
 ### 把字符串写入文件
 
 ``` java
@@ -226,7 +223,6 @@ FileUtils.writeLines(File file, String encoding, Collection<?> lines, String lin
 
 FileUtils.writeLines(File file, String encoding, Collection<?> lines, String lineEnding, boolean append)
 ```
-
 
 ### 往文件里面写内容
 
@@ -408,4 +404,3 @@ FilenameUtils.isExtension(String filename, String extension)
 // 判断文件扩展名是否和指定规则匹配
 FilenameUtils.wildcardMatch(String filename, String wildcardMatcher)
 ```
-
