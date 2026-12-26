@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import chokidar from "chokidar";
+import matter from "gray-matter";
+import { transformProse } from "./markdown.mjs";
 
 // 获取当前目录与根目录
 const __filename = fileURLToPath(import.meta.url);
@@ -99,13 +101,13 @@ function splitFrontmatter(content) {
 }
 
 function getOrderFromFrontmatter(content) {
-  const match = content.match(/^order:\s*(\d+)/m);
-  return match ? parseInt(match[1], 10) : null;
+  const order = matter(content).data.order;
+  return order != null && Number.isFinite(Number(order)) ? Number(order) : null;
 }
 
 function getTitleFromFrontmatter(content) {
-  const match = content.match(/^title:\s*["']?([^"'\n]+)["']?/m);
-  return match ? match[1].trim() : null;
+  const title = matter(content).data.title;
+  return typeof title === "string" ? title.trim() : null;
 }
 
 // 提取文件排序权重
@@ -128,13 +130,13 @@ function parseMarkdownMetadata(content, sourceRelPath) {
   // 对于根 index.md，从 H1 标题提取名称；没有 H1 时使用站点笔记标题
   if (sourceRelPath === "index.md") {
     const h1Match = content.match(/^#\s+(.+)/m);
-    title = h1Match ? h1Match[1].trim() : "闲云野鹤笔记";
+    title = h1Match ? h1Match[1].trim() : "学习笔记";
   }
 
   const existingOrder = getOrderFromFrontmatter(content);
   const order = existingOrder ?? getFileOrder(title);
 
-  return { title, order };
+  return { title: getTitleFromFrontmatter(content) || title, order };
 }
 
 function upsertGeneratedFrontmatter(content, metadata) {
@@ -158,57 +160,31 @@ function upsertGeneratedFrontmatter(content, metadata) {
 }
 
 // 核心转换正则
-function transformContent(content, outputRelPath, sourceRelPath = outputRelPath, resolver = null) {
-  // -- 自动注入 Frontmatter 元数据，用于控制 VitePress 侧边栏标题与排序 --
-  if (outputRelPath) {
-    content = upsertGeneratedFrontmatter(
-      content,
-      parseMarkdownMetadata(content, sourceRelPath),
-    );
-  }
-
-  // 辅助函数：将路径中的空格编码为 %20，保留中文字符
-  function encodeImagePath(p) {
-    return p.replace(/\s+/g, "%20");
-  }
-
-  // Obsidian 图片语法支持 ![[path|width]]，构建时路径中不能保留 |width
-  function stripObsidianImageOptions(p) {
-    return p.split("|")[0].trim();
-  }
-
-  // 1. 转换内部图片引用的路径 (放到双链转换前面，防止被误伤)
-  // 处理 Obsidian 特有的 Wiki 图片格式: ![[Draven_Note_Images/图片名.png]] 或者 ![[图片名.png]]
-  content = content.replace(/!\[\[(.*?)\]\]/g, (match, imgPath) => {
-    const cleanImgPath = stripObsidianImageOptions(imgPath);
-    // 尝试提取 Draven_Note_Images 之后的完整目录结构
-    const matchDir = cleanImgPath.match(/Draven_Note_Images\/(.*)/);
-    if (matchDir && matchDir[1]) {
-      return `![img](/Draven_Note_Images/${encodeImagePath(
-        matchDir[1].trim(),
-      )})`;
-    }
-    // 如果没有，退回到仅保留文件名
-    const fileName = path.basename(cleanImgPath);
-    return `![img](/Draven_Note_Images/${encodeImagePath(fileName.trim())})`;
-  });
-
-  // 处理由于拖拽引起的传统 Markdown 形式图片，包含所有可能的上级目录如 ![](.../Draven_Note_Images/图片.png)
-  content = content.replace(
-    /!\[.*?\]\(.*?(Draven_Note_Images\/.*?)\)/g,
-    (match, imgPath) => {
-      return `![img](/${encodeImagePath(stripObsidianImageOptions(imgPath))})`;
-    },
+function transformContent(content, sourceRelPath, resolver, images) {
+  const metadata = parseMarkdownMetadata(content, sourceRelPath);
+  const { frontmatter, body } = splitFrontmatter(upsertGeneratedFrontmatter(content, metadata));
+  const converted = transformProse(
+    body,
+    text => transformNoteText(text, sourceRelPath, resolver, images),
+    // Java 示例从编辑器粘贴时常带有行尾空格。只清理网页副本，保留正文中的 Markdown 换行。
+    (lines, lang) => lang === "java" ? lines.map(line => line.replace(/[ \t]+$/, "")) : lines,
   );
+  return `---\n${frontmatter}\n---\n${converted}`;
+}
 
-  // 1.1 处理 ./img/ 相对路径图片引用（如 Maven 笔记中的 ./img/6Q2D8D5Tei33CxSQ/xxx.png）
-  // 不转换路径，而是在 run() 中将图片复制到目标目录的 ./img/ 下，保持相对路径可用
-  // 这里只做标记，不做路径转换
+function transformNoteText(content, sourceRelPath, resolver, images) {
+  function imagePath(value) {
+    const ref = value.split("|")[0].trim().replace(/%20/g, " ");
+    const file = ref.split("Draven_Note_Images/").at(-1);
+    const relative = images.paths.has(file) ? file : images.names.get(path.basename(file)) || file;
+    return "/Draven_Note_Images/" + relative.replace(/ /g, "%20");
+  }
 
-  // 兜底处理：其他无效相对路径图片 (如 ./img/xxx.png 无子目录，即 img/ 后面没有 /)
+  // Wiki 嵌图、普通 Markdown 图片和旧的 Maven ./img/ 引用共用公开地址。
+  content = content.replace(/!\[\[(.+?)\]\]/g, (_, file) => `![img](${imagePath(file)})`);
   content = content.replace(
-    /!\[(.*?)\]\(\.\/?img\/([^\/]+)\)/g,
-    "> ⚠️ [图片丢失: $2]",
+    /!\[([^\]\n]*)\]\((?:(?:\.\.?\/)*Draven_Note_Images\/|\.\/img\/)([^)\n]+)\)/g,
+    (_, alt, file) => `![${!alt || /^\d{10,}$/.test(alt) ? "img" : alt}](${imagePath(file)})`,
   );
 
   // 2. 转换 Obsidian 双链：通过 Wiki 链接解析器查找目标文件的正确相对路径
@@ -230,16 +206,14 @@ function transformContent(content, outputRelPath, sourceRelPath = outputRelPath,
     return `[${display.trim()}](./${cleanLink}.md)`;
   });
 
-  // 3. 转换 Obsidian Callout: > [!info] 标题 -> ::: info 标题 \n :::
-  // (简易版本，针对单行或简单多行)
-  content = content.replace(
-    /^> \[!(\w+)\](.*?)\n([\s\S]*?)(?=\n[^>]|$)/gm,
-    (match, type, title, body) => {
-      // 去掉 blockquote 的 "> " 前缀
-      const cleanBody = body.replace(/^> ?/gm, "");
-      return `::: ${type.toLowerCase()} ${title.trim()}\n${cleanBody}\n:::\n`;
-    },
-  );
+  // 保留引用结构，让 VitePress 原生处理多段正文和嵌套代码。兼容 Obsidian 的折叠标记和同义类型。
+  const aliases = { hint: "tip", success: "tip", check: "tip", error: "danger", fail: "danger",
+    failure: "danger", bug: "danger", attention: "warning", example: "info", abstract: "info", summary: "info" };
+  content = content.replace(/^> ?\[!(\w+)\][+-]?/gm, (match, label) => {
+    const type = label.toLowerCase();
+    if (Object.hasOwn(aliases, type)) return `> [!${aliases[type]}]`;
+    return /^(info|tip|note|warning|caution|important|danger)$/.test(type) ? `> [!${type}]` : match;
+  });
 
   // 4. 转义可能引起 Vue 报错的无闭合标签/泛型（如 ArrayList<E>）
   // 匹配类似 <E>, <T>, <K, V>, <String> 这种泛型写法，将其左右括号转义
@@ -258,7 +232,7 @@ class WikiLinkResolver {
     this.srcDir = srcDir;
 
     // fileName -> 相对输出路径（不带 .md，经过空格清理）
-    // 多个同名文件时保留第一次出现的；后续同名覆盖并发出警告
+    // 同名笔记优先匹配当前目录。
     this.nameMap = new Map();
     // "目录/文件名" -> 相对输出路径
     this.pathMap = new Map();
@@ -279,10 +253,7 @@ class WikiLinkResolver {
       }
 
       // 记录文件名
-      if (this.nameMap.has(cleanFileName)) {
-        console.warn(`  ⚠ 同名文件冲突: ${cleanFileName} (${clean} vs ${this.nameMap.get(cleanFileName)})`);
-      }
-      this.nameMap.set(cleanFileName, clean);
+      this.nameMap.set(cleanFileName, this.nameMap.has(cleanFileName) ? null : clean);
     }
   }
 
@@ -295,7 +266,11 @@ class WikiLinkResolver {
   resolveWikiLink(sourceRelPath, target) {
     if (!target) return null;
 
-    const cleanTarget = target.replace(/\s+/g, "");
+    const cleanTarget = target.replace(/\s+/g, "").replace(/\.md$/i, "").replace(/\\/g, "/");
+    const localPath = path.join(path.dirname(cleanOutputRelPath(sourceRelPath)), cleanTarget).replace(/\\/g, "/");
+    if (this.pathMap.has(localPath)) {
+      return this.toRelativeLink(sourceRelPath, this.pathMap.get(localPath));
+    }
 
     // 优先精确匹配路径
     if (this.pathMap.has(cleanTarget)) {
@@ -309,13 +284,13 @@ class WikiLinkResolver {
         return this.toRelativeLink(sourceRelPath, this.pathMap.get(normalized));
       }
       const fileNameOnly = path.basename(normalized);
-      if (this.nameMap.has(fileNameOnly)) {
+      if (this.nameMap.get(fileNameOnly)) {
         return this.toRelativeLink(sourceRelPath, this.nameMap.get(fileNameOnly));
       }
     }
 
     // 文件名匹配
-    if (this.nameMap.has(cleanTarget)) {
+    if (this.nameMap.get(cleanTarget)) {
       return this.toRelativeLink(sourceRelPath, this.nameMap.get(cleanTarget));
     }
 
@@ -330,79 +305,50 @@ class WikiLinkResolver {
   }
 }
 
-// 图片资源解析器：扫描 Draven_Note_Images 建立文件名到路径的索引
-class ImageResolver {
-  /**
-   * @param {string} imagesDir - Draven_Note/Draven_Note_Images 绝对路径
-   */
-  constructor(imagesDir) {
-    this.imagesDir = imagesDir;
-    // 文件名 -> 相对于 Draven_Note_Images 的路径（用于 /Draven_Note_Images/... URL）
-    this.nameMap = new Map();
-    // 相对路径 -> 相对于 Draven_Note_Images 的路径
-    this.pathMap = new Map();
+// 一次扫描生成图片索引，跳过笔记、工具目录及软链接。
+function syncPublicImages() {
+  const paths = new Set();
+  const names = new Map();
+  const linked = fs.lstatSync(PUBLIC_IMG_DIR, { throwIfNoEntry: false })?.isSymbolicLink();
+  if (!linked) fs.mkdirSync(PUBLIC_IMG_DIR, { recursive: true });
+  if (!fs.existsSync(SRC_IMG_DIR)) return { paths, names };
 
-    if (!fs.existsSync(imagesDir)) return;
-    this._scan(imagesDir, "");
-  }
-
-  _scan(dir, relativePrefix) {
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
-    for (const entry of entries) {
-      if (entry.name.startsWith(".")) continue;
-      if (entry.isFile() && isMarkdownFileName(entry.name)) continue;
-
-      const full = path.join(dir, entry.name);
-      const rel = relativePrefix ? `${relativePrefix}/${entry.name}` : entry.name;
-
+  let copied = 0;
+  function scan(srcDir, destDir) {
+    for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+      if (shouldIgnoreEntry(entry.name) || isMarkdownFileName(entry.name)) continue;
+      const src = path.join(srcDir, entry.name);
+      const dest = path.join(destDir, entry.name);
+      const previous = linked ? null : fs.lstatSync(dest, { throwIfNoEntry: false });
+      if (previous?.isSymbolicLink()) throw new Error(`图片输出路径包含软链接：${dest}`);
       if (entry.isDirectory()) {
-        this._scan(full, rel);
-      } else {
-        this.nameMap.set(entry.name, rel);
-        this.pathMap.set(rel, rel);
+        if (!linked) fs.mkdirSync(dest, { recursive: true });
+        scan(src, dest);
+      } else if (entry.isFile()) {
+        const relative = path.relative(SRC_IMG_DIR, src).replaceAll("\\", "/");
+        paths.add(relative);
+        names.set(entry.name, names.has(entry.name) ? null : relative);
+        if (linked) continue;
+        const stat = fs.statSync(src);
+        if (stat.size === previous?.size && Math.abs(previous.mtimeMs - stat.mtimeMs) < 1) continue;
+        fs.copyFileSync(src, dest);
+        fs.utimesSync(dest, stat.atime, stat.mtime);
+        copied++;
       }
     }
   }
 
-  /**
-   * 根据图片引用片段查找图片在 Draven_Note_Images 中的路径
-   * @param {string} imgRef - 图片引用中的路径部分，如 "Java/11.数组/xxx.png" 或 "xxx.png"
-   * @returns {string|null} /Draven_Note_Images/... 形式的公开 URL 路径，或 null
-   */
-  resolve(imgRef) {
-    const clean = imgRef.replace(/\s+/g, "%20");
-
-    const unencodedRef = imgRef.trim();
-    if (this.pathMap.has(unencodedRef)) {
-      return `/Draven_Note_Images/${this.pathMap.get(unencodedRef).replace(/\s+/g, "%20")}`;
-    }
-
-    const fileName = path.basename(unencodedRef);
-    if (this.nameMap.has(fileName)) {
-      return `/Draven_Note_Images/${this.nameMap.get(fileName).replace(/\s+/g, "%20")}`;
-    }
-
-    return null;
-  }
-}
-
-// 核心复制目录方法：图片资源同步时跳过 Markdown 索引，避免图片目录继续携带文章内容
-function copyDir(src, dest) {
-  if (!fs.existsSync(src)) return;
-  fs.mkdirSync(dest, { recursive: true });
-  const entries = fs.readdirSync(src, { withFileTypes: true });
-  for (const entry of entries) {
-    if (entry.name.startsWith(".")) continue;
-    if (entry.isFile() && isMarkdownFileName(entry.name)) continue;
-
-    const srcPath = path.join(src, entry.name);
-    const destPath = path.join(dest, entry.name);
-    if (entry.isDirectory()) {
-      copyDir(srcPath, destPath);
-    } else {
-      fs.copyFileSync(srcPath, destPath);
+  scan(SRC_IMG_DIR, PUBLIC_IMG_DIR);
+  // 只清理同步目录中源文件已删除的图片，不改动用户建立的目录链接。
+  if (!linked) {
+    for (const relative of fs.readdirSync(PUBLIC_IMG_DIR, { recursive: true })) {
+      if (!/\.(png|jpe?g|gif|webp|avif|svg)$/i.test(relative) || paths.has(relative.replaceAll("\\", "/"))) continue;
+      const file = path.join(PUBLIC_IMG_DIR, relative);
+      if (fs.lstatSync(file).isFile()) fs.unlinkSync(file);
     }
   }
+  console.log(`图片共 ${paths.size} 张，本次复制 ${copied} 张。`);
+  return { paths, names };
 }
 
 function getItemInfo(fullPath, entry) {
@@ -494,6 +440,16 @@ function generateListForDir(dirPath, basePath, depth = 0) {
 }
 
 function generateAutoIndexContent(dirPath, isRoot) {
+  // Obsidian 保留完整的 Markdown 目录。网站的同一区域由可筛选的静态目录渲染。
+  if (dirPath === DEST_DIR) {
+    return [
+      '<script setup>',
+      "import NoteDirectory from '../.vitepress/components/NoteDirectory.vue'",
+      '</script>',
+      '',
+      '<NoteDirectory />',
+    ].join("\n");
+  }
   const items = collectIndexItems(dirPath);
   if (items.length === 0) return "> 暂无内容。";
 
@@ -517,9 +473,9 @@ function generateAutoIndexContent(dirPath, isRoot) {
 
 function buildDefaultIndexContent(dirPath, isRoot, autoIndexContent) {
   if (isRoot) {
-    const title = "闲云野鹤笔记";
+    const title = "学习笔记";
     return ensureTrailingNewline(
-      `---\ntitle: ${JSON.stringify(title)}\n---\n\n` +
+      `---\ntitle: ${JSON.stringify(title)}\nlayout: page\nsidebar: false\npageClass: note-directory\n---\n\n` +
         `# ${title}\n\n` +
         `> 学习笔记。\n\n` +
         `${AUTO_INDEX_START}\n${autoIndexContent}\n${AUTO_INDEX_END}\n`,
@@ -566,9 +522,16 @@ function writeIndexFile(dirPath, isRoot) {
   if (fs.existsSync(indexPath)) {
     const existing = readText(indexPath);
     nextContent = replaceAutoIndexBlock(existing, autoIndexContent);
+    if (nextContent === null && (existing.includes(AUTO_INDEX_START) || existing.includes(AUTO_INDEX_END))) {
+      throw new Error(`目录标记不完整，请检查 ${indexPath}`);
+    }
   }
 
-  // 第一次迁移：没有自动目录标记的 index.md 直接覆盖为规范结构。
+  // 没有标记时保留已有手写内容，首次追加自动目录。
+  if (nextContent === null && fs.existsSync(indexPath)) {
+    const existing = readText(indexPath).trimEnd();
+    if (existing) nextContent = `${existing}\n\n${AUTO_INDEX_START}\n${autoIndexContent}\n${AUTO_INDEX_END}\n`;
+  }
   if (nextContent === null) {
     nextContent = buildDefaultIndexContent(dirPath, isRoot, autoIndexContent);
   }
@@ -602,193 +565,69 @@ function regenerateAllIndexes(dirPath, isRoot = true) {
   writeIndexFile(dirPath, isRoot);
 }
 
-function syncOneFile(srcFilePath) {
-  if (pathHasIgnoredSegment(srcFilePath) || !isMarkdownFileName(srcFilePath)) return;
-
-  const relPath = path.relative(SRC_DIR, srcFilePath);
-  const cleanRelPath = cleanOutputRelPath(relPath);
-  const destPath = path.join(DEST_DIR, cleanRelPath);
-
-  fs.mkdirSync(path.dirname(destPath), { recursive: true });
-  const content = transformContent(readText(srcFilePath), cleanRelPath, relPath);
-  fs.writeFileSync(destPath, content, "utf-8");
-  console.log(`  📝 已同步: ${relPath}`);
-}
-
-function removeTarget(srcPath) {
-  if (pathHasIgnoredSegment(srcPath)) return;
-
-  const relPath = path.relative(SRC_DIR, srcPath);
-  const cleanRelPath = cleanOutputRelPath(relPath);
-  const destPath = path.join(DEST_DIR, cleanRelPath);
-  if (!fs.existsSync(destPath)) return;
-
-  const stat = fs.statSync(destPath);
-  if (stat.isDirectory()) {
-    fs.rmSync(destPath, { recursive: true, force: true });
-  } else {
-    fs.unlinkSync(destPath);
-  }
-  console.log(`  🗑️  已删除: ${relPath}`);
-}
-
-function syncSourceIndexesToDest() {
-  const indexFiles = getAllMdFiles(SRC_DIR).filter((filePath) => isIndexFileName(filePath));
-  indexFiles.forEach(syncOneFile);
-}
-
-function refreshIndexesAfterWatchEvent() {
-  regenerateAllIndexes(SRC_DIR, true);
-  syncSourceIndexesToDest();
-  if (fs.existsSync(DEST_DIR)) regenerateAllIndexes(DEST_DIR, true);
-}
-
-function syncPublicImages() {
-  console.log("🖼️ 开始同步图片到 VitePress 的 public 资源目录...");
-
-  // 本地使用 mklink /J 软链接时跳过拷贝（软链接指向源目录，无需处理）
-  // CI 环境或普通目录：删除旧目录后全量重建，确保新增图片也能同步
-  try {
-    if (fs.existsSync(PUBLIC_IMG_DIR)) {
-      const stat = fs.lstatSync(PUBLIC_IMG_DIR);
-      if (stat.isSymbolicLink()) {
-        console.log("  ℹ️ 检测到软链接，跳过图片拷贝");
-      } else {
-        fs.rmSync(PUBLIC_IMG_DIR, { recursive: true, force: true });
-        copyDir(SRC_IMG_DIR, PUBLIC_IMG_DIR);
-        console.log("  ✅ 图片目录已重建");
-      }
-    } else {
-      copyDir(SRC_IMG_DIR, PUBLIC_IMG_DIR);
-      console.log("  ✅ 图片目录已创建");
-    }
-  } catch (e) {
-    console.log("（处理图片时）可忽略提示：", e.message);
-  }
-}
-
-function syncRelativeImgAssets(imageResolver) {
-  console.log("🔗 处理 ./img/ 相对路径图片引用...");
-  const syncedMdFiles = getAllMdFiles(DEST_DIR);
-  for (const mdFile of syncedMdFiles) {
-    const content = readText(mdFile);
-    const imgRefs = content.match(/!\[.*?\]\(\.\/img\/(.*?)\)/g);
-    if (!imgRefs) continue;
-    const destDir = path.dirname(mdFile);
-    for (const ref of imgRefs) {
-      const pathMatch = ref.match(/!\[.*?\]\(\.\/img\/(.*?)\)/);
-      if (!pathMatch) continue;
-      const imgRelPath = pathMatch[1]; // e.g. "6Q2D8D5Tei33CxSQ/xxx.png"
-
-      // 通过 ImageResolver 在 Draven_Note_Images 中查找
-      let srcImg = null;
-      if (imageResolver) {
-        const imgUrl = imageResolver.resolve(imgRelPath);
-        if (imgUrl) {
-          // imgUrl 形如 /Draven_Note_Images/JavaWeb/Maven/6Q2D8D5Tei33CxSQ/xxx.png
-          const relativePart = imgUrl.replace(/^\/Draven_Note_Images\//, "").replace(/%20/g, " ");
-          srcImg = path.join(SRC_IMG_DIR, relativePart);
-        }
-      }
-
-      if (!srcImg || !fs.existsSync(srcImg)) {
-        // 兜底：保留旧逻辑文件不被静默丢失
-        srcImg = path.join(SRC_IMG_DIR, "JavaWeb", "Maven", imgRelPath);
-      }
-
-      const destImg = path.join(destDir, "img", imgRelPath);
-      if (fs.existsSync(srcImg) && !fs.existsSync(destImg)) {
-        fs.mkdirSync(path.dirname(destImg), { recursive: true });
-        fs.copyFileSync(srcImg, destImg);
-      }
-    }
-  }
-}
-
-// 主执行函数
+// 先校验所有路径，再写入有变化的文件。索引自底向上更新，避免反复写入触发热重载。
 function run() {
-  console.log("🔄 开始从 Obsidian 源仓库同步与转换笔记...");
-
-  // -- 先修正源目录的索引文件。没有自动标记的旧 index 会在第一次迁移时规范化覆盖。 --
-  console.log("📁 正在修正 Draven_Note 中的索引文件...");
-  regenerateAllIndexes(SRC_DIR, true);
-
-  // 构建图片索引和 Wiki 链接解析器
-  const imageResolver = fs.existsSync(SRC_IMG_DIR) ? new ImageResolver(SRC_IMG_DIR) : null;
-  const allSourceFiles = getAllMdFiles(SRC_DIR);
-  const wikiResolver = new WikiLinkResolver(SRC_DIR, allSourceFiles);
-
-  // -- 清洗 Markdown 文件逻辑 --
-  if (fs.existsSync(DEST_DIR)) {
-    fs.rmSync(DEST_DIR, { recursive: true, force: true });
+  if (!fs.existsSync(SRC_DIR)) throw new Error(`笔记源目录不存在：${SRC_DIR}`);
+  regenerateAllIndexes(SRC_DIR);
+  const files = getAllMdFiles(SRC_DIR);
+  const resolver = new WikiLinkResolver(SRC_DIR, files);
+  const targets = new Map();
+  for (const file of files) {
+    const relative = path.relative(SRC_DIR, file);
+    const output = cleanOutputRelPath(relative);
+    if (output.split(path.sep).some(part => !part || /^\.+$/.test(part))) {
+      throw new Error(`笔记路径无效：${relative}`);
+    }
+    const dest = path.join(DEST_DIR, output);
+    if (targets.has(dest)) throw new Error(`去掉空格后笔记重名：${relative} 和 ${targets.get(dest)}`);
+    targets.set(dest, relative);
   }
 
-  const files = allSourceFiles;
-  files.forEach((file) => {
-    const relPath = path.relative(SRC_DIR, file);
-    const cleanRelPath = cleanOutputRelPath(relPath);
-    const destPath = path.join(DEST_DIR, cleanRelPath);
+  const images = syncPublicImages();
+  // 仅移除由脚本生成、且在源目录中已不存在的笔记，保留其他文件。
+  for (const file of getAllMdFiles(DEST_DIR)) {
+    if (!targets.has(file) && /^---\r?\norder: \d+\r?\ntitle: "/.test(readText(file))) fs.unlinkSync(file);
+  }
 
-    fs.mkdirSync(path.dirname(destPath), { recursive: true });
-    const content = transformContent(readText(file), cleanRelPath, relPath, wikiResolver);
-    fs.writeFileSync(destPath, content, "utf-8");
-  });
-
-  syncPublicImages();
-  syncRelativeImgAssets(imageResolver);
-
-  // -- 自动修正所有输出侧 index.md 文件 --
-  console.log("📁 正在修正 docs/notes 中的索引文件...");
-  regenerateAllIndexes(DEST_DIR, true);
-
-  console.log("✅ 同步转换完成，笔记及图片已安全注入！");
+  let changed = 0;
+  const entries = [...targets].sort(([a], [b]) =>
+    Number(isIndexFileName(a)) - Number(isIndexFileName(b)) || b.length - a.length
+  );
+  for (const [dest, relative] of entries) {
+    const dir = path.dirname(dest);
+    fs.mkdirSync(dir, { recursive: true });
+    let content = transformContent(readText(path.join(SRC_DIR, relative)), relative, resolver, images);
+    if (isIndexFileName(dest)) {
+      const list = generateAutoIndexContent(dir, dir === DEST_DIR);
+      content = replaceAutoIndexBlock(content, list) ?? content;
+    }
+    if (fs.existsSync(dest) && readText(dest) === content) continue;
+    fs.writeFileSync(dest, content, "utf8");
+    changed++;
+  }
+  console.log(`笔记及目录共 ${files.length} 篇，本次更新 ${changed} 篇。`);
 }
 
 function watch() {
-  console.log("👀 正在监听 Draven_Note/ 的文件变更，修改后自动同步...");
-  console.log("   按 Ctrl+C 停止监听\n");
-
-  const watcher = chokidar.watch(SRC_DIR, {
-    ignored: (watchPath) => pathHasIgnoredSegment(path.resolve(watchPath)),
-    persistent: true,
+  // 同一批改名、图片粘贴和保存事件合并处理。重建映射能同步修正其他笔记的双链。
+  console.log("正在监听 Draven_Note/，按 Ctrl+C 停止。");
+  let pending;
+  chokidar.watch(SRC_DIR, {
+    ignored: file => path.relative(SRC_DIR, file).split(path.sep).some(part => part.startsWith(".")),
     ignoreInitial: true,
-    awaitWriteFinish: { stabilityThreshold: 300, pollInterval: 100 },
+    awaitWriteFinish: { stabilityThreshold: 250, pollInterval: 80 },
+  }).on("all", (_event, file) => {
+    if (!isMarkdownFileName(file) && !file.startsWith(SRC_IMG_DIR + path.sep)) return;
+    clearTimeout(pending);
+    pending = setTimeout(() => {
+      try {
+        run();
+      } catch (error) {
+        console.error(error.message);
+      }
+    }, 150);
   });
-
-  watcher
-    .on("add", (filePath) => {
-      if (isMarkdownFileName(filePath)) {
-        syncOneFile(filePath);
-        refreshIndexesAfterWatchEvent();
-      }
-    })
-    .on("change", (filePath) => {
-      if (isMarkdownFileName(filePath)) {
-        syncOneFile(filePath);
-        refreshIndexesAfterWatchEvent();
-      }
-    })
-    .on("unlink", (filePath) => {
-      removeTarget(filePath);
-      refreshIndexesAfterWatchEvent();
-    })
-    .on("addDir", (dirPath) => {
-      if (pathHasIgnoredSegment(dirPath) || !fs.existsSync(dirPath)) return;
-      const mdFiles = getAllMdFiles(dirPath);
-      mdFiles.forEach(syncOneFile);
-      refreshIndexesAfterWatchEvent();
-    })
-    .on("unlinkDir", (dirPath) => {
-      removeTarget(dirPath);
-      refreshIndexesAfterWatchEvent();
-    });
 }
 
-// -- 入口：支持 --watch 参数 --
-const isWatch = process.argv.includes("--watch");
-if (isWatch) {
-  run();
-  watch();
-} else {
-  run();
-}
+run();
+if (process.argv.includes("--watch")) watch();

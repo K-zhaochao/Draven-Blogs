@@ -10,21 +10,17 @@ techStack:
   - MySQL
   - 微信小程序
 order: 1
-stars: 0
+stars: 1
 lastPush: '2026-05-26'
 language: Java
-description: 苍穹外卖仓库
+description: 基于 Spring Boot 的点餐系统，包含商家管理后台和用户端微信小程序。
 ---
 
-基于 Spring Boot 的外卖点餐系统，包含后台管理与微信小程序两端。学习项目，跟随课程完成。
+# 苍穹外卖 (Sky Take-Out)
 
-[学习笔记](/notes/苍穹外卖/)
+这是我跟随课程完成的点餐系统。[阅读苍穹外卖实战笔记](/notes/苍穹外卖/)
 
 <!-- @sync-readme:start -->
-
-> 以下内容由 `sync-projects.mjs` 自动从 [GitHub 仓库](https://github.com/K-zhaochao/sky-take-out) 的 README.md 同步。
-
-# 苍穹外卖 (Sky Take-Out)
 
 基于 **Spring Boot 2.7.3 + JDK 17 + MyBatis + MySQL + Redis** 的外卖点餐管理系统，包含管理端（商家后台）和用户端（小程序/H5）的双端支持。
 
@@ -209,53 +205,6 @@ java -jar sky-server/target/sky-server-1.0-SNAPSHOT.jar
 
 仅供学习交流使用。
 
+> [在 GitHub 查看项目文档](https://github.com/K-zhaochao/sky-take-out#readme)
+
 <!-- @sync-readme:end -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

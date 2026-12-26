@@ -280,7 +280,7 @@ public static void main(String[] args) {
         键盘录入一些1~100之间的整数，并添加到集合，
         直到集合中所有数据和超过200为止。
     */
-    ArrayList&lt;Integer&gt; list = new ArrayList<>();
+    ArrayList<Integer> list = new ArrayList<>();
     Scanner sc = new Scanner(System.in);
     int sum = 0;
     while (true) {

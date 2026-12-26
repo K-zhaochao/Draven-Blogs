@@ -1,42 +1,13 @@
-/**
- * projects.data.ts
- * VitePress 数据加载器
- * 职责：使用 createContentLoader 加载 projects/*\/index.md 的 frontmatter 与正文 HTML
- * 输出：按 category 分组的 { manualProjects, aiProjects, otherProjects, demoProjects } 结构
- * 数据源：docs/projects/<项目名>/index.md 的 frontmatter + Markdown 正文
- * 排除：projects/index.md（页面本身不会被 glob 匹配到）
- */
-
 import { createContentLoader } from 'vitepress'
 import sanitizeHtml from 'sanitize-html'
+import { websiteLink } from '../.vitepress/shared/links'
 import {
   DEFAULT_PROJECT_ORDER,
+  githubLink,
+  PROJECT_CATEGORY_GROUPS,
   normalizeProjectCategory,
   type Project,
 } from '../.vitepress/shared/project'
-
-export interface ProjectFrontmatter {
-  title?: string
-  category?: string
-  status?: string
-  techStack?: string[]
-  stars?: number
-  lastPush?: string
-  description?: string
-  github?: string
-  websiteUrl?: string
-  language?: string
-  order?: number
-}
-
-function normalizeString(value?: string): string {
-  return typeof value === 'string' ? value.trim() : ''
-}
-
-function buildGithubUrl(github?: string): string {
-  const repo = normalizeString(github)
-  return repo ? `https://github.com/${repo}` : ''
-}
 
 function sanitizeProjectHtml(html?: string): string {
   if (!html) return ''
@@ -78,62 +49,26 @@ function sanitizeProjectHtml(html?: string): string {
   })
 }
 
-function compareProjects(a: Project, b: Project): number {
-  const orderDiff = (a.order ?? DEFAULT_PROJECT_ORDER) - (b.order ?? DEFAULT_PROJECT_ORDER)
-  if (orderDiff !== 0) return orderDiff
-
-  const titleDiff = a.title.localeCompare(b.title, 'zh-CN')
-  if (titleDiff !== 0) return titleDiff
-
-  return a.slug.localeCompare(b.slug, 'en')
-}
-
 export default createContentLoader('projects/*/index.md', {
-  excerpt: false,
   render: true,
-  transform(rawData: any[]) {
-    const allProjects = rawData
-      .map((page: any) => {
-        const fm = (page.frontmatter || {}) as ProjectFrontmatter
-        // 从 URL 提取文件夹名作为 slug
-        // URL 形如 /projects/sky-take-out/ → slug = 'sky-take-out'
-        const slug = ((page.url || '') as string)
-          .replace(/^\/projects\//, '')
-          .replace(/\/$/, '')
-        const githubUrl = buildGithubUrl(fm.github)
-
-        return {
-          title: normalizeString(fm.title) || '未命名项目',
-          slug: slug || '',
-          category: normalizeProjectCategory(fm.category),
-          status: fm.status,
-          techStack: fm.techStack || [],
-          stars: fm.stars ?? 0,
-          lastPush: fm.lastPush || '',
-          description: fm.description || '',
-          github: normalizeString(fm.github),
-          githubUrl,
-          websiteUrl: normalizeString(fm.websiteUrl),
-          language: fm.language || '',
-          order: fm.order ?? DEFAULT_PROJECT_ORDER,
-          contentHtml: sanitizeProjectHtml(page.html),
-        } satisfies Project
-      })
-      .sort(compareProjects)
-
-    const manualProjects = allProjects.filter(
-      (p) => p.category === 'manual'
-    )
-    const aiProjects = allProjects.filter(
-      (p) => p.category === 'ai-vibe'
-    )
-    const otherProjects = allProjects.filter(
-      (p) => p.category === 'other'
-    )
-    const demoProjects = allProjects.filter(
-      (p) => p.category === 'demo'
-    )
-
-    return { manualProjects, aiProjects, otherProjects, demoProjects }
+  transform(pages): Project[] {
+    const categories = PROJECT_CATEGORY_GROUPS.map(group => group.category)
+    return pages.map(({ url, frontmatter: fm, html }) => ({
+      url,
+      slug: url.split('/')[2],
+      title: String(fm.title || '未命名项目'),
+      category: normalizeProjectCategory(fm.category),
+      status: fm.status,
+      techStack: Array.isArray(fm.techStack) ? fm.techStack : [],
+      stars: Number(fm.stars) || 0,
+      lastPush: fm.lastPush ? String(fm.lastPush).slice(0, 10) : '',
+      description: fm.description,
+      githubUrl: githubLink(fm.github),
+      websiteUrl: websiteLink(fm.websiteUrl),
+      language: fm.language,
+      order: Number(fm.order ?? DEFAULT_PROJECT_ORDER),
+      contentHtml: sanitizeProjectHtml(html),
+    })).sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category)
+      || a.order - b.order || a.title.localeCompare(b.title, 'zh-CN'))
   }
 })

@@ -9,8 +9,8 @@ order: 2
 
 有时候停下来想一想，比埋头苦干更重要。这里记录我在学习和实践过程中的一些认知上的变化与感悟。
 
-<!-- @auto-index:start -->
+<script setup>
+import ThoughtList from "../../.vitepress/components/ThoughtList.vue"
+</script>
 
-暂无内容，敬请期待。
-
-<!-- @auto-index:end -->
+<ThoughtList category="认知感悟" />

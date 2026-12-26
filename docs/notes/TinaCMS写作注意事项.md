@@ -94,7 +94,7 @@ System.out.println("Hello");
 | 图片目录 | `Draven_Note_Images/` | `docs/public/uploads/` |
 | 发布方式 | Obsidian Git 插件 → sync.mjs → CI | TinaCMS 直接提交 → CI |
 
-> ⚠️ 不要在 TinaCMS 中使用 Obsidian 特有语法（如 `[双链](./双链.md)`、`> [!callout]`），TinaCMS 不认识这些语法。
+> ⚠️ 不要在 TinaCMS 中使用 Obsidian 特有语法（如 `[[双链]]`、`> [!callout]`），TinaCMS 不认识这些语法。
 
 ## 8. 常见问题
 

@@ -1,20 +1,24 @@
 {
   "type": "module",
   "devDependencies": {
+    "@shikijs/transformers": "^2.5.0",
     "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.20.8",
     "@types/sanitize-html": "^2.16.1",
     "chokidar": "^5.0.0",
-    "cross-env": "^10.1.0",
+    "htmlparser2": "^10.1.0",
     "markdown-it-task-lists": "^2.1.1",
     "markdownlint-cli": "^0.48.0",
-    "medium-zoom": "^1.1.0",
+    "sharp": "^0.34.5",
+    "typescript": "~5.9.3",
     "vitepress": "^1.6.4",
     "vitepress-sidebar": "^1.33.2",
-    "vue": "^3.5.33"
+    "vue": "^3.5.33",
+    "vue-tsc": "^3.4.4"
   },
   "dependencies": {
     "@tinacms/cli": "^2.2.6",
-    "artalk": "^2.10.0",
+    "@vueuse/core": "^12.8.2",
     "gray-matter": "^4.0.3",
     "lucide-vue-next": "^0.577.0",
     "markdown-it": "^14.2.0",
@@ -25,14 +29,21 @@
     "sync:notes": "node scripts/sync.mjs",
     "sync:projects": "node scripts/sync-projects.mjs",
     "sync": "npm run sync:notes && npm run sync:projects",
+    "optimize:images": "node scripts/optimize-images.mjs",
     "tina:dev": "tinacms dev -c \"vitepress dev docs\"",
     "tina:build": "tinacms build",
-    "dev": "npm run sync && tinacms dev -c \"vitepress dev docs\"",
-    "build": "npm run sync && tinacms build && vitepress build docs",
-    "build:strict": "cross-env STRICT_LINKS=1 npm run build",
+    "dev": "npm run sync:notes && npm run tina:dev",
+    "dev:site": "npm run sync:notes && vitepress dev docs",
+    "build": "npm run sync:notes && npm run optimize:images && vitepress build docs && npm run check:site",
+    "build:full": "npm run sync:projects && npm run tina:build && npm run build",
+    "build:strict": "npm run build",
     "preview": "vitepress preview docs",
     "watch": "npm run sync:notes -- --watch",
-    "lint:md": "npx markdownlint \"**/*.md\" --ignore node_modules --ignore docs/notes --ignore tina",
-    "check": "npm run lint:md"
+    "typecheck": "vue-tsc --noEmit",
+    "lint:site": "markdownlint \"*.md\" \"docs/**/*.md\" --ignore docs/notes --ignore docs/public --ignore docs/.vitepress",
+    "lint:md": "npm run lint:site && markdownlint \"Draven_Note/**/*.md\"",
+    "test": "node --test scripts/*.test.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "check": "npm run typecheck && npm test && npm run lint:site"
   }
 }

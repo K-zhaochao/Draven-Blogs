@@ -39,4 +39,4 @@ title: "前后端分离"
 
 **重点：** [作用域插槽](作用域插槽)
 
-![](https://cdn.nlark.com/yuque/0/2026/png/35594131/1775113005005-2a88768d-abd7-4852-b97a-df38988052f7.png)
+![学员管理页的布局步骤与 Vue 项目中安装和引入 Axios 的示例](/Draven_Note_Images/JavaWeb/Web前端/前后端分离/index/前后端分离_学员管理界面_09.png)

@@ -7,7 +7,7 @@ title: "HashMap核心源码"
 
 ## 1. 看源码之前需要了解的一些内容
 
-* `Node&lt;K,V&gt;[] table`：哈希表结构中数组的名字
+* `Node<K,V>[] table`：哈希表结构中数组的名字
 * `DEFAULT_INITIAL_CAPACITY`：数组默认长度16
 * `DEFAULT_LOAD_FACTOR`：默认加载因子0.75
 
@@ -21,7 +21,7 @@ title: "HashMap核心源码"
 int hash;         //键的哈希值
 final K key;      //键
 V value;          //值
-Node&lt;K,V&gt; next;   //下一个节点的地址值
+Node<K,V> next;   //下一个节点的地址值
 ```
 
 #### 1.2 红黑树中的键值对对象
@@ -32,16 +32,16 @@ Node&lt;K,V&gt; next;   //下一个节点的地址值
 int hash;         		//键的哈希值
 final K key;      		//键
 V value;         	 	//值
-TreeNode&lt;K,V&gt; parent;  	//父节点的地址值
-TreeNode&lt;K,V&gt; left;		//左子节点的地址值
-TreeNode&lt;K,V&gt; right;	//右子节点的地址值
+TreeNode<K,V> parent;  	//父节点的地址值
+TreeNode<K,V> left;		//左子节点的地址值
+TreeNode<K,V> right;	//右子节点的地址值
 boolean red;			//节点的颜色
 ```
 
 ## 2. 添加元素
 
 ```java
-HashMap&lt;String,Integer&gt; hm = new HashMap<>();
+HashMap<String,Integer> hm = new HashMap<>();
 hm.put("aaa" , 111);
 hm.put("bbb" , 222);
 hm.put("ccc" , 333);
@@ -80,17 +80,17 @@ static final int hash(Object key) {
 //		   false，表示老元素的值不保留，会进行覆盖
 final V putVal(int hash, K key, V value, boolean onlyIfAbsent,boolean evict) {
     //定义一个局部变量，用来记录哈希表中数组的地址值。
-    Node&lt;K,V&gt;[] tab;
-    
+    Node<K,V>[] tab;
+
     //临时的第三方变量，用来记录键值对对象的地址值
-    Node&lt;K,V&gt; p;
-    
+    Node<K,V> p;
+
     //表示当前数组的长度
     int n;
-    
+
     //表示索引
     int i;
-    
+
     //把哈希表中数组的地址值，赋值给局部变量tab
     tab = table;
 
@@ -108,26 +108,26 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,boolean evict) {
     i = (n - 1) & hash;//index
     //获取数组中对应元素的数据
     p = tab[i];
-    
+
     if (p == null){
         //底层会创建一个键值对对象，直接放到数组当中
         tab[i] = newNode(hash, key, value, null);
     }else {
-        Node&lt;K,V&gt; e;
+        Node<K,V> e;
         K k;
-        
+
         //等号的左边：数组中键值对的哈希值
         //等号的右边：当前要添加键值对的哈希值
         //如果键不一样，此时返回false
         //如果键一样，返回true
         boolean b1 = p.hash == hash;
-        
+
         if (b1 && ((k = p.key) == key || (key != null && key.equals(k)))){
             e = p;
         } else if (p instanceof TreeNode){
             //判断数组中获取出来的键值对是不是红黑树中的节点
             //如果是，则调用方法putTreeVal，把当前的节点按照红黑树的规则添加到树当中。
-            e = ((TreeNode&lt;K,V&gt;)p).putTreeVal(this, tab, hash, key, value);
+            e = ((TreeNode<K,V>)p).putTreeVal(this, tab, hash, key, value);
         } else {
             //如果从数组中获取出来的键值对不是红黑树中的节点
             //表示此时下面挂的是链表
@@ -153,7 +153,7 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,boolean evict) {
                 p = e;
             }
         }
-        
+
         //如果e为null，表示当前不需要覆盖任何元素
         //如果e不为null，表示当前的键是一样的，值会被覆盖
         //e:0x0044  ddd  555
@@ -169,12 +169,12 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,boolean evict) {
             return oldValue;
         }
     }
-    
+
     //threshold：记录的就是数组的长度 * 0.75，哈希表的扩容时机  16 * 0.75 = 12
     if (++size > threshold){
          resize();
     }
-    
+
     //表示当前没有覆盖任何元素，返回null
     return null;
 }

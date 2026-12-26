@@ -1,8 +1,12 @@
 node_modules
 docs/.vitepress/dist
 docs/.vitepress/cache
+docs/.vitepress/.temp/
 docs/projects/readme-cache.json
 docs/public/Draven_Note_Images/
+docs/public/note-previews/
+docs/.vitepress/note-images.json
+docs/.vitepress/preview-*.webp
 
 # Obsidian 配置（绝不上传）
 Draven_Note/.obsidian/

@@ -1,199 +1,73 @@
 <script setup lang="ts">
-/**
- * ProjectCard.vue
- * 项目实战看板卡片组件
- * 职责：展示单一项目信息（标题、状态、描述、技术栈、Stars、更新时间）
- * Props: project - 包含 title, slug, category, status, techStack, stars, lastPush, description
- * 点击：emit('select', project) 由父组件打开 Modal
- * Hover: 上浮 + 品牌色发光边框
- * 缺省防御：stars / techStack 为空时不渲染对应区域
- */
+import { ArrowRight, CalendarDays, FolderGit2, Star } from 'lucide-vue-next'
+import type { Project } from '../shared/project'
 
-import { getProjectStatusColor, type Project } from '../shared/project'
-
-defineProps<{
-  project: Project
-}>()
-
-const emit = defineEmits<{
-  select: [project: Project]
-}>()
-
-function formatDate(dateStr?: string): string {
-  if (!dateStr) return ''
-  const d = new Date(dateStr)
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
+defineProps<{ project: Project }>()
+defineEmits<{ select: [project: Project] }>()
 </script>
 
 <template>
-  <div
-    class="project-card"
-    role="button"
-    tabindex="0"
-    @click="emit('select', project)"
-    @keydown.enter="emit('select', project)"
-    @keydown.space.prevent="emit('select', project)"
-    :aria-label="`查看项目: ${project.title}`"
-  >
-    <!-- 顶部：标题 + 状态徽章 -->
-    <div class="card-header">
-      <h3 class="card-title">{{ project.title }}</h3>
-      <span
-        v-if="project.status"
-        class="card-status"
-        :style="{ backgroundColor: getProjectStatusColor(project.status) + '22', color: getProjectStatusColor(project.status) }"
-      >
-        {{ project.status }}
-      </span>
+  <article class="project-card">
+    <div class="card-head">
+      <FolderGit2 class="project-icon" :size="23" />
+      <h2>
+        <button type="button" aria-haspopup="dialog" :aria-label="`预览项目 ${project.title}`" @click="$emit('select', project)">
+          {{ project.title }}
+        </button>
+      </h2>
+      <span v-if="project.status" class="project-status" :data-status="project.status">{{ project.status }}</span>
     </div>
-
-    <!-- 描述：两行截断 -->
-    <p v-if="project.description" class="card-desc">
-      {{ project.description }}
-    </p>
-
-    <!-- 技术栈：紧凑 Tag 列表 -->
-    <div v-if="project.techStack && project.techStack.length" class="card-tags">
-      <span
-        v-for="tag in project.techStack"
-        :key="tag"
-        class="card-tag"
-      >
-        {{ tag }}
-      </span>
+    <p>{{ project.description }}</p>
+    <ul v-if="project.techStack.length" class="stack">
+      <li v-for="tag in project.techStack" :key="tag">{{ tag }}</li>
+    </ul>
+    <div class="card-bottom">
+      <time v-if="project.lastPush" :datetime="project.lastPush" title="最近推送">
+        <CalendarDays :size="15" />{{ project.lastPush }}
+      </time>
+      <span v-if="project.stars > 0"><Star :size="15" />{{ project.stars }}<span class="visually-hidden"> 个 GitHub 收藏</span></span>
+      <a :href="project.url" :aria-label="`查看${project.title}的项目详情`">项目详情<ArrowRight :size="15" /></a>
     </div>
-
-    <!-- 底部：Stars + 更新时间 -->
-    <div class="card-footer">
-      <span v-if="project.stars != null && project.stars > 0" class="card-stars" aria-label="GitHub stars">
-        <svg class="star-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
-          <path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z" />
-        </svg>
-        {{ project.stars }}
-      </span>
-      <span v-if="project.lastPush" class="card-date">
-        {{ formatDate(project.lastPush) }}
-      </span>
-    </div>
-  </div>
+  </article>
 </template>
 
 <style scoped>
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 18px 20px;
-  border-radius: 10px;
-  border: 1px solid var(--vp-c-divider, #e2e2e2);
-  background: var(--vp-c-bg, #fff);
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease;
-  cursor: pointer;
+  gap: 15px;
+  min-width: 0;
+  padding: 25px 26px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 17px;
+  transition: border-color .2s, box-shadow .2s;
 }
-
-/* :where() 包裹后 Vue 追加的 [data-v-xxx] 不额外增加权重，保持与源选择器一致 */
-.project-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--vp-c-brand-1, #B026FF);
-  box-shadow: 0 0 14px rgba(176, 38, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
-  text-decoration: none;
-  color: inherit;
+.project-card:hover, .project-card:focus-within {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 5px 22px #3f207c0c;
 }
-
-.project-card:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1, #B026FF);
-  outline-offset: 2px;
-  text-decoration: none;
-  color: inherit;
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.card-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--vp-c-text-1);
-}
-
-.card-status {
-  flex-shrink: 0;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
-  line-height: 1.5;
-}
-
-.card-desc {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--vp-c-text-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.card-tag {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--vp-c-default-soft, rgba(176, 38, 255, 0.08));
-  color: var(--vp-c-text-2);
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-.card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: 4px;
-}
-
-.card-stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: var(--vp-c-text-2);
-}
-
-.star-icon {
-  flex-shrink: 0;
-}
-
-.card-date {
-  font-size: 12px;
-  color: var(--vp-c-text-3, #999);
-}
-
-/* 暗色模式适配 */
-:root.dark .project-card {
-  background: var(--vp-c-bg-soft, #1a1a2e);
-  border-color: var(--vp-c-divider, #333);
-}
-
-:root.dark .project-card:hover {
-  box-shadow: 0 0 18px rgba(176, 38, 255, 0.25), 0 4px 16px rgba(0, 0, 0, 0.3);
+.card-head, .card-bottom, .card-bottom > *, .stack { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.project-icon { color: var(--vp-c-brand-1); flex: none; }
+.card-head h2 { font-size: 19px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.card-head button { font: inherit; text-align: left; }
+.card-head button::after { content: ''; position: absolute; inset: 0; border-radius: 17px; }
+.project-status { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 13px; color: var(--vp-c-text-2); }
+.project-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--vp-c-text-3); }
+[data-status="进行中"]::before { background: #487feb; }
+[data-status="已完成"]::before { background: #14ab75; }
+[data-status="学习中"]::before { background: #d7972c; }
+p { color: var(--vp-c-text-2); line-height: 1.8; font-size: 15px; }
+.stack { gap: 7px; margin: auto 0 0; }
+.stack li { padding: 2px 9px; border-radius: 7px; color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); font-size: 12px; }
+.card-bottom { border-top: 1px solid var(--vp-c-divider); padding-top: 12px; color: var(--vp-c-text-2); font-size: 13px; }
+.card-bottom > * { gap: 6px; }
+.card-bottom a { position: relative; padding-block: 5px; color: var(--vp-c-brand-1); font-size: 14px; margin-left: auto; }
+.card-bottom a:hover { text-decoration: underline; }
+@media (max-width: 540px) {
+  .project-card { padding: 18px 16px 12px; }
+  .card-head { gap: 7px; }
+  .card-head h2 { font-size: 17px; }
+  .project-icon { width: 19px; }
 }
 </style>

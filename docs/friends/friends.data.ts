@@ -1,23 +1,15 @@
-/**
- * friends.data.ts
- * VitePress 数据加载器 — 友链
- * 职责：读取 docs/friends/friends.json，暴露为 { friends } 供页面消费
- */
-
-import { createContentLoader } from 'vitepress'
 import { readFileSync } from 'node:fs'
-import { join, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import type { Friend } from '../.vitepress/shared/friend'
-
-// ---------- 数据导出 ----------
+import { websiteLink } from '../.vitepress/shared/links'
 
 export default {
-    async load(): Promise<{ friends: Friend[] }> {
-        const configDir = dirname(fileURLToPath(import.meta.url))
-        const jsonPath = join(configDir, 'friends.json')
-        const raw = readFileSync(jsonPath, 'utf-8')
-        const friends: Friend[] = JSON.parse(raw)
-        return { friends }
-    }
+  watch: ['./friends.json'],
+  load([path]: string[]): Friend[] {
+    const friends: Friend[] = JSON.parse(readFileSync(path, 'utf8'))
+    return friends.map(friend => {
+      const url = websiteLink(friend.url)
+      if (!url) throw new Error(`友链「${friend.name}」的网址无效`)
+      return { ...friend, url, rss: websiteLink(friend.rss) }
+    })
+  }
 }

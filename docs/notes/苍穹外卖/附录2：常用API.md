@@ -48,7 +48,7 @@ title: "附录2：常用API"
 
 #### `ThreadLocal＜T＞ `：
 
-**`<font style="background-color:rgba(0, 0, 0, 0);">ThreadLocal&lt;T&gt;</font>`**  是 **JDK 原生** 的线程本地变量工具类（位于 `java.lang` 包），是多线程开发的核心工具。
+**`ThreadLocal<T>`**  是 **JDK 原生** 的线程本地变量工具类（位于 `java.lang` 包），是多线程开发的核心工具。
 
 **核心作用**：为 **每个线程创建独立的变量副本** ，实现 **线程间数据完全隔离** 。它不用于线程共享数据，而是解决多线程下非共享变量的并发安全问题， **无锁设计、性能极高**  。
 
@@ -61,7 +61,7 @@ title: "附录2：常用API"
 | `void set(T value)` | 为当前线程设置变量副本 | 存储当前线程专属的数据，其他线程无法访问 |
 | `T get()` | 获取当前线程的变量副本 | 读取当前线程专属数据，未设置时返回 `null` |
 | `void remove()` | **删除当前线程的变量副本** | 必须手动调用！用于清理数据，**避免内存泄漏** |
-| `<font style="background-color:rgba(0, 0, 0, 0);">static &lt;S&gt; ThreadLocal&lt;S&gt; withInitial(Supplier&lt;S&gt; supplier)</font>` | JDK8+ 初始化默认值 | 简化初始值设置，无需重写 `initialValue()`<br/> 方法 |
+| `static <S> ThreadLocal<S> withInitial(Supplier<S> supplier)` | JDK8+ 初始化默认值 | 简化初始值设置，无需重写 `initialValue()`<br/> 方法 |
 
 ***
 
@@ -72,9 +72,9 @@ title: "附录2：常用API"
 | **方法** | **功能说明** | **典型用法** |
 | :--- | :--- | :--- |
 | `writeValueAsString(Object obj)` | Java 对象 → JSON 字符串 | 手动把对象转 JSON |
-| `<font style="background-color:rgba(0, 0, 0, 0);">readValue(String json, Class&lt;T&gt;)</font>` | JSON 字符串 → Java 对象 | 手动解析 JSON 为对象 |
+| `readValue(String json, Class<T>)` | JSON 字符串 → Java 对象 | 手动解析 JSON 为对象 |
 | `writeValueAsBytes(Object obj)` | Java 对象 → JSON 字节数组 | 网络传输、文件存储 |
-| `<font style="background-color:rgba(0, 0, 0, 0);">readValue(byte[] bytes, Class&lt;T&gt;)</font>` | JSON 字节数组 → Java 对象 | 解析二进制 JSON 数据 |
+| `readValue(byte[] bytes, Class<T>)` | JSON 字节数组 → Java 对象 | 解析二进制 JSON 数据 |
 | `configure(Feature, boolean)` | 全局配置转换规则 | 忽略未知字段、格式化日期、空值不序列化 |
 | `setDateFormat(DateFormat)` | 统一日期序列化格式 | 解决后端日期返回时间戳问题 |
 
@@ -113,21 +113,21 @@ Spring 提供的 **消息转换接口** ，处理 HTTP 请求 / 响应体的格�
 public void testGET() throws Exception{
     // 创建httpcLient对象
     CloseableHttpClient httpClient = HttpClients.createDefault();
-    
+
     // 创建请求对象
     HttpGet httpGet = new HttpGet("http://localhost:8080/user/shop/status");
-    
+
     // 发送请求，接受响应结果
     CloseableHttpResponse response = httpClient.execute(httpGet);
-    
+
     // 获取服务端返回的状态码
     int statusCode = response.getStatusLine().getStatusCode();
     System.out.println("服务端返回的状态码为：" + statusCode);
-    
+
     HttpEntity entity = response.getEntity();
     String body = EntityUtils.toString(entity);
     System.out.println("服务端返回的数据为：" + body);
-    
+
     // 关闭资源
     response.close();
     httpClient.close();
@@ -140,28 +140,28 @@ public void testPOST() throws Exception{
     CloseableHttpClient httpClient = HttpClients.createDefault();
     //创建请求对象
     HttpPost httpPost = new HttpPost("http://localhost:8080/admin/employee/login");
-    
+
     JSONObject jsonObject = new JSONObject();
     jsonObject.put("username","admin");
     jsonObject.put("password","123456");
     StringEntity entity = new StringEntity(jsonObject.toString());
-    
+
     //指定请求编码方式
         entity.setContentEncoding("utf-8");
         // 数据格式
         entity.setContentType("application/json");httpPost.setEntity(entity);
-        
+
         // 发送请求
         httpPost.setEntity(entity);
     CloseableHttpResponse response = httpClient.execute(httpPost);
-    
+
     // 解析返回结果
     int statusCode = response.getStatusLine().getStatusCode();
     System.out.println("响应码为："+statusCode);
     HttpEntity entity1 = response.getEntity();
     String body = EntityUtils.toString(entity1);
     System.out.println("响应数据为："+body);
-    
+
     // 关闭资源
     response.close();
     httpClient.close();

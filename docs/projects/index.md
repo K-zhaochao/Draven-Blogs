@@ -1,98 +1,39 @@
 ---
 title: 项目实战
+description: Draven 的开源项目和实战记录，包括苍穹外卖、黑马点评、智题坊和这个博客的开发实践。
 layout: page
+sidebar: false
+aside: false
 ---
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { data } from './projects.data'
+import { PROJECT_CATEGORY_GROUPS } from '../.vitepress/shared/project'
 import ProjectCard from '../.vitepress/components/ProjectCard.vue'
 import ProjectModal from '../.vitepress/components/ProjectModal.vue'
 
-const manualProjects = data.manualProjects
-const aiProjects = data.aiProjects
-const otherProjects = data.otherProjects
-const demoProjects = data.demoProjects
-
-// Modal 状态
-const modalVisible = ref(false)
-const selectedProject = ref(null)
-
-function onProjectSelect(project) {
-  selectedProject.value = project
-  modalVisible.value = true
-}
+const groups = PROJECT_CATEGORY_GROUPS.filter(group => data.some(p => p.category === group.category))
+const filter = ref('')
+const visible = computed(() => data.filter(p => !filter.value || filter.value === p.category))
+const inProgress = computed(() => visible.value.filter(p => p.status === '进行中').length)
+const selected = ref(null)
 </script>
 
-# 项目实战
-
-> 纸上得来终觉浅，绝知此事要躬行。
-
-学习的最终目的是解决问题。这个板块记录了我参与或主导的项目，从需求分析到技术选型，从编码实现到踩坑修复，尽量完整地还原整个过程。
-
-<div v-if="manualProjects.length > 0">
-
-## 🛠 手搓 / 协作项目
-
-<div class="project-grid">
-  <ProjectCard
-    v-for="p in manualProjects"
-    :key="p.slug"
-    :project="p"
-    @select="onProjectSelect"
-  />
-</div>
-
-</div>
-
-<div v-if="aiProjects.length > 0">
-
-## 🤖 AI Vibe Coding
-
-<div class="project-grid">
-  <ProjectCard
-    v-for="p in aiProjects"
-    :key="p.slug"
-    :project="p"
-    @select="onProjectSelect"
-  />
-</div>
-
-</div>
-
-<div v-if="otherProjects.length > 0">
-
-## 📂 其他项目
-
-<div class="project-grid">
-  <ProjectCard
-    v-for="p in otherProjects"
-    :key="p.slug"
-    :project="p"
-    @select="onProjectSelect"
-  />
-</div>
-
-</div>
-
-<div v-if="demoProjects.length > 0">
-
-## 🧪 Demo
-
-<div class="project-grid">
-  <ProjectCard
-    v-for="p in demoProjects"
-    :key="p.slug"
-    :project="p"
-    @select="onProjectSelect"
-  />
-</div>
-
-</div>
-
-<!-- 大卡片弹窗 -->
-<ProjectModal
-  v-model="modalVisible"
-  :project="selectedProject"
-  :content-html="selectedProject?.contentHtml || ''"
-/>
+<main>
+  <h1 class="section-title">项目实战</h1>
+  <p class="section-lead">纸上得来终觉浅，绝知此事要躬行。这里记录我参与的项目，从技术选型到踩过的坑。</p>
+  <div v-if="data.length" class="project-filters">
+    <div v-if="groups.length > 1" class="filters" role="group" aria-label="项目分类">
+      <button :aria-pressed="!filter" @click="filter = ''">全部项目</button>
+      <button v-for="group in groups" :key="group.category" :aria-pressed="filter === group.category"
+              @click="filter = group.category">{{ group.text }}</button>
+    </div>
+    <p role="status">共 {{ visible.length }} 个项目<span v-if="inProgress"> · {{ inProgress }} 个进行中</span></p>
+  </div>
+  <p v-if="!data.length" class="empty-hint">暂时还没有公开的项目。</p>
+  <div v-else class="project-grid">
+    <ProjectCard v-for="project in visible" :key="project.slug" :project="project" @select="selected = project" />
+  </div>
+  <ProjectModal v-if="selected" :project="selected" @close="selected = null" />
+</main>

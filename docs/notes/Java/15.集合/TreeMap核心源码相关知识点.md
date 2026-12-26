@@ -10,21 +10,21 @@ title: "TreeMap核心源码相关知识点"
 ```java
 K key;					//键
 V value;				//值
-Entry&lt;K,V&gt; left;		//左子节点
-Entry&lt;K,V&gt; right;		//右子节点
-Entry&lt;K,V&gt; parent;		//父节点
+Entry<K,V> left;		//左子节点
+Entry<K,V> right;		//右子节点
+Entry<K,V> parent;		//父节点
 boolean color;			//节点的颜色
 ```
 
 ## 2. TreeMap 类中的核心成员变量
 
 ```java
-public class TreeMap&lt;K,V&gt;{
+public class TreeMap<K,V>{
     //比较器对象，用于自定义键的比较规则
     private final Comparator<? super K> comparator;
 
     //红黑树的根节点
-    private transient Entry&lt;K,V&gt; root;
+    private transient Entry<K,V> root;
 
     //集合中元素的数量（红黑树的节点数）
     private transient int size = 0;
@@ -72,7 +72,7 @@ public V put(K key, V value) {
 //参数三：当键重复时是否覆盖值（true：覆盖；false：不覆盖）
 private V put(K key, V value, boolean replaceOld) {
     //获取根节点的地址值，赋值给局部变量t
-    Entry&lt;K,V&gt; t = root;
+    Entry<K,V> t = root;
     //判断根节点是否为null（第一次添加元素）
     if (t == null) {
         //底层创建Entry对象，作为根节点
@@ -83,7 +83,7 @@ private V put(K key, V value, boolean replaceOld) {
     //存储两个键比较后的结果
     int cmp;
     //存储当前要添加节点的父节点
-    Entry&lt;K,V&gt; parent;
+    Entry<K,V> parent;
     //获取比较器对象
     Comparator<? super K> cpr = comparator;
 
@@ -141,9 +141,9 @@ private V put(K key, V value, boolean replaceOld) {
 ### 4.3 新增节点的方法
 
 ```java
-private void addEntry(K key, V value, Entry&lt;K, V&gt; parent, boolean addToLeft) {
+private void addEntry(K key, V value, Entry<K, V> parent, boolean addToLeft) {
     //创建新的Entry节点，指定父节点
-    Entry&lt;K,V&gt; e = new Entry<>(key, value, parent);
+    Entry<K,V> e = new Entry<>(key, value, parent);
     if (addToLeft) {
         //添加为父节点的左子节点
         parent.left = e;
@@ -163,7 +163,7 @@ private void addEntry(K key, V value, Entry&lt;K, V&gt; parent, boolean addToLef
 ### 4.4 红黑树插入后的调整方法
 
 ```java
-private void fixAfterInsertion(Entry&lt;K,V&gt; x) {
+private void fixAfterInsertion(Entry<K,V> x) {
     //红黑树节点默认颜色为红色
     x.color = RED;
 
@@ -172,7 +172,7 @@ private void fixAfterInsertion(Entry&lt;K,V&gt; x) {
         //判断父节点是爷爷节点的左子节点还是右子节点（用于获取叔叔节点）
         if (parentOf(x) == leftOf(parentOf(parentOf(x)))) {
             //父节点是爷爷节点的左子节点，叔叔节点为爷爷节点的右子节点
-            Entry&lt;K,V&gt; y = rightOf(parentOf(parentOf(x)));
+            Entry<K,V> y = rightOf(parentOf(parentOf(x)));
             if (colorOf(y) == RED) {
                 //情况1：叔叔节点为红色
                 setColor(parentOf(x), BLACK); //父节点设为黑色
@@ -193,7 +193,7 @@ private void fixAfterInsertion(Entry&lt;K,V&gt; x) {
             }
         } else {
             //父节点是爷爷节点的右子节点，叔叔节点为爷爷节点的左子节点
-            Entry&lt;K,V&gt; y = leftOf(parentOf(parentOf(x)));
+            Entry<K,V> y = leftOf(parentOf(parentOf(x)));
             if (colorOf(y) == RED) {
                 //情况1：叔叔节点为红色
                 setColor(parentOf(x), BLACK);
@@ -219,31 +219,31 @@ private void fixAfterInsertion(Entry&lt;K,V&gt; x) {
 }
 
 // 以下是上述代码中用到的辅助方法（源码中存在，此处补充便于理解）
-private Entry&lt;K,V&gt; parentOf(Entry&lt;K,V&gt; e) {
+private Entry<K,V> parentOf(Entry<K,V> e) {
     return (e == null) ? null : e.parent;
 }
 
-private Entry&lt;K,V&gt; leftOf(Entry&lt;K,V&gt; e) {
+private Entry<K,V> leftOf(Entry<K,V> e) {
     return (e == null) ? null : e.left;
 }
 
-private Entry&lt;K,V&gt; rightOf(Entry&lt;K,V&gt; e) {
+private Entry<K,V> rightOf(Entry<K,V> e) {
     return (e == null) ? null : e.right;
 }
 
-private boolean colorOf(Entry&lt;K,V&gt; e) {
+private boolean colorOf(Entry<K,V> e) {
     return (e == null) ? BLACK : e.color;
 }
 
-private void setColor(Entry&lt;K,V&gt; e, boolean color) {
+private void setColor(Entry<K,V> e, boolean color) {
     if (e != null) {
         e.color = color;
     }
 }
 
 // 左旋、右旋方法（源码中存在，此处简化示意）
-private void rotateLeft(Entry&lt;K,V&gt; x) { /* 左旋逻辑 */ }
-private void rotateRight(Entry&lt;K,V&gt; x) { /* 右旋逻辑 */ }
+private void rotateLeft(Entry<K,V> x) { /* 左旋逻辑 */ }
+private void rotateRight(Entry<K,V> x) { /* 右旋逻辑 */ }
 
 // 红黑树颜色常量（源码中定义）
 private static final boolean RED = false;

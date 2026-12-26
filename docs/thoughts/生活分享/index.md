@@ -9,8 +9,8 @@ order: 3
 
 程序员不只有代码，还有柴米油盐、兴趣爱好和偶尔的诗与远方。
 
-<!-- @auto-index:start -->
+<script setup>
+import ThoughtList from "../../.vitepress/components/ThoughtList.vue"
+</script>
 
-暂无内容，敬请期待。
-
-<!-- @auto-index:end -->
+<ThoughtList category="生活分享" />

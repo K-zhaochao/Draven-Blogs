@@ -94,7 +94,7 @@ public class FileOutputStreamConstructor throws IOException {
 public class FOSWrite {
     public static void main(String[] args) throws IOException {
         // 使用文件名称创建流对象
-        FileOutputStream fos = new FileOutputStream("fos.txt");     
+        FileOutputStream fos = new FileOutputStream("fos.txt");
           // 写出数据
           fos.write(97); // 写出第1个字节
           fos.write(98); // 写出第2个字节
@@ -118,7 +118,7 @@ abc
 public class FOSWrite {
     public static void main(String[] args) throws IOException {
         // 使用文件名称创建流对象
-        FileOutputStream fos = new FileOutputStream("fos.txt");     
+        FileOutputStream fos = new FileOutputStream("fos.txt");
           // 字符串转换为字节数组
           byte[] b = "黑马程序员".getBytes();
           // 写出字节数组数据
@@ -137,7 +137,7 @@ public class FOSWrite {
 public class FOSWrite {
     public static void main(String[] args) throws IOException {
         // 使用文件名称创建流对象
-        FileOutputStream fos = new FileOutputStream("fos.txt");     
+        FileOutputStream fos = new FileOutputStream("fos.txt");
           // 字符串转换为字节数组
           byte[] b = "abcde".getBytes();
         // 写出从索引2开始，2个字节。索引2是c，两个字节，也就是cd。
@@ -163,7 +163,7 @@ cd
 public class FOSWrite {
     public static void main(String[] args) throws IOException {
         // 使用文件名称创建流对象
-        FileOutputStream fos = new FileOutputStream("fos.txt"，true);     
+        FileOutputStream fos = new FileOutputStream("fos.txt"，true);
           // 字符串转换为字节数组
           byte[] b = "abcde".getBytes();
         // 写出从索引2开始，2个字节。索引2是c，两个字节，也就是cd。
@@ -186,7 +186,7 @@ Windows系统里，换行符号是`\r\n` 。把
 public class FOSWrite {
     public static void main(String[] args) throws IOException {
         // 使用文件名称创建流对象
-        FileOutputStream fos = new FileOutputStream("fos.txt");  
+        FileOutputStream fos = new FileOutputStream("fos.txt");
           // 定义字节数组
           byte[] words = {97,98,99,100,101};
           // 遍历数组
@@ -330,7 +330,7 @@ public class FISRead {
            FileInputStream fis = new FileInputStream("read.txt"); // 文件中为abcde
           // 定义变量，作为有效个数
         int len ；
-        // 定义字节数组，作为装字节数据的容器   
+        // 定义字节数组，作为装字节数据的容器
         byte[] b = new byte[2];
         // 循环读取
         while (( len= fis.read(b))!=-1) {
@@ -357,7 +357,7 @@ public class FISRead {
            FileInputStream fis = new FileInputStream("read.txt"); // 文件中为abcde
           // 定义变量，作为有效个数
         int len ；
-        // 定义字节数组，作为装字节数据的容器   
+        // 定义字节数组，作为装字节数据的容器
         byte[] b = new byte[2];
         // 循环读取
         while (( len= fis.read(b))!=-1) {
@@ -592,7 +592,7 @@ public class FileWriterConstructor {
 public class FWWrite {
     public static void main(String[] args) throws IOException {
         // 使用文件名称创建流对象
-        FileWriter fw = new FileWriter("fw.txt");     
+        FileWriter fw = new FileWriter("fw.txt");
           // 写出数据
           fw.write(97); // 写出第1个字符
           fw.write('b'); // 写出第2个字符
@@ -654,7 +654,7 @@ public class FWWrite {
 public class FWWrite {
     public static void main(String[] args) throws IOException {
         // 使用文件名称创建流对象
-        FileWriter fw = new FileWriter("fw.txt");     
+        FileWriter fw = new FileWriter("fw.txt");
           // 字符串转换为字节数组
           char[] chars = "黑马程序员".toCharArray();
 
@@ -676,7 +676,7 @@ public class FWWrite {
 public class FWWrite {
     public static void main(String[] args) throws IOException {
         // 使用文件名称创建流对象
-        FileWriter fw = new FileWriter("fw.txt");     
+        FileWriter fw = new FileWriter("fw.txt");
           // 字符串
           String msg = "黑马程序员";
 
@@ -698,7 +698,7 @@ public class FWWrite {
 public class FWWrite {
     public static void main(String[] args) throws IOException {
         // 使用文件名称创建流对象，可以续写数据
-        FileWriter fw = new FileWriter("fw.txt"，true);     
+        FileWriter fw = new FileWriter("fw.txt"，true);
           // 写出字符串
         fw.write("黑马");
           // 写出换行
@@ -967,7 +967,7 @@ public class Test03 {
         String str = sb.toString();
         String[] arrStr = str.split("-");//2-1-9-4-7-8
 
-        ArrayList&lt;Integer&gt; list = new ArrayList<>();
+        ArrayList<Integer> list = new ArrayList<>();
         for (String s : arrStr) {
             int i = Integer.parseInt(s);
             list.add(i);

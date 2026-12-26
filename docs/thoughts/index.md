@@ -1,32 +1,17 @@
 ---
 title: 我的博客
+description: Draven 的技术总结、认知感悟与生活分享。
+layout: page
+sidebar: false
+aside: false
 ---
 
-# 我的博客
+<script setup>
+import ThoughtList from '../.vitepress/components/ThoughtList.vue'
+</script>
 
-> 技术总结、认知感悟、生活分享 —— 这里是我在各个方面的思考与记录。
-
-这里没有固定的模板，只有我想说的一些话。可能是对某个技术的深入总结，可能是生活中的一些感悟，也可能是某个瞬间的记录。
-
----
-
-### 📝 [技术总结](技术总结/index.md)
-
-深入技术细节，记录学习过程中踩过的坑和总结的经验。
-
-### 💭 [认知感悟](认知感悟/index.md)
-
-对技术、学习和成长的思考与感悟。偶尔停下来想一想，比埋头苦干更重要。
-
-### ☕ [生活分享](生活分享/index.md)
-
-代码之外的生活琐碎与个人分享。程序员不只有代码，还有兴趣爱好和偶尔的诗与远方。
-
-如果你有不同的看法，欢迎来 [GitHub](https://github.com/K-zhaochao/Draven-Blogs/issues) 讨论。
-:::
-
----
-
-## 文章列表
-
-*暂时还没有文章，但很快会有的。*
+<main>
+  <h1 class="section-title">我的博客</h1>
+  <p class="section-lead">这里没有固定的模板，只有我想说的一些话。可能是对某个技术的深入总结，也可能是生活里某个瞬间的记录。</p>
+  <ThoughtList />
+</main>

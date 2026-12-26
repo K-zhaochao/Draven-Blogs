@@ -92,7 +92,7 @@ IOUtils.writeLines(Collection<?> lines, String lineEnding, OutputStream output, 
 ``` java
 IOUtils.read(InputStream input, byte[] buffer)
 
-IOUtils.read(InputStream input, byte[] buffer, int offset, int length) 
+IOUtils.read(InputStream input, byte[] buffer, int offset, int length)
 
 IOUtils.read(Reader input, char[] buffer)
 
@@ -126,7 +126,7 @@ IOUtils.readFully(InputStream input, int length)
 
 IOUtils.readFully(InputStream input, byte[] buffer)
 
-IOUtils.readFully(InputStream input, byte[] buffer, int offset, int length) 
+IOUtils.readFully(InputStream input, byte[] buffer, int offset, int length)
 
 IOUtils.readFully(Reader input, char[] buffer)
 
@@ -399,7 +399,7 @@ FilenameUtils.separatorsToUnix(String path) // 转换分隔符为linux系统分�
 FilenameUtils.separatorsToWindows(String path)
 
 // 判断文件路径是否相同，非格式化
-FilenameUtils.equals(String filename1, String filename2) 
+FilenameUtils.equals(String filename1, String filename2)
 
 // 判断文件路径是否相同，格式化
 FilenameUtils.equalsNormalized(String filename1, String filename2)

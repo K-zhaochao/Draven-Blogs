@@ -1,0 +1,30 @@
+export const resources = [
+  { title: '后端开发', links: [
+    { name: 'Java', href: 'https://liaoxuefeng.com/books/java/introduction/index.html' },
+    { name: 'Spring Boot', href: 'https://spring.io/projects/spring-boot/' },
+    { name: 'MySQL', href: 'https://www.runoob.com/mysql/mysql-tutorial.html' },
+    { name: 'Redis', href: 'https://www.runoob.com/redis/redis-tutorial.html' },
+    { name: 'MyBatis', href: 'https://mybatis.org/mybatis-3/zh_CN/index.html' },
+    { name: 'MyBatis-Plus', href: 'https://baomidou.com/' },
+    { name: 'Maven', href: 'https://maven.apache.org/guides/' },
+    { name: 'Tomcat', href: 'https://tomcat.apache.org/' },
+    { name: 'Nginx', href: 'https://www.runoob.com/w3cnote/nginx-setup-intro.html' },
+  ] },
+  { title: '编程语言与前端', links: [
+    { name: 'Python', href: 'https://liaoxuefeng.com/books/python/introduction/index.html' },
+    { name: 'C', href: 'https://www.runoob.com/cprogramming/c-tutorial.html' },
+    { name: 'C++', href: 'https://www.runoob.com/cplusplus/cpp-tutorial.html' },
+    { name: 'HTML', href: 'https://developer.mozilla.org/zh-CN/docs/Web/HTML' },
+    { name: 'CSS', href: 'https://developer.mozilla.org/zh-CN/docs/Web/CSS' },
+    { name: 'JavaScript', href: 'https://zh.javascript.info/' },
+    { name: 'Vue 3', href: 'https://cn.vuejs.org/' },
+    { name: 'VitePress', href: 'https://vitepress.dev/zh/' },
+  ] },
+  { title: '工具与环境', links: [
+    { name: 'Git', href: 'https://liaoxuefeng.com/books/git/introduction/index.html' },
+    { name: 'Docker', href: 'https://www.runoob.com/docker/docker-tutorial.html' },
+    { name: 'Linux', href: 'https://www.runoob.com/linux/linux-tutorial.html' },
+    { name: 'IDEA', href: 'https://www.jetbrains.com/zh-cn/idea/' },
+    { name: 'VS Code', href: 'https://code.visualstudio.com/' },
+  ] },
+]

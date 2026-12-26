@@ -4,21 +4,20 @@ category: ai-vibe
 github: K-zhaochao/AnswerSystem
 status: 进行中
 techStack:
-  - 待更新
+  - Vue 3
+  - Element Plus
+  - FastAPI
+  - PyInstaller
 order: 2
-stars: 2
+stars: 1
 lastPush: '2026-01-01'
 language: Python
-description: 一个能在题库中随机抽取出题目，并按照想要的试卷类型来生成试卷的答题系统。
+description: 从题库中按题型和难度组卷，支持在线答题、自动评分与错题回顾。
 ---
 
-AI Vibe Coding 项目，智能答题系统。
+# 智题坊
 
 <!-- @sync-readme:start -->
-
-> 以下内容由 `sync-projects.mjs` 自动从 [GitHub 仓库](https://github.com/K-zhaochao/AnswerSystem) 的 README.md 同步。
-
-# 智题坊
 
 一个功能完善的智能答题系统，采用 **Vue 3 + Element Plus + FastAPI** 技术栈构建，通过 **PyInstaller** 打包为桌面应用程序。支持题库管理、智能组卷、在线答题、自动评分和 AI 辅助功能。
 
@@ -227,7 +226,7 @@ pyinstaller build.spec
 ### 支持的 AI 提供商
 
 - **OpenAI**：GPT-4、GPT-3.5
-- **火山引擎**：Doubao 系列（[配置指南](resources/火山引擎配置指南.md)）
+- **火山引擎**：Doubao 系列（[配置指南](https://github.com/K-zhaochao/AnswerSystem/blob/HEAD/resources/%E7%81%AB%E5%B1%B1%E5%BC%95%E6%93%8E%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97.md)）
 - **Azure OpenAI Service**
 - 其他兼容 OpenAI API 的服务
 
@@ -245,54 +244,6 @@ pyinstaller build.spec
 - **GitHub**：[K-zhaochao](https://github.com/K-zhaochao)
 - **赞助支持**：[爱发电](https://afdian.com/a/draven323)
 
+> [在 GitHub 查看项目文档](https://github.com/K-zhaochao/AnswerSystem#readme)
+
 <!-- @sync-readme:end -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,4 +1,3 @@
-# 通过 npm run build 统一执行：同步笔记 → 同步项目 → TinaCMS 构建 → VitePress 构建，然后部署到 GitHub Pages。
 name: Deploy VitePress to GitHub Pages
 
 on:
@@ -8,8 +7,7 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
   group: "pages"
@@ -20,14 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-      TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID }}
-      TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
@@ -37,6 +33,24 @@ jobs:
         uses: actions/configure-pages@v6
       - name: Install dependencies
         run: npm ci
+      - name: Check site and synchronization scripts
+        run: npm run check
+      - name: Restore image previews
+        uses: actions/cache@v4
+        with:
+          path: docs/public/note-previews
+          key: previews-${{ hashFiles('scripts/optimize-images.mjs') }}-${{ hashFiles('Draven_Note/Draven_Note_Images/**') }}
+          restore-keys: |
+            previews-${{ hashFiles('scripts/optimize-images.mjs') }}-
+      - name: Update project information
+        run: npm run sync:projects
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build TinaCMS
+        run: npm run tina:build
+        env:
+          TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID }}
+          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
       - name: Build site
         run: npm run build
       - name: Upload artifact
@@ -45,6 +59,9 @@ jobs:
           path: docs/.vitepress/dist
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

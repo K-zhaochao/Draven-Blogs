@@ -8,8 +8,8 @@ order: 1
 > 深入技术细节，记录学习过程中踩过的坑和总结的经验。
 > 这个栏目专注于各个技术领域的深入学习与总结。
 
-<!-- @auto-index:start -->
+<script setup>
+import ThoughtList from "../../.vitepress/components/ThoughtList.vue"
+</script>
 
-暂无内容，敬请期待。
-
-<!-- @auto-index:end -->
+<ThoughtList category="技术总结" />

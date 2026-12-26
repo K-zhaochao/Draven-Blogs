@@ -25,232 +25,72 @@ This is my personal blog for recording learning, practice, and reflections. It m
 
 ---
 
-## 🧰 Tech Stack
+## From notes to a website
 
-| Layer | Tech | Purpose |
-|:---:|------|------|
-| 🖊️ Writing | Obsidian + Markdown | Local note-taking with wikilinks & image management |
-| 🧩 CMS | TinaCMS | Visual content management (blog / projects) |
-| ⚡ Framework | VitePress + Vue 3 | Static site generation & custom theme |
-| 🔧 Scripts | Node.js (chokidar) | Syntax cleaning / hot-reload sync / Wiki link resolver |
-| 🛡️ Quality | markdownlint + TypeScript | Content linting & type checking |
-| 🚀 Deploy | GitHub Actions + Pages | CI/CD automated build & publish |
+I write my notes in Obsidian and keep project examples alongside the problems they solve. VitePress, Vue 3 and TypeScript turn those files into a static site. The [homepage](https://matehub.top/) shows recent changes. The [note directory](https://matehub.top/notes/) lets readers filter by topic, chapter or title.
 
----
+- Git history on the source files determines the update dates. The theme can follow the system or use a saved light or dark preference.
+- Local search accepts Chinese phrases and code terms. Use `Ctrl + K` or `⌘ + K` to open search and `Esc` to close it.
+- Articles use compact WebP previews where they reduce download size. Open an image with a click or the keyboard to view the original.
+- Projects have category filters, previews and permanent pages. Blog entries appear in their sections automatically. Friend links can include an RSS feed.
+- [Subscribe to the site feed](https://matehub.top/feed.xml) for the 20 most recently updated notes and blog posts.
 
-## ✨ Features
+## Run locally
 
-<table>
-  <tr>
-    <td width="50%">
-      <h4>📝 Source-Output Separation</h4>
-      <p><code>Draven_Note/</code> as the single editing space; <code>docs/notes/</code> auto-generated & not committed</p>
-    </td>
-    <td width="50%">
-      <h4>🔄 Frictionless Automation</h4>
-      <p><code>git push</code> → auto syntax cleaning → build → deploy, fully hands-off</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h4>🎨 Cyberpunk Purple Theme</h4>
-      <p>Custom VitePress theme with dark mode + neon purple accents</p>
-    </td>
-    <td>
-      <h4>🔍 Full-Text Search</h4>
-      <p>Built-in VitePress search — locate notes & articles in seconds</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h4>📱 Responsive Design</h4>
-      <p>Desktop / tablet / mobile — optimized reading experience across all devices</p>
-    </td>
-    <td>
-      <h4>🚀 Enhanced Project Showcase</h4>
-      <p>GitHub status auto-tracking, category grouping, dual-link buttons, mobile bottom sheet</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h4>🏠 Homepage Dashboard</h4>
-      <p>Tech stack tag cloud, note category shortcuts, project stats (count · Stars)</p>
-    </td>
-    <td>
-      <h4>🤝 Friend Links</h4>
-      <p>Dedicated friend-links page, card-style display + JSON-driven data, email-based exchange</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h4>📂 Auto Index Markers</h4>
-      <p><code>&lt;!-- @auto-index --&gt;</code> markers in note indexes — the script updates only the auto-index section, never overwrites handwritten content</p>
-    </td>
-    <td></td>
-  </tr>
-</table>
-
----
-
-## 💡 Why This Project?
-
-> The faintest ink is better than the best memory. No matter how many tutorials you watch, if you don't turn them into your own output, they will eventually be forgotten.
-
-This site was built to create a **low-friction, local-first content publishing pipeline**:
-
-```
-  I just write Markdown, quietly
-              ↓
-  Layout / Build / Publish → fully automated
-```
-
----
-
-## 🛠️ Workflow Architecture
-
-### 1. 📝 Learning Notes: Obsidian → Auto Sync
-
-If you use Obsidian, you know the struggle: `[[wikilinks]]` and `![[image syntax]]` simply don't render in most frontend frameworks.
-
-My solution: **source isolation + auto cleaning + generated output is not committed**.
-
-```
-┌─────────────────────────────────────────────────────┐
-│  Draven_Note/  (Obsidian vault — source of truth)   │
-│  ├── Java/        ├── Python/      ├── Redis/       │
-│  └── Draven_Note_Images/  (image assets, dir junction)│
-│                         │                           │
-│    Windows mklink /J ──→┘  (public dir, zero copy)  │
-│                         │                           │
-│  scripts/sync.mjs ──────→  syntax cleaning + index  │
-│    • [[wikilink]]  →  [text](./path.md)             │
-│    • ![[image]]    →  ![](./image.png)              │
-│    • Callout blocks →  VitePress-compatible         │
-│    • Auto-index markers →  append-only index blocks │
-│    • WikiLink/Image resolvers → smart path matching │
-│                         │                           │
-│  docs/notes/  ←──────────  auto-generated (ignored) │
-│    (consumed by VitePress, generated at build time) │
-└─────────────────────────────────────────────────────┘
-```
-
-### 2. 🧩 Blog & Projects: TinaCMS Visual Management
-
-- Visit `/admin/` in your browser → WYSIWYG editor
-- Content stored as Markdown in Git, fully isolated from Obsidian notes
-- `tina/config.ts` defines Collection Schema: `thoughts` / `projects`
-
-### 3. 🚀 Deployment Pipeline
-
-```mermaid
-graph LR
-    A[git push main] --> B[npm run build]
-    B --> C[sync.mjs + sync-projects.mjs]
-    C --> D[tinacms build]
-    D --> E[vitepress build]
-    E --> F[GitHub Pages]
-```
-
----
-
-## 📁 Project Structure
-
-```
-Draven-Blogs/
-├── Draven_Note/              ← Obsidian vault (just write here)
-│   ├── Java/                 #   Java learning notes
-│   ├── JavaWeb/              #   JavaWeb notes
-│   ├── Python/               #   Python notes
-│   ├── Redis/                #   Redis notes
-│   ├── 苍穹外卖/              #   Project practice notes
-│   └── Draven_Note_Images/   #   Image assets (mklink → public, excluded from sync)
-│
-├── docs/                     ← VitePress frontend
-│   ├── .vitepress/           #   Config & custom theme
-│   │   ├── config.mts        #     Site config
-│   │   ├── theme/            #     custom.css theme styles
-│   │   ├── components/       #     ProjectCard / ProjectModal / FriendCard
-│   │   └── shared/           #     project.ts / friend.ts shared types
-│   ├── friends/              #   ← Friend-links page (JSON-driven)
-│   ├── notes/                #   ← Auto-generated by sync.mjs (not committed)
-│   ├── thoughts/             #   ← Managed by TinaCMS
-│   ├── projects/             #   ← Managed by TinaCMS + data loaders
-│   └── public/               #   Static assets
-│       ├── logo.svg          #     Localized logo
-│       ├── admin/            #     TinaCMS Admin UI
-│       └── Draven_Note_Images/ #   Images (mklink junction)
-│
-├── tina/                     ← TinaCMS configuration
-│   ├── config.ts             #   Collection Schema definitions
-│   └── __generated__/        #   Auto-generated Client/Types
-│
-├── scripts/                  ← Automation toolchain
-│   ├── sync.mjs              #   Obsidian → VitePress syntax cleaning + indexing
-│   └── sync-projects.mjs     #   GitHub API → project frontmatter + README sync
-│
-├── .github/workflows/        ← CI/CD auto-deployment
-│   └── deploy-vitepress.yml  #   npm run build → GitHub Pages
-│
-├── .env.example              #   Environment variable template
-├── .markdownlint.json        #   Markdown lint config
-├── tsconfig.json             #   TypeScript config
-├── package.json              #   Dependencies & scripts
-└── README.md                 #   You are reading this
-```
-
----
-
-## 🚀 Local Development
+Use Node.js 22 and npm from the project root. The static site works with the project information in the checkout and needs no GitHub or TinaCMS credentials.
 
 ```bash
-# Install dependencies
-npm install
-
-# Setup environment (first time)
-cp .env.example .env
-# Edit .env and fill in TINA_CLIENT_ID / TINA_TOKEN
-
-# Start dev server (sync notes + sync projects + TinaCMS + VitePress)
-npm run dev
+npm ci
+npm run dev:site
 ```
 
-### Available Commands
+Visit `http://localhost:5173/`. To preview changes while writing in Obsidian, run `npm run watch` in a second terminal. The first production build generates article previews. Later builds reuse previews for identical image content.
 
-| Command | Description |
-|------|------|
-| `npm run dev` | Sync notes & projects + TinaCMS + VitePress dev server |
-| `npm run build` | Sync + TinaCMS build + VitePress production build |
-| `npm run build:strict` | Same as build + strict internal dead-link check |
-| `npm run sync` | Only sync notes + project info |
-| `npm run sync:notes` | Only sync notes |
-| `npm run sync:projects` | Only sync project info |
-| `npm run watch` | Watch note changes & sync in real-time |
-| `npm run lint:md` | Markdown syntax lint |
-| `npm run check` | Full check entry (currently = lint:md) |
-| `npm run preview` | Preview production build |
+```bash
+npm run check
+npm run build
+npm run preview
+```
 
-After startup:
+### Content locations
 
-- 🏠 Blog → `http://localhost:5173/`
-- ✏️ TinaCMS Editor → `http://localhost:5173/admin/index.html`
+| Content | Edit here | How it updates |
+| --- | --- | --- |
+| Notes | `Draven_Note/` | Write in Obsidian and run `npm run sync:notes` |
+| Illustrations | `Draven_Note/Draven_Note_Images/` | Sync originals, then generate previews during the build |
+| Posts | `docs/thoughts/<section>/<post>.md` | Edit Markdown or use TinaCMS |
+| Projects | `docs/projects/<project>/index.md` | Write the introduction and metadata, then sync GitHub information as needed |
+| Friends | `docs/friends/friends.json` | Set a name, URL and description, plus an optional avatar, topics and RSS |
+| Resources | `docs/.vitepress/shared/resources.ts` | Maintain the homepage links by topic |
 
----
+`docs/notes/` contains generated pages tracked in Git. Edit source notes and commit the synchronized copies with them. The script converts Obsidian links, embedded images and callouts while preserving code examples and generic types.
 
-## ⚙️ CI/CD Deployment
+On directory pages the script manages the text between `@auto-index:start` and `@auto-index:end`. Keep handwritten content outside that region. The same principle applies to the project markers `@sync-readme:start` and `@sync-readme:end`.
 
-Automatically deployed to **GitHub Pages** via **GitHub Actions** on every push to `main`. The workflow file is `.github/workflows/deploy-vitepress.yml` and runs `npm run build` for the full pipeline.
+### Commands
 
-### Required Secrets
+| Command | Purpose |
+| --- | --- |
+| `npm run dev:site` | Sync notes and start VitePress |
+| `npm run dev` | Sync notes and run TinaCMS with VitePress |
+| `npm run watch` | Watch note and image changes, renames and deletions |
+| `npm run sync:projects` | Refresh repository metadata and README sections from GitHub |
+| `npm run sync` | Sync notes and projects |
+| `npm run optimize:images` | Generate previews and dimensions from the synchronized originals |
+| `npm run check` | Run type checks, regression tests and site Markdown linting |
+| `npm run lint:md` | Include raw Obsidian notes in Markdown linting |
+| `npm run build` | Sync notes, process images, build and validate the static site |
+| `npm run build:strict` | Compatibility alias for the standard build, which always checks internal links |
+| `npm run check:site` | Check generated headings, canonical links, assets and fragment targets |
+| `npm run build:full` | Update GitHub data, build the TinaCMS Cloud admin and generate the site |
 
-Configure in **Settings → Secrets and variables → Actions**:
+## TinaCMS and deployment
 
-| Secret | Description |
-|--------|-------------|
-| `TINA_CLIENT_ID` | TinaCMS Cloud project Client ID |
-| `TINA_TOKEN` | TinaCMS Cloud API Token (Content Read-only) |
-| `GITHUB_TOKEN` | (Optional) Increases sync-projects.mjs API rate limit |
+The local editor runs at `http://localhost:5173/admin/index.html`. For a TinaCMS Cloud build, copy `.env.example` to `.env` and set `TINA_CLIENT_ID` and a read-only `TINA_TOKEN`. You can set the optional environment variable `GITHUB_TOKEN` to raise the API limit for local GitHub sync. Keep tokens and `.env` out of Git.
 
-> `.env.example` provides a local development template — copy it to `.env` and fill in your values.
+On pushes to `main` or manual runs, `.github/workflows/deploy-vitepress.yml` checks out the full history, installs dependencies, runs checks and restores cached image previews. It refreshes projects, builds TinaCMS and VitePress, then deploys `docs/.vitepress/dist/` to GitHub Pages. Store both TinaCMS values in repository secrets. GitHub Actions supplies `GITHUB_TOKEN`.
+
+The published URL is `https://matehub.top`. If it changes, update the canonical links and sitemap in `docs/.vitepress/config.mts` and check `docs/public/robots.txt`.
 
 ---
 

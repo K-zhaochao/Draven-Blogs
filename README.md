@@ -25,232 +25,76 @@ Hi，我是 **[K-zhaochao](https://github.com/K-zhaochao)**，一名 24 级计�
 
 ---
 
-## 🧰 技术栈
+<!-- @project-overview -->
 
-| 层级     | 技术                     | 用途               |
-|:------:| ---------------------- | ---------------- |
-| 🖊️ 写作 | Obsidian + Markdown    | 本地笔记编写，双链 & 图片管理 |
-| 🧩 CMS | TinaCMS                | 可视化内容管理（博客/项目）   |
-| ⚡ 框架   | VitePress + Vue 3      | 静态站点生成 & 自定义主题   |
-| 🔧 脚本  | Node.js (chokidar)     | 语法清洗 / 热重载同步 / Wiki 链接解析 |
-| 🛡️ 质量  | markdownlint + TypeScript | 内容规范 & 类型检查 |
-| 🚀 部署  | GitHub Actions + Pages | CI/CD 自动构建与发布    |
-
----
-
-## ✨ 特性
-
-<table>
-  <tr>
-    <td width="50%">
-      <h4>📝 源输出分离</h4>
-      <p><code>Draven_Note/</code> 作为 Obsidian 唯一编辑区；<code>docs/notes/</code> 为自动生成产物，不提交到仓库</p>
-    </td>
-    <td width="50%">
-      <h4>🔄 零摩擦自动化</h4>
-      <p><code>git push</code> → 自动语法清洗 → 构建 → 部署，全程无感</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h4>🎨 赛博朋克紫色主题</h4>
-      <p>自定义 VitePress 主题，暗色系 + 霓虹紫点缀，极客风拉满</p>
-    </td>
-    <td>
-      <h4>🔍 全文搜索</h4>
-      <p>VitePress 内置搜索，笔记 / 文章内容秒级定位</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h4>📱 响应式设计</h4>
-      <p>桌面 / 平板 / 手机全端适配，移动端阅读体验优化</p>
-    </td>
-    <td>
-      <h4>🚀 项目展示增强</h4>
-      <p>GitHub 状态自动追踪、分类目录、双链接按钮、移动端 Bottom Sheet</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h4>🏠 首页信息看板</h4>
-      <p>技术栈标签云、笔记分类入口、项目统计（数量 · Stars）一键直达</p>
-    </td>
-    <td>
-      <h4>🤝 友链交换</h4>
-      <p>独立友链页面，卡片式展示 + JSON 数据驱动，支持邮件申请交换</p>
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <h4>📂 自动目录标记</h4>
-      <p>笔记 <code>index.md</code> 使用 <code>&lt;!-- @auto-index --&gt;</code> 标记，脚本只更新自动目录区，不覆盖手写内容</p>
-    </td>
-    <td></td>
-  </tr>
-</table>
-
----
-
-## 💡 为什么有这个项目？
+## 从学习笔记到网站
 
 > 好记性不如烂笔头。看过再多教程，如果不转化为自己的输出，最终也会被慢慢遗忘。
 
-建这个站的初衷，是搭建一套 **低阻力、纯本地体验的内容输出流水线**：
+我在 Obsidian 里写笔记，把项目里遇到的问题、解决办法和代码示例放在一起。网站用 VitePress、Vue 3 和 TypeScript 构建。打开[博客首页](https://matehub.top/)可以看到最近更新，也可以去[学习笔记](https://matehub.top/notes/)按章节查找内容。
 
-```
-  我只需要安静地写 Markdown
-              ↓
-  排版 / 编译 / 发布 → 全部交给自动化
-```
+- 首页用 Git 中源文件的提交时间排序，支持浅色、深色和跟随系统三种主题。
+- 站内搜索支持中文词组和代码关键字。按 `Ctrl + K` 或 `⌘ + K` 打开，按 `Esc` 退出。
+- 笔记正文优先使用压缩后的 WebP 预览图。点击插图或用键盘打开，可查看原始分辨率。
+- 项目支持分类、快速预览和独立详情页。博客按栏目列出文章，友链支持 RSS 和邮件申请。
+- [订阅本站 RSS](https://matehub.top/feed.xml) 可以在阅读器里查看最近更新的 20 篇笔记和博客文章。
 
----
+## 本地运行
 
-## 🛠️ 工作流架构
-
-### 1. 📝 学习笔记：Obsidian 本地编写 → 自动同步
-
-如果你也用 Obsidian 记笔记，你一定懂：`[[双向链接]]` 和 `![[图片语法]]` 在大多数前端框架里根本无法直接渲染。
-
-为了解决这个问题，我设计了一套 **源隔离 + 自动清洗 + 生成物不提交** 方案：
-
-```
-┌─────────────────────────────────────────────────────┐
-│  Draven_Note/  (Obsidian 笔记源，真实内容驻地)        │
-│  ├── Java/        ├── Python/      ├── Redis/       │
-│  └── Draven_Note_Images/  (图片素材，仅目录联接)      │
-│                         │                           │
-│    Windows mklink /J ──→┘  (public 目录，零冗余)     │
-│                         │                           │
-│  scripts/sync.mjs ──────→  语法清洗与索引            │
-│    • [[wikilink]]  →  [text](./path.md)             │
-│    • ![[image]]    →  ![](./image.png)              │
-│    • Callout 语法  →  VitePress 兼容块               │
-│    • 自动目录标记  →  index.md 目录区只增不删         │
-│    • WikiLink/图片解析器 → 智能路径匹配               │
-│                         │                           │
-│  docs/notes/  ←──────────  自动输出（已忽略提交）     │
-│    (VitePress 直接消费，构建时自动生成)               │
-└─────────────────────────────────────────────────────┘
-```
-
-### 2. 🧩 博客 & 项目：TinaCMS 可视化管理
-
-- 浏览器访问 `/admin/` → 所见即所得编辑器
-- 内容以 Markdown 存于 Git，与 Obsidian 笔记完全隔离
-- `tina/config.ts` 定义 Collection Schema：`thoughts` / `projects`
-
-### 3. 🚀 部署流水线
-
-```mermaid
-graph LR
-    A[git push main] --> B[npm run build]
-    B --> C[sync.mjs + sync-projects.mjs]
-    C --> D[tinacms build]
-    D --> E[vitepress build]
-    E --> F[GitHub Pages]
-```
-
----
-
-## 📁 项目结构
-
-```
-Draven-Blogs/
-├── Draven_Note/              ← Obsidian 笔记源（你只管在这里写）
-│   ├── Java/                 #   Java 学习笔记
-│   ├── JavaWeb/              #   JavaWeb 笔记
-│   ├── Python/               #   Python 笔记
-│   ├── Redis/                #   Redis 笔记
-│   ├── 苍穹外卖/              #   项目实战笔记
-│   └── Draven_Note_Images/   #   图片资源（mklink → public，不参与同步）
-│
-├── docs/                     ← VitePress 前端项目
-│   ├── .vitepress/           #   配置 & 自定义主题
-│   │   ├── config.mts        #     站点配置
-│   │   ├── theme/            #     custom.css 主题样式
-│   │   ├── components/       #     ProjectCard / ProjectModal / FriendCard
-│   │   └── shared/           #     project.ts / friend.ts 共享类型
-│   ├── friends/              #   ← 友链页（JSON 数据驱动）
-│   ├── notes/                #   ← sync.mjs 自动生成（已忽略提交）
-│   ├── thoughts/             #   ← TinaCMS 管理
-│   ├── projects/             #   ← TinaCMS 管理 + 数据加载器
-│   └── public/               #   静态资源
-│       ├── logo.svg          #     本地化 Logo
-│       ├── admin/            #     TinaCMS Admin UI
-│       └── Draven_Note_Images/ #   图片（mklink）
-│
-├── tina/                     ← TinaCMS 配置
-│   ├── config.ts             #   Collection Schema 定义
-│   └── __generated__/        #   自动生成 Client/Types
-│
-├── scripts/                  ← 自动化工具链
-│   ├── sync.mjs              #   Obsidian → VitePress 语法清洗 + 索引
-│   └── sync-projects.mjs     #   GitHub API → 项目 frontmatter + README 同步
-│
-├── .github/workflows/        ← CI/CD 自动部署
-│   └── deploy-vitepress.yml  #   npm run build → GitHub Pages
-│
-├── .env.example              #   环境变量模板
-├── .markdownlint.json        #   Markdown 规范配置
-├── tsconfig.json             #   TypeScript 配置
-├── package.json              #   依赖与脚本
-└── README.md                 #   你正在看这个
-```
-
----
-
-## 🚀 本地开发
+使用 Node.js 22 和 npm，在仓库根目录运行下面的命令。静态站开发和构建都可以使用仓库里的项目资料，无需 GitHub 或 TinaCMS 密钥。
 
 ```bash
-# 安装依赖
-npm install
-
-# 配置环境变量（首次使用）
-cp .env.example .env
-# 编辑 .env 填入 TINA_CLIENT_ID / TINA_TOKEN
-
-# 启动开发服务器（同步笔记 + 同步项目 + TinaCMS + VitePress）
-npm run dev
+npm ci
+npm run dev:site
 ```
 
-### 可用命令
+浏览器打开 `http://localhost:5173/`。如需一边在 Obsidian 写作一边预览，另开一个终端运行 `npm run watch`。首次生产构建会为插图生成预览，后续构建按图片内容复用缓存。
 
-| 命令                 | 说明                               |
-| ------------------ | -------------------------------- |
-| `npm run dev`      | 同步笔记&项目 + TinaCMS + VitePress 开发服务器 |
-| `npm run build`    | 同步 + TinaCMS 构建 + VitePress 生产构建 |
-| `npm run build:strict` | 同上 + 内部死链严格检查 |
-| `npm run sync`     | 仅执行笔记同步 + 项目信息同步                 |
-| `npm run sync:notes` | 仅执行笔记同步                 |
-| `npm run sync:projects` | 仅执行项目信息同步                 |
-| `npm run watch`    | 监听笔记变化，实时同步                      |
-| `npm run lint:md`  | Markdown 语法规范检查 |
-| `npm run check`    | 总校验入口（当前 = lint:md） |
-| `npm run preview`  | 预览生产构建产物                         |
+```bash
+npm run check
+npm run build
+npm run preview
+```
 
-启动后：
+### 内容维护
 
-- 🏠 博客首页 → `http://localhost:5173/`
-- ✏️ TinaCMS 编辑器 → `http://localhost:5173/admin/index.html`
+| 内容 | 编辑位置 | 更新方式 |
+| --- | --- | --- |
+| 学习笔记 | `Draven_Note/` | Obsidian 写作，运行 `npm run sync:notes` |
+| 笔记插图 | `Draven_Note/Draven_Note_Images/` | 同步原图，构建时生成较小的预览 |
+| 博客文章 | `docs/thoughts/<栏目>/<文章>.md` | Markdown 或 TinaCMS 编辑，列表自动生成 |
+| 项目 | `docs/projects/<项目>/index.md` | 手写简介和元数据，按需从 GitHub 同步 |
+| 友链 | `docs/friends/friends.json` | 填写站名、网址、简介，可添加头像、标签、RSS |
+| 首页资源 | `docs/.vitepress/shared/resources.ts` | 按类别维护外部学习资料 |
 
----
+`docs/notes/` 是同步生成并纳入版本管理的网页副本。请在源目录中修改笔记，提交时一并带上同步结果。同步会转换 Obsidian 双链、嵌入图片和提示块，并保留代码里的泛型与示例语法。
 
-## ⚙️ CI/CD 部署
+目录页中 `@auto-index:start` 和 `@auto-index:end` 之间的内容由脚本生成。手写文字放在标记外。项目详情页的 `@sync-readme:start` 与 `@sync-readme:end` 同理。
 
-项目通过 **GitHub Actions** 自动部署到 **GitHub Pages**，Push 到 `main` 分支即可触发。工作流文件为 `.github/workflows/deploy-vitepress.yml`，通过 `npm run build` 统一执行全流程。
+### 开发命令
 
-### Secrets 配置
+| 命令 | 用途 |
+| --- | --- |
+| `npm run dev:site` | 同步笔记并启动 VitePress |
+| `npm run dev` | 同步笔记，同时启动 TinaCMS 编辑器和 VitePress |
+| `npm run watch` | 监听源笔记和图片的新增、修改、重命名及删除 |
+| `npm run sync:projects` | 获取 GitHub 项目的状态和 README，保留手写部分 |
+| `npm run sync` | 依次同步笔记和项目 |
+| `npm run optimize:images` | 根据已同步的原图生成预览和尺寸清单 |
+| `npm run check` | 类型检查、脚本回归测试、站点 Markdown 格式检查 |
+| `npm run lint:md` | 额外检查 Obsidian 原始笔记的 Markdown 风格 |
+| `npm run build` | 同步笔记、生成预览图、严格构建并检查输出 |
+| `npm run build:strict` | 兼容原命令，所有构建默认检查死链 |
+| `npm run check:site` | 重新检查已生成 HTML 中的标题、链接、图片、锚点和规范网址 |
+| `npm run build:full` | 更新 GitHub 项目、构建 TinaCMS Cloud 后台并构建静态站 |
 
-在仓库 **Settings → Secrets and variables → Actions** 中添加：
+## TinaCMS 和部署
 
-| Secret           | 说明                                         |
-| ---------------- | ------------------------------------------ |
-| `TINA_CLIENT_ID` | TinaCMS Cloud 项目 Client ID                 |
-| `TINA_TOKEN`     | TinaCMS Cloud API Token（Content Read-only） |
-| `GITHUB_TOKEN`   | （可选）用于提高 sync-projects.mjs 的 API rate limit |
+本地编辑器入口为 `http://localhost:5173/admin/index.html`。连接 TinaCMS Cloud 时可将 `.env.example` 复制为 `.env` 并填写 `TINA_CLIENT_ID` 和只读的 `TINA_TOKEN`。本地 GitHub 项目同步可以选择设置环境变量 `GITHUB_TOKEN` 提高请求额度。请勿提交密钥或 `.env`。
 
-> `.env.example` 已提供本地开发模板，复制为 `.env` 并填入实际值即可。
+推送到 `main` 或手动触发 `.github/workflows/deploy-vitepress.yml` 后，GitHub Actions 检出完整历史、安装依赖、运行检查并复用插图缓存，随后同步项目、构建管理后台和网站，最后将 `docs/.vitepress/dist/` 发布到 GitHub Pages。请在仓库 Secrets 中配置两个 TinaCMS 值。GitHub Actions 自动提供 `GITHUB_TOKEN`。
+
+站点地址为 `https://matehub.top`。换域名时一并检查 `docs/.vitepress/config.mts` 的规范网址、站点地图和 `docs/public/robots.txt`。
 
 ---
 
