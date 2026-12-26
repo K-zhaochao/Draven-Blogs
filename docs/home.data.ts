@@ -9,7 +9,8 @@ const loader = createContentLoader(['notes/**/*.md', 'thoughts/**/*.md', 'projec
     const categories = notes.map(({ name, description }) => ({
       name, description, count: articles.filter(a => a.category === name && a.section === 'notes').length
     }))
-    const recent = articles.sort(recentFirst).slice(0, 6).map(article => {
+    const noteCount = articles.filter(a => a.section === 'notes').length
+    const recent = articles.sort(recentFirst).slice(0, 24).map(article => {
       const { url, category, date, section } = article
       const title = section === 'notes' ? displayTitle(article.title) : article.title
       const folder = article.group.split(' / ').at(-1)?.replace(/\[.*?\]$/, '')
@@ -24,7 +25,7 @@ const loader = createContentLoader(['notes/**/*.md', 'thoughts/**/*.md', 'projec
       .map(({ url, frontmatter: fm }) => ({
         url, title: fm.title, language: fm.language, status: fm.status
       }))
-    return { categories, recent, projects, projectCount: catalog.length }
+    return { categories, recent, noteCount, projects, projectCount: catalog.length }
   }
 })
 

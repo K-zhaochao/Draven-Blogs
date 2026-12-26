@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EfSlider from '../ui/EfSlider.vue'
 import { computed, ref } from 'vue'
 
 defineProps<{ kind: 'logic' | 'loop' | 'rows' }>()
@@ -38,7 +39,7 @@ const statements = ['int[][] arr = new int[2][3];', 'arr[0] = arr1;', 'arr[1] = 
       <button v-for="word in ['continue', 'break']" :key="word" type="button"
               :aria-pressed="instruction === word" @click="instruction = word">{{ word }}</button>
     </div>
-    <label>触发位置 <input v-model.number="trigger" type="range" min="1" max="5" />第 {{ trigger }} 轮</label>
+    <label>触发位置 <EfSlider v-model="trigger" min="1" max="5" />第 {{ trigger }} 轮</label>
     <div class="track" aria-hidden="true">
       <div v-for="i in turns" :key="i" :class="{ done: printed.includes(i), jump: i === trigger }">
         <b>{{ i }}</b>
@@ -71,7 +72,7 @@ const statements = ['int[][] arr = new int[2][3];', 'arr[0] = arr1;', 'arr[1] = 
 .expression .skipped { text-decoration: line-through; border-style: dashed; color: var(--vp-c-text-2); }
 .track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; text-align: center; font-size: 13px; }
 .track b { display: block; font-size: 17px; }
-.track > div, .arrays div { padding: 7px 2px; border-radius: 7px; background: var(--vp-c-bg-soft); }
+.track > div, .arrays div { padding: 7px 2px; background: var(--vp-c-bg-soft); }
 .track .done, .arrays .done { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
 .track .jump { outline: 1px dashed var(--vp-c-brand-1); }
 .arrays { grid-template-columns: auto auto minmax(0, 1fr); }

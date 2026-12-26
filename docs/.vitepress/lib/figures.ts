@@ -128,5 +128,5 @@ export function renderFigure(md: MarkdownIt, src: string, fallback: string, comp
   if (figure?.lab && !messages) body.push(`<div data-lab="${escape(figure.lab)}"></div>`)
   const anchor = figure?.lab && !anchors.has(figure.lab) ? ` id="lab-${figure.lab}"` : ''
   if (figure?.lab) anchors.add(figure.lab)
-  return `<figure v-pre class="note-figure"${anchor} data-figure="${figure?.id || ''}"><figcaption><strong>${title}</strong>${button}</figcaption>${body.join('')}</figure>`
+  return `<figure v-pre class="note-figure"${anchor} data-figure="${figure?.id || ''}"><figcaption class="ef-band"><strong>${title}</strong>${button}</figcaption>${body.join('')}</figure>`
 }

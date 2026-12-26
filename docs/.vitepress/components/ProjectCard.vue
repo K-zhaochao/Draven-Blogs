@@ -5,6 +5,7 @@ import {
   LibraryBig, ListChecks, MapPin, Network, NotebookPen, ScrollText, SearchCheck, SquareTerminal,
   Star, Store,
 } from 'lucide-vue-next'
+import EfTag from './ui/EfTag.vue'
 import type { Project } from '../shared/project'
 
 const icons: Record<string, typeof FolderGit2> = {
@@ -31,13 +32,13 @@ defineEmits<{ select: [project: Project] }>()
           {{ project.title }}
         </button>
       </h2>
-      <span v-if="project.status" class="project-status" :data-status="project.status">{{ project.status }}</span>
+      <EfTag v-if="project.status" variant="inverse" class="project-status">{{ project.status }}</EfTag>
       <a v-if="project.websiteUrl" class="visit" :href="project.websiteUrl" target="_blank" rel="noopener noreferrer"
          :aria-label="`访问网站 · ${project.title}`">访问网站<ArrowUpRight :size="15" /></a>
     </div>
     <p>{{ project.description }}</p>
     <ul v-if="project.techStack.length" class="stack">
-      <li v-for="tag in project.techStack" :key="tag">{{ tag }}</li>
+      <li v-for="tag in project.techStack" :key="tag"><EfTag variant="muted">{{ tag }}</EfTag></li>
     </ul>
     <div class="card-bottom">
       <time v-if="project.lastPush" :datetime="project.lastPush" title="最近推送">
@@ -55,68 +56,28 @@ defineEmits<{ select: [project: Project] }>()
 
 <style scoped>
 .project-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  min-width: 0;
-  padding: 25px 26px 18px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 17px;
-  transition: border-color .2s, box-shadow .2s;
+  display: flex; flex-direction: column; min-width: 0; gap: 10px; padding: 14px 16px 0;
+  background: var(--ef-paper); border: 1px solid var(--ef-line); border-top: 3px solid var(--ef-ink);
 }
-.project-card:hover, .project-card:focus-within {
-  border-color: var(--vp-c-brand-1);
-  box-shadow: 0 5px 22px #3f207c0c;
+.project-card:focus-within, .project-card:hover { border-color: var(--ef-ink); }
+.card-head, .card-bottom, .stack, .links, .links a, .visit, time, .card-bottom > span {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
 }
-.card-head, .card-bottom, .card-bottom > *, .stack { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.project-icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  flex: none;
-  color: var(--accent, var(--vp-c-brand-1));
-  background: color-mix(in srgb, currentColor 10%, transparent);
-}
-[data-category="sites"] { --accent: #2672c2; }
-[data-category="learning"] { --accent: #13846a; }
-[data-category="backend"] { --accent: #ca621f; }
-[data-category="guides"] { --accent: #bf4870; }
-.dark .project-icon { color: color-mix(in srgb, var(--accent, var(--vp-c-brand-1)) 60%, white); }
-.card-head h2 { font-size: 19px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
-.card-head button { font: inherit; text-align: left; }
-.card-head button::after { content: ''; position: absolute; inset: 0; border-radius: 17px; }
-.project-status { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 13px; color: var(--vp-c-text-2); }
-.visit { position: relative; display: flex; align-items: center; gap: 3px; margin-left: auto; padding-block: 6px; font-size: 14px; color: var(--vp-c-brand-1); }
-.project-status:has(+ .visit) { margin-left: 2px; }
-.project-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--vp-c-text-3); }
-[data-status="进行中"]::before { background: #487feb; }
-[data-status="已完成"]::before { background: #14ab75; }
-[data-status="学习中"]::before { background: #d7972c; }
-p { color: var(--vp-c-text-2); line-height: 1.8; font-size: 15px; }
-.stack { gap: 7px; margin: auto 0 0; }
-.stack li { padding: 2px 9px; border-radius: 7px; color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); font-size: 12px; }
-.card-bottom { border-top: 1px solid var(--vp-c-divider); padding-top: 12px; color: var(--vp-c-text-2); font-size: 13px; }
-.card-bottom > * { gap: 6px; }
-.card-bottom .links { gap: 18px; margin-left: auto; }
-.card-bottom a { position: relative; display: flex; align-items: center; gap: 4px; padding-block: 5px; font-size: 14px; }
-.card-bottom a:last-child { color: var(--vp-c-brand-1); }
-a:hover { text-decoration: underline; }
-@media (max-width: 540px) {
-  .project-card { padding: 18px 16px 12px; }
-  .card-head { gap: 7px; }
-  .card-head h2 { font-size: 17px; }
-  .project-icon { width: 32px; height: 32px; }
-  .project-icon svg { width: 18px; }
-  .card-bottom { gap: 7px; }
-  .card-bottom .links { gap: 12px; }
-  .card-bottom a { font-size: 13px; }
-}
-@media (max-width: 390px) {
-  .card-bottom time svg { display: none; }
-  .card-bottom .links { gap: 9px; }
-  .card-bottom a:last-child svg { display: none; }
+.card-head { gap: 8px 10px; }
+.project-icon { display: grid; place-items: center; width: 32px; height: 32px; background: var(--ef-muted); }
+.project-card:hover .project-icon { background: var(--ef-action); color: var(--ef-on-action); }
+h2 { font-size: 17px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+h2 button { text-align: left; }
+button:hover, a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.visit { margin-left: auto; gap: 2px; font-size: 13px; }
+p { color: var(--ef-secondary); line-height: 1.6; font-size: 14px; }
+.stack { margin-bottom: 4px; }
+.stack li { display: flex; }
+.card-bottom { padding: 6px 0; margin-top: auto; color: var(--ef-secondary); gap: 0 14px; border-top: 1px solid var(--ef-line); font: 500 13px/1.4 var(--ef-tech); }
+.links { gap: 16px; margin-left: auto; color: var(--ef-ink); }
+.links a { min-height: 32px; font-size: 14px; }
+@media (max-width: 500px) {
+  .project-card { padding: 12px 12px 0; }
+  .links { gap: 10px; }
 }
 </style>

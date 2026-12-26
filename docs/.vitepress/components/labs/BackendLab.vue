@@ -64,20 +64,20 @@ const allow = (i: number) => i === 1 ? !environment.value[i] : environment.value
 </template>
 
 <style scoped>
-select { padding: 4px 10px; background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); border-radius: 8px; appearance: auto; }
+select { padding: 4px 10px; background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); appearance: auto; }
 .phases { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .phases span {
   padding: 6px 9px;
   color: var(--vp-c-text-2);
   font: 13px/1.6 var(--vp-font-family-mono);
   background: var(--vp-c-bg-soft);
-  border-radius: 8px;
+
 }
 .phases .active { color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
 .phases .clean { outline: 1px dashed var(--vp-c-text-2); margin-right: 8px; }
-.phases .target { background: var(--vp-c-brand-3); color: white; }
+.phases .target { background: var(--ef-ink); color: var(--ef-paper); }
 .transactions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.transactions div { padding: 12px 6px; border-radius: 9px; background: var(--vp-c-bg-soft); text-align: center; font-size: 13px; }
+.transactions div { padding: 12px 6px; background: var(--vp-c-bg-soft); text-align: center; font-size: 13px; }
 .transactions b { display: block; color: var(--vp-c-brand-1); font-size: 17px; }
 .condition { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .condition output { margin-left: auto; font-weight: 600; }

@@ -73,5 +73,5 @@ const results = computed(() => {
 .actions label { display: flex; align-items: center; gap: 6px; cursor: pointer; min-height: 34px; margin-right: 8px; }
 .actions input { accent-color: var(--vp-c-brand-1); width: 16px; height: 16px; }
 .actions button { min-width: 33px; }
-.actions button[aria-pressed="true"] { color: #fff; background: var(--vp-c-brand-3); }
+.actions button[aria-pressed="true"] { color: var(--ef-paper); background: var(--ef-ink); }
 </style>

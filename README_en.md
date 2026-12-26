@@ -35,6 +35,15 @@ I write my notes in Obsidian and keep project examples alongside the problems th
 - [Projects](https://matehub.top/projects/) are grouped by purpose. Search by name or technology, preview a guide, then open the source, live site or related notes. Blog entries appear in their sections automatically. Friend links can include an RSS feed.
 - [Subscribe to the site feed](https://matehub.top/feed.xml) for the 20 most recently updated notes and blog posts.
 
+## Interface
+
+- The homepage switches between recent updates and interactive examples. The desktop navigation folds away to make room for the chapter list while reading.
+- Filter [notes with demos](https://matehub.top/notes/?sort=labs) and use the play button to jump to the first example in a note.
+- Sort the [project table](https://matehub.top/projects/) by column, expand summaries, preview guides or switch to the [card view](https://matehub.top/projects/?view=grid). Each filtered view has a shareable URL.
+- Use the arrow keys, `Home` and `End` on tabs. Press `Esc` to close a dialog. Animations respect reduced motion preferences.
+
+The Vue 3 components in `docs/.vitepress/components/ui/` adapt the navigation, headers, tabs, tables and dialogs of [endfield-ui 1.3.0](https://github.com/icaruszezen/endfield-ui/tree/68c81171caa644ed73e98cb1d13c78439930c1f6) under its [MIT license](docs/public/credits/endfield-ui.txt). The site hosts Archivo, Outfit and Space Grotesk locally. Their licenses are in [credits](https://github.com/K-zhaochao/Draven-Blogs/tree/main/docs/public/credits).
+
 ## Run locally
 
 Use Node.js 22 and npm from the project root. The static site works with the project information in the checkout and needs no GitHub or TinaCMS credentials.

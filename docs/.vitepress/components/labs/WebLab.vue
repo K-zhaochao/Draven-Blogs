@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EfSlider from '../ui/EfSlider.vue'
 import { computed, ref } from 'vue'
 
 defineProps<{ kind: string }>()
@@ -28,9 +29,9 @@ const visited = computed(() => {
         </div>
       </div>
     </div>
-    <label>内边距 <input v-model.number="padding" type="range" min="0" max="30" />{{ padding }} px</label>
-    <label>边框 <input v-model.number="border" type="range" min="0" max="10" />{{ border }} px</label>
-    <label>外边距 <input v-model.number="margin" type="range" min="0" max="28" />{{ margin }} px</label>
+    <label>内边距 <EfSlider v-model="padding" min="0" max="30" />{{ padding }} px</label>
+    <label>边框 <EfSlider v-model="border" min="0" max="10" />{{ border }} px</label>
+    <label>外边距 <EfSlider v-model="margin" min="0" max="28" />{{ margin }} px</label>
     <output aria-live="polite">水平占用宽度 = 88 + 2 × ({{ padding }} + {{ border }} + {{ margin }}) = {{ outerWidth }} px</output>
     <small>固定内容宽度为 88 px。浅紫色是内边距，实线是边框，斜纹是外边距。</small>
   </div>
@@ -67,11 +68,11 @@ const visited = computed(() => {
 label { display: grid; grid-template-columns: 4em 1fr 3.3em; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
 input { width: 100%; min-width: 0; height: 32px; accent-color: var(--vp-c-brand-1); }
 .value { grid-template-columns: auto 1fr; }
-.value input { border: 1px solid var(--vp-c-text-2); padding: 0 9px; border-radius: 6px; height: 38px; }
+.value input { border: 1px solid var(--vp-c-text-2); padding: 0 9px; height: 38px; }
 .choices { display: flex; gap: 8px; }
 .slots { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; text-align: center; }
-.slots b { display: block; border-radius: 5px; background: var(--vp-c-bg-soft); line-height: 34px; }
-.choices button[aria-pressed="true"], .visited b { background: var(--vp-c-brand-3); color: #fff; }
+.slots b { display: block; background: var(--vp-c-bg-soft); line-height: 34px; }
+.choices button[aria-pressed="true"], .visited b { background: var(--ef-ink); color: var(--ef-paper); }
 @media (prefers-reduced-motion: no-preference) {
   .slots b { transition: background-color .25s, color .25s; }
 }

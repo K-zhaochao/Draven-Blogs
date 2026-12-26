@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EfSlider from '../ui/EfSlider.vue'
 import { computed, ref } from 'vue'
 import { RotateCcw } from 'lucide-vue-next'
 
@@ -73,7 +74,7 @@ function submit() {
     </div>
   </div>
   <div v-else-if="kind === 'pool'" class="figure-lab">
-    <label>提交 {{ tasks }} 个任务<input v-model.number="tasks" type="range" min="0" max="10" aria-label="同时提交的任务数量" /></label>
+    <label>提交 {{ tasks }} 个任务<EfSlider v-model="tasks" min="0" max="10" aria-label="同时提交的任务数量" /></label>
     <div v-for="(name, group) in lanes" :key="name" class="lane">
       <b>{{ name }}</b>
       <div class="slots">
@@ -104,9 +105,9 @@ function submit() {
 <style scoped>
 .figure-lab { display: grid; gap: 12px; margin-top: 16px; font-size: 14px; }
 .slots { display: grid; flex: 1; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.slots span { color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); padding: 9px 4px; border-radius: 8px; text-align: center; }
+.slots span { color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); padding: 9px 4px; text-align: center; }
 .slots strong { display: block; font-size: 20px; }
-.slots .filled { background: var(--vp-c-brand-3); color: white; }
+.slots .filled { background: var(--ef-ink); color: var(--ef-paper); }
 .actions, .lane, label { display: flex; align-items: center; gap: 9px; }
 .actions { flex-wrap: wrap; gap: 6px; }
 .actions button:last-child { margin-left: auto; }

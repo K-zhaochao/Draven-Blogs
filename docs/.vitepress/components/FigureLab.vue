@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EfSlider from './ui/EfSlider.vue'
 import { computed, defineAsyncComponent, ref } from 'vue'
 import { RotateCcw } from 'lucide-vue-next'
 
@@ -62,7 +63,7 @@ const bits = computed(() => {
   </div>
   <div v-else-if="kind === 'bits'" class="figure-lab">
     <label>十进制 <output>{{ binary }}</output>
-      <input v-model.number="binary" type="range" min="-127" max="127" aria-label="十进制整数" />
+      <EfSlider v-model="binary" min="-127" max="127" aria-label="十进制整数" />
     </label>
     <div v-for="[name, digits] in bits" :key="name" class="digits">
       <b>{{ name }}</b>
@@ -76,8 +77,8 @@ const bits = computed(() => {
         <small>{{ i }}</small><b>{{ character }}</b>
       </div>
     </div>
-    <label>起点 {{ start }} <input v-model.number="start" type="range" min="0" :max="end" /></label>
-    <label>终点 {{ end }} <input v-model.number="end" type="range" :min="start" :max="sample.length" /></label>
+    <label>起点 {{ start }} <EfSlider v-model="start" min="0" :max="end" /></label>
+    <label>终点 {{ end }} <EfSlider v-model="end" :min="start" :max="sample.length" /></label>
     <output aria-live="polite">substring({{ start }}, {{ end }}) → "{{ sample.substring(start, end) }}"</output>
   </div>
   <div v-else-if="kind === 'capacity'" class="figure-lab">
@@ -103,7 +104,7 @@ const bits = computed(() => {
   <RedisLab v-else-if="kind === 'cache' || kind === 'race'" :kind="kind" />
   <RestaurantLab v-else-if="kind === 'cart' || kind === 'turnover' || kind === 'users' || kind === 'orders' || kind === 'sales'" :kind="kind" />
   <div v-else-if="kind === 'ascii'" class="figure-lab">
-    <label>可打印字符<input v-model.number="ascii" type="range" min="32" max="126" /></label>
+    <label>可打印字符<EfSlider v-model="ascii" min="32" max="126" /></label>
     <output class="encoding" aria-live="polite">
       <b>{{ ascii === 32 ? '空格' : String.fromCharCode(ascii) }}</b>
       <span>十进制 {{ ascii }}</span>
@@ -114,7 +115,7 @@ const bits = computed(() => {
   <div v-else-if="kind === 'rgb'" class="figure-lab">
     <label v-for="(channel, i) in ['红 R', '绿 G', '蓝 B']" :key="channel">
       {{ channel }}
-      <input v-model.number="channels[i]" type="range" min="0" max="255" :aria-label="channel" />
+      <EfSlider v-model="channels[i]" min="0" max="255" :aria-label="channel" />
       <output>{{ channels[i] }}</output>
     </label>
     <output class="encoding" aria-live="polite">
@@ -127,27 +128,27 @@ const bits = computed(() => {
 <style scoped>
 .figure-lab { display: grid; gap: 12px; margin-top: 14px; font-size: 14px; }
 .figure-lab label, .lab-actions, .lab-actions button { display: flex; align-items: center; gap: 8px; }
-.figure-lab output { min-width: 3em; font-variant-numeric: tabular-nums; color: var(--vp-c-brand-1); }
-.figure-lab input[type="range"] { min-width: 0; flex: 1; accent-color: var(--vp-c-brand-1); }
+.figure-lab output { min-width: 3em; font-variant-numeric: tabular-nums; color: var(--ef-ink); }
 .figure-lab small { font-size: 13px; color: var(--vp-c-text-2); }
 .lab-actions { flex-wrap: wrap; }
 .lab-actions button { padding: 6px 12px; gap: 5px; }
 .lab-actions button:last-child { margin-left: auto; }
 .memory { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font: 14px/1.6 var(--vp-font-family-mono); }
-.memory div { padding: 10px; border-radius: 7px; background: var(--vp-c-bg-soft); }
-.memory b { padding-right: 6px; color: var(--vp-c-brand-1); }
+.memory div { padding: 10px; background: var(--vp-c-bg-soft); }
+.memory b { padding-right: 6px; color: var(--ef-ink); }
 .digits { display: grid; align-items: center; grid-template-columns: 3em repeat(8, 1fr); gap: 4px; }
-.digits span { background: var(--vp-c-bg-soft); padding: 4px 0; text-align: center; border-radius: 6px; font: 15px/1.7 var(--vp-font-family-mono); }
+.digits span { background: var(--vp-c-bg-soft); padding: 4px 0; text-align: center; font: 15px/1.7 var(--vp-font-family-mono); }
 .digits span:first-of-type { outline: 1px dashed var(--vp-c-text-2); }
-.digits .on { color: white; background: var(--vp-c-brand-3); }
+.digits .on { color: var(--ef-paper); background: var(--ef-ink); }
+.digits .on:first-of-type { background: var(--ef-action); color: var(--ef-on-action); }
 .slice { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; text-align: center; }
-.slice b { display: block; padding: 6px 0; border-radius: 7px; background: var(--vp-c-bg-soft); }
-.slice .selected b { color: white; background: var(--vp-c-brand-3); }
-.meter { height: 14px; border-radius: 7px; background: var(--vp-c-bg-soft); overflow: hidden; }
-.meter span { display: block; height: 100%; background: var(--vp-c-brand-3); }
+.slice b { display: block; padding: 6px 0; background: var(--vp-c-bg-soft); }
+.slice .selected b { color: var(--ef-paper); background: var(--ef-ink); }
+.meter { height: 9px; background: var(--ef-muted); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--ef-ink); }
 .encoding { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font: 14px/1.7 var(--vp-font-family-mono); }
 .encoding b { font-size: 18px; }
-.swatch { width: 52px; height: 36px; border-radius: 6px; border: 1px solid var(--vp-c-divider); }
+.swatch { width: 52px; height: 36px; border: 1px solid var(--vp-c-divider); }
 @media (prefers-reduced-motion: no-preference) {
   .meter span { transition: width .4s; }
   .slice b { transition: color .2s, background-color .2s; }

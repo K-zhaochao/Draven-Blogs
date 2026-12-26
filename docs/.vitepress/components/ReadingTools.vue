@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
-import { useEventListener, useWindowScroll } from '@vueuse/core'
-import { ArrowUp, ChevronRight, ExternalLink, X, ZoomIn, ZoomOut } from 'lucide-vue-next'
+import { useEventListener } from '@vueuse/core'
+import { ExternalLink, ZoomIn, ZoomOut } from 'lucide-vue-next'
+import EfMark from './ui/EfMark.vue'
 import { githubLink } from '../shared/project'
 import { useFigures } from './useFigures'
 import { websiteLink } from '../shared/links'
@@ -16,7 +17,6 @@ const projectLinks = computed(() => {
     { name: '访问网站', url: websiteLink(websiteUrl) },
   ].filter(link => link.url)
 })
-const { y } = useWindowScroll()
 const crumbs = computed<{ url: string, label: string }[]>(() => page.value.frontmatter.breadcrumbs || [])
 
 const dialog = ref<HTMLDialogElement>()
@@ -43,13 +43,21 @@ async function openImage(e: MouseEvent) {
   dialog.value?.showModal()
 }
 
-function backToTop() {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' })
-  document.querySelector<HTMLElement>('.vp-doc h1')?.focus({ preventScroll: true })
+// 等 VitePress 展开当前章节。只滚动左侧目录，保留正文锚点和浏览器后退位置。
+async function revealChapter() {
+  await nextTick()
+  const sidebar = document.querySelector<HTMLElement>('.VPSidebar')
+  const active = sidebar?.querySelector<HTMLElement>('.VPSidebarItem.is-active > .item')
+  if (!sidebar || !active) return
+  const box = sidebar.getBoundingClientRect()
+  const row = active.getBoundingClientRect()
+  if (row.top < box.top + 12 || row.bottom > box.bottom - 12) {
+    sidebar.scrollTop += row.top - box.top - (box.height - row.height) / 2
+  }
 }
 
 onMounted(() => {
+  revealChapter()
   article.value = document.querySelector<HTMLElement>('.VPDoc main') || undefined
   // 文章导航与站点页脚分开，读屏器只把站点页脚识别为 contentinfo。
   const footer = document.querySelector('.VPDocFooter')
@@ -59,14 +67,18 @@ onMounted(() => {
   update?.setAttribute('aria-label', '文章更新信息')
 })
 useEventListener(article, 'click', openImage)
-watch(() => page.value.relativePath, () => dialog.value?.close())
+watch(() => page.value.relativePath, () => {
+  dialog.value?.close()
+  revealChapter()
+}, { flush: 'post' })
 onBeforeUnmount(() => dialog.value?.close())
 </script>
 
 <template>
   <nav v-if="crumbs.length" aria-label="上级目录" class="breadcrumbs">
+    <span aria-hidden="true">//</span>
     <template v-for="(crumb, index) in crumbs" :key="crumb.url">
-      <ChevronRight v-if="index" :size="14" />
+      <span v-if="index" aria-hidden="true">/</span>
       <a :href="crumb.url">{{ crumb.label }}</a>
     </template>
     <a v-for="link in projectLinks" :key="link.name" class="external" :href="link.url"
@@ -75,10 +87,7 @@ onBeforeUnmount(() => dialog.value?.close())
   <Teleport v-for="(target, i) in labs" :key="page.relativePath + i" :to="target">
     <FigureLab :kind="target.dataset.lab" />
   </Teleport>
-  <div class="reading-progress" aria-hidden="true"></div>
-  <button v-if="y > 600" type="button" class="to-top" aria-label="返回顶部" title="返回顶部" @click="backToTop">
-    <ArrowUp :size="20" />
-  </button>
+  <div v-if="!page.relativePath.endsWith('/index.md')" class="reading-progress" aria-hidden="true"></div>
   <dialog ref="dialog" class="viewer" aria-label="查看笔记插图" @close="current = undefined" @click.self="dialog?.close()">
     <template v-if="current">
       <div class="viewer-bar">
@@ -89,7 +98,7 @@ onBeforeUnmount(() => dialog.value?.close())
         <button v-if="!failed" :aria-label="expanded ? '适应屏幕' : '查看实际大小'" @click="expanded = !expanded">
           <component :is="expanded ? ZoomOut : ZoomIn" :size="20" />
         </button>
-        <button autofocus aria-label="关闭图片" @click="dialog?.close()"><X :size="22" /></button>
+        <button autofocus aria-label="关闭图片" @click="dialog?.close()"><EfMark name="close" :size="24" /></button>
       </div>
       <div class="canvas" :class="{ expanded }" @click.self="dialog?.close()">
         <span v-if="failed" role="alert">原图加载失败，请检查网络后重试。</span>
@@ -107,36 +116,23 @@ onBeforeUnmount(() => dialog.value?.close())
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 16px;
+  gap: 8px;
+  margin-bottom: 12px;
   font-size: 14px;
   color: var(--vp-c-text-2);
 }
-.breadcrumbs a:hover { color: var(--vp-c-brand-1); text-decoration: underline; }
-.external { display: inline-flex; align-items: center; gap: 5px; color: var(--vp-c-brand-1); margin-left: 10px; }
+.breadcrumbs > span { font: 500 13px/1 var(--ef-tech); }
+.breadcrumbs > a:last-of-type, .breadcrumbs > a:has(+.external) { color: var(--ef-ink); font-weight: 600; }
+.breadcrumbs a:hover { color: var(--ef-ink); text-decoration: underline; text-underline-offset: 3px; }
+.external { display: inline-flex; align-items: center; gap: 5px; color: var(--ef-ink); margin-left: 10px; }
 .external:first-of-type, .breadcrumbs > a:not(.external) + .external { margin-left: auto; }
-.to-top {
-  position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: calc(22px + env(safe-area-inset-bottom));
-  z-index: 15;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-brand-1);
-  border: 1px solid var(--vp-c-divider);
-  box-shadow: var(--vp-shadow-2);
-}
 @supports (animation-timeline: scroll()) {
   .reading-progress {
     position: fixed;
-    inset: 0 0 auto;
+    inset: 0 0 auto var(--rail);
     height: 3px;
     z-index: 40;
-    background: var(--vp-c-brand-1);
+    background: var(--ef-ink);
     pointer-events: none;
     transform-origin: left;
     animation: progress linear both;
@@ -156,12 +152,15 @@ onBeforeUnmount(() => dialog.value?.close())
   border: 0;
 }
 .viewer[open] { display: flex; flex-direction: column; }
-.viewer::backdrop { background: #0f1022ed; }
-.viewer-bar { display: flex; align-items: center; gap: 6px; padding: 10px 16px; }
-.viewer-bar span { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
-.viewer-bar :is(a, button) { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 8px; }
+.viewer::backdrop { background: rgb(0 0 0 / .91); }
+.viewer-bar { display: flex; align-items: center; gap: 6px; padding: 6px 16px; background: var(--ef-hatch), #222; border-bottom: 1px solid #555; }
+.viewer-bar span { border-left: 4px solid var(--ef-action); padding-left: 12px; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.viewer-bar :is(a, button) { display: grid; flex: none; place-items: center; width: 44px; height: 44px; }
+.viewer-bar :focus-visible { outline-color: white; }
+.viewer-bar button[autofocus] svg { transition: transform .2s; }
+.viewer-bar button[autofocus]:hover svg { transform: rotate(90deg); }
 .viewer-bar :is(a, button):hover { background: #ffffff28; }
-.canvas { display: flex; overflow: auto; flex: 1; padding: 0 12px 28px; }
+.canvas { display: flex; overflow: auto; flex: 1; padding: 14px 12px 24px; overscroll-behavior: contain; }
 .canvas span { margin: auto; }
 .canvas img.loading { display: none; }
 .canvas img { flex: none; margin: auto; object-fit: contain; max-height: 100%; cursor: zoom-in; }

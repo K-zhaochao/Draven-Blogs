@@ -1,8 +1,17 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowRight, BookOpen, MousePointerClick, Search } from 'lucide-vue-next'
 import { data } from '../../labs.data'
+import { useViewParams } from './useViewParams'
 import FigureLab from './FigureLab.vue'
+import EfButton from './ui/EfButton.vue'
+import EfEmptyState from './ui/EfEmptyState.vue'
+import EfListRow from './ui/EfListRow.vue'
+import EfMark from './ui/EfMark.vue'
+import EfPageHeader from './ui/EfPageHeader.vue'
+import EfPanel from './ui/EfPanel.vue'
+import EfSearch from './ui/EfSearch.vue'
+import EfSectionTitle from './ui/EfSectionTitle.vue'
+import EfTabs from './ui/EfTabs.vue'
 
 const demos = data.flatMap(group => group.items)
 const examples = [
@@ -15,9 +24,11 @@ const examples = [
   const item = demos.find(item => item.lab === example.lab)
   return item ? [{ ...example, ...item }] : []
 })
-const active = ref(0)
-const chosen = computed(() => examples[active.value])
+const tabs = examples.map(example => ({ label: example.name, value: example.lab }))
+const active = ref<string>(tabs[0]?.value || '')
+const chosen = computed(() => examples.find(example => example.lab === active.value))
 const query = ref('')
+useViewParams({ demo: { ref: active, options: tabs.map(item => item.value) }, q: { ref: query } })
 const visible = computed(() => {
   const terms = query.value.toLowerCase().trim().split(/\s+/)
   return data.map(group => ({
@@ -33,92 +44,104 @@ const count = computed(() => visible.value.reduce((total, group) => total + grou
 
 <template>
   <main class="lab-directory">
-    <header>
-      <h1 class="section-title">互动演示</h1>
-      <a href="/notes/"><BookOpen :size="16" />全部笔记</a>
-    </header>
-    <div v-if="chosen" class="featured">
-      <div class="intro">
-        <div class="options" role="group" aria-label="选择演示">
-          <button type="button" v-for="(example, index) in examples" :key="example.lab"
-                  :aria-pressed="index === active" @click="active = index">{{ example.name }}</button>
+    <EfPageHeader title="互动演示" latin="Labs" />
+    <EfTabs v-if="chosen" v-model="active" label="选择演示" :items="tabs">
+      <div class="featured">
+        <div class="intro">
+          <div class="location"><span aria-hidden="true">//</span> {{ chosen.category }} / {{ chosen.note }}</div>
+          <h2>{{ chosen.title }}</h2>
+          <p>{{ chosen.prompt }}</p>
+          <EfButton :href="chosen.url" variant="text">阅读笔记</EfButton>
         </div>
-        <h2>{{ chosen.title }}</h2>
-        <p>{{ chosen.prompt }}</p>
-        <a :href="chosen.url">阅读笔记 · {{ chosen.note }}<ArrowRight :size="16" /></a>
+        <div class="vp-doc demo">
+          <div class="note-figure"><FigureLab :key="chosen.lab" :kind="chosen.lab" /></div>
+        </div>
       </div>
-      <div class="vp-doc demo">
-        <div class="note-figure"><FigureLab :key="chosen.lab" :kind="chosen.lab" /></div>
-      </div>
-    </div>
-    <div class="toolbar">
-      <h2>按章节找演示 <span role="status">{{ count }} 个</span></h2>
-      <label>
-        <Search :size="17" />
-        <input type="search" v-model="query" placeholder="搜演示或章节" aria-label="搜演示或章节" />
-      </label>
-    </div>
-    <p v-if="!count" class="empty-hint">没有匹配的演示。<button type="button" @click="query = ''">清除搜索</button></p>
-    <section v-for="group in visible" :key="group.name" :aria-label="group.name">
-      <h3><a :href="'/notes/' + group.name + '/'">{{ group.name }}<ArrowRight :size="15" /></a></h3>
+    </EfTabs>
+    <EfSectionTitle latin="Index" anchor="demos">
+      按章节找演示
+      <template #action>
+        <span role="status">{{ count }} 个</span>
+        <EfSearch v-model="query" label="搜演示或章节" placeholder="搜演示或章节" outline />
+      </template>
+    </EfSectionTitle>
+    <EfEmptyState v-if="!count" title="没有匹配的演示">
+      <EfButton size="sm" @click="query = ''">清除搜索</EfButton>
+    </EfEmptyState>
+    <EfPanel v-for="group in visible" :key="group.name" :title="group.name" :level="3" :anchor="group.name.toLowerCase()">
+      <template #extra>
+        <a :href="'/notes/' + group.name + '/'">{{ group.name }} 笔记<EfMark name="corner" :size="13" /></a>
+      </template>
       <ul>
-        <li v-for="item in group.items" :key="item.url">
-          <a :href="item.url">
-            <MousePointerClick :size="17" />
-            <span><small>{{ item.note }}</small>{{ item.title }}</span>
-          </a>
-        </li>
+        <EfListRow v-for="item in group.items" :key="item.url" :href="item.url" compact>
+          <template #start><span class="play"><EfMark name="play" :size="15" /></span></template>
+          {{ item.title }}
+          <template #description>{{ item.note }}</template>
+          <template #end><EfMark name="corner" /></template>
+        </EfListRow>
       </ul>
-    </section>
+    </EfPanel>
+    <div class="back">
+      <EfButton href="/notes/" variant="back" size="sm">全部笔记</EfButton>
+    </div>
   </main>
 </template>
 
 <style scoped>
-header, .toolbar, .options, a, label { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-header, .toolbar { justify-content: space-between; }
-header a, .intro a, .empty-hint button { font-size: 14px; color: var(--vp-c-brand-1); }
-h2 { font-weight: 700; font-size: 21px; line-height: 1.5; }
-a:hover, .empty-hint button:hover { text-decoration: underline; }
 .featured {
-  margin: 26px 0 36px;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: center;
-  gap: 32px;
-  padding: clamp(20px, 3vw, 34px);
-  border-radius: 22px;
-  background: linear-gradient(115deg, var(--vp-c-brand-soft), var(--vp-c-bg-soft));
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 28px; align-items: center; padding: 24px; background: var(--ef-sunken);
 }
-.options button { padding: 6px 10px; font-size: 13px; border-radius: 8px; color: var(--vp-c-text-1); background: var(--vp-c-bg); }
-.options button[aria-pressed="true"] { color: white; background: var(--vp-c-brand-3); }
-.options button:hover { box-shadow: 0 0 0 1px var(--vp-c-brand-1); }
-.intro h2 { margin-top: 24px; }
-.intro p { color: var(--vp-c-text-2); margin: 9px 0 17px; line-height: 1.8; font-size: 15px; }
-.demo { font-family: var(--vp-font-family-base); }
-.demo .note-figure { background: var(--vp-c-bg); margin: 0; }
-.demo :deep(.figure-lab) { margin-top: 0; }
-.toolbar span { font-weight: 500; font-size: 14px; margin-left: 6px; color: var(--vp-c-text-2); }
-label { border: 1px solid var(--vp-c-divider); border-radius: 10px; padding: 0 14px; gap: 10px; color: var(--vp-c-text-2); }
-label:focus-within { outline: 2px solid var(--vp-c-brand-1); }
-input { min-width: 0; padding-block: 8px; flex: 1; color: var(--vp-c-text-1); outline: none; }
-section { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 18px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--vp-c-divider); }
-h3 { font-size: 18px; font-weight: 650; padding-top: 9px; }
-ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; }
-li a { padding: 10px; border-radius: 9px; flex-wrap: nowrap; font-size: 15px; gap: 10px; overflow-wrap: anywhere; }
-li a:hover { text-decoration: none; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
-li svg { color: var(--vp-c-brand-1); flex: none; }
-li small { color: var(--vp-c-text-2); display: block; font-size: 13px; }
-@media (max-width: 860px) {
-  .featured, section { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  h3 { padding-top: 0; }
+.intro { padding: 0 12px 0 2px; }
+.location { font: 500 13px/1.45 var(--ef-tech); color: var(--ef-secondary); }
+.intro h2 { font-size: clamp(21px, 2vw, 29px); line-height: 1.3; font-weight: 700; margin: 7px 0 12px; }
+.intro p { max-width: 26em; font-size: 15px; line-height: 1.75; }
+.intro .ef-button { margin-top: 21px; }
+.demo { min-width: 0; background: var(--ef-paper); padding: 18px; border-inline: 1px solid var(--ef-line); position: relative; }
+.demo::before, .demo::after {
+  content: ''; position: absolute; left: -1px; right: -1px; height: 13px;
+  border-inline: 2px solid var(--ef-ink); pointer-events: none;
+  background: linear-gradient(currentColor,currentColor) left var(--y) / 14px 2px no-repeat,
+              linear-gradient(currentColor,currentColor) right var(--y) / 14px 2px no-repeat;
 }
-@media (max-width: 600px) {
-  .featured { padding: 14px; border-radius: 16px; margin: 20px -8px 28px; }
-  .options button { padding: 5px 9px; }
-  .intro h2 { margin-top: 15px; font-size: 18px; }
-  .intro p { margin-bottom: 10px; }
-  label { width: 100%; margin-top: 5px; }
-  ul { grid-template-columns: minmax(0, 1fr); }
-  li a { padding-inline: 0; }
+.demo::before { --y: top; top: 0; }
+.demo::after { --y: bottom; bottom: 0; }
+.demo .note-figure { padding: 0; margin: 0; border: 0; }
+.demo :deep(.figure-lab) { margin: 0; }
+.ef-section { margin-block: 27px 15px; }
+.ef-section [role="status"] { font-size: 14px; color: var(--ef-secondary); }
+.ef-search { width: clamp(180px, 23vw, 280px); }
+.ef-panel { background: var(--ef-paper); }
+.ef-panel + .ef-panel { margin-top: 20px; }
+ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.ef-row:nth-child(odd) { border-right: 1px solid var(--ef-line); }
+.ef-row:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+.ef-row.compact :deep(.ef-row-link) { min-height: 55px; font-size: 15px; }
+.play { display: inline-grid; place-items: center; width: 24px; height: 24px; background: var(--ef-muted); }
+.ef-row:hover .play { color: var(--ef-on-action); background: var(--ef-action); }
+.back { display: flex; justify-content: end; margin-top: 18px; }
+@media (min-width: 1600px) {
+  ul { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .ef-row:nth-child(n) { border-right: 1px solid var(--ef-line); border-bottom: 1px solid var(--ef-line); }
+  .ef-row:nth-child(3n) { border-right: 0; }
+}
+@media (max-width: 850px) {
+  .featured { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 16px; }
+  .intro { padding: 0; }
+  .intro h2 { margin-block: 5px 7px; }
+  .intro p { display: inline; margin-right: 12px; font-size: 14px; }
+  .intro .ef-button { margin-top: 0; font-size: 14px; }
+  .demo { padding: 12px; }
+  ul { display: block; }
+  .ef-row:nth-child(odd) { border-right: 0; }
+  .ef-row:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--ef-line); }
+}
+@media (max-width: 550px) {
+  .featured { padding: 13px; }
+  .demo { padding-inline: 9px; }
+  .ef-section { margin-block: 20px 10px; }
+  .ef-section :deep(.extra) { width: 100%; flex-direction: row-reverse; justify-content: space-between; }
+  .ef-search { flex: 1; max-width: 300px; }
+  .ef-row.compact :deep(.ef-row-link) { font-size: 14px; }
 }
 </style>

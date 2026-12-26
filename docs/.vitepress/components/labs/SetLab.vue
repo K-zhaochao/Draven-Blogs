@@ -44,7 +44,7 @@ function toggle(n: number) {
 
 <style scoped>
 .sets { display: grid; grid-template-columns: 3em repeat(5, minmax(0, 1fr)); align-items: center; gap: 6px; }
-.sets :is(span, button) { min-height: 34px; text-align: center; padding: 2px; font: 14px/30px var(--vp-font-family-mono); border-radius: 7px; }
+.sets :is(span, button) { min-height: 34px; text-align: center; padding: 2px; font: 14px/30px var(--vp-font-family-mono); }
 .member { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
 @media (prefers-reduced-motion: no-preference) { .member { transition: background-color .2s; } }
 </style>

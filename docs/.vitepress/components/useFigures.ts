@@ -43,7 +43,10 @@ export function useFigures(article: Ref<HTMLElement | undefined>) {
 
   function pause() {
     if (timer !== undefined) window.clearInterval(timer)
-    if (active) active.querySelector('[data-step="play"]')!.textContent = '继续播放'
+    if (active) {
+      active.querySelector('[data-step="play"]')!.textContent = '继续播放'
+      delete active.dataset.playing
+    }
     timer = undefined
     active = undefined
   }
@@ -59,6 +62,7 @@ export function useFigures(article: Ref<HTMLElement | undefined>) {
     player.querySelector<HTMLButtonElement>('[data-step="prev"]')!.disabled = index === 0
     player.querySelector<HTMLButtonElement>('[data-step="next"]')!.disabled = index === last
     player.querySelector('span')!.textContent = `${index + 1} / ${steps.length}`
+    player.style.setProperty('--step', String((index + 1) / steps.length))
     if (index === last) pause()
     player.querySelector('[data-step="play"]')!.textContent =
       index === last ? '重新播放' : player === active ? '暂停播放' : '继续播放'
@@ -77,6 +81,7 @@ export function useFigures(article: Ref<HTMLElement | undefined>) {
     let index = steps.findIndex(step => step.hasAttribute('aria-current'))
     if (action === 'play') {
       active = player
+      active.dataset.playing = 'true'
       if (index === -1 || index === steps.length - 1) index = 0
       timer = window.setInterval(() => show(player, ++index), 2700)
     } else index += action === 'next' ? 1 : -1

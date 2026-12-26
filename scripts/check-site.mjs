@@ -25,8 +25,10 @@ if (sitemapUrl !== base + '/sitemap.xml') issues.add('robots.txt 中的站点地
 for (const file of files) {
   if (!file.endsWith('.html') || file.startsWith('/admin/')) continue
   const ids = new Set()
+  const references = new Map()
   pages.set(file, ids)
   let headings = 0
+  let mainRegions = 0
   let canonical = 0
   const parser = new Parser({
     onopentag(tag, attrs) {
@@ -35,6 +37,12 @@ for (const file of files) {
         ids.add(attrs.id)
       }
       if (tag === 'h1') headings++
+      if (tag === 'main') mainRegions++
+      // 页签、折叠行与导航在静态 HTML 中就应当关联到正确的面板或标签。
+      for (const attr of ['aria-controls', 'aria-labelledby', 'aria-describedby']) {
+        if (!attrs[attr]) continue
+        for (const id of attrs[attr].trim().split(/\s+/)) references.set(id, attr)
+      }
       if (tag === 'link' && attrs.rel === 'canonical') {
         canonical++
         const expected = new URL(file.replace(/\/index\.html$/, '/'), base).href
@@ -74,6 +82,10 @@ for (const file of files) {
     }
   })
   parser.end(readFileSync(join(root, file), 'utf8'))
+  for (const [id, attr] of references) {
+    if (!ids.has(id)) issues.add(`${file} 的 ${attr} 指向不存在的元素 #${id}`)
+  }
+  if (mainRegions !== 1) issues.add(`${file} 有 ${mainRegions} 个 main 区域`)
   if (headings !== 1) issues.add(`${file} 有 ${headings} 个一级标题`)
   if (file !== '/404.html' && canonical !== 1) issues.add(`${file} 有 ${canonical} 个规范网址`)
 }

@@ -1,6 +1,9 @@
 {
   "type": "module",
   "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource-variable/outfit": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
     "@shikijs/transformers": "^2.5.0",
     "@types/markdown-it": "^14.1.2",
     "@types/node": "^22.20.8",

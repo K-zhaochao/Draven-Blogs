@@ -37,6 +37,15 @@ description: 从 Obsidian 到静态站，把课堂截图整理成文字、表格
 - [项目实战](https://matehub.top/projects/)按用途整理 GitHub 作品，可以搜项目名或技术栈，预览导读，再从详情页进入源码、在线体验或配套笔记。博客按栏目列出文章，友链支持 RSS 和邮件申请。
 - [订阅本站 RSS](https://matehub.top/feed.xml) 可以在阅读器里查看最近更新的 20 篇笔记和博客文章。
 
+## 界面与交互
+
+- 首页的更新列表支持翻页，也可以直接切到互动演示。桌面导航可收起，进入笔记时会自动留出章节目录的位置。
+- [学习笔记](https://matehub.top/notes/)可以按章节、更新时间筛选。切到「含演示」，点行末的播放按钮即可跳到笔记内的示例。
+- [项目表格](https://matehub.top/projects/)支持点击表头排序、展开简介、预览导读和[切换卡片视图](https://matehub.top/projects/?view=grid)。筛选条件保存在网址中。
+- 页签支持左右方向键、`Home` 和 `End`。对话框支持 `Esc` 关闭，动画遵循系统的减少动态效果偏好。
+
+界面参考 [endfield-ui 1.3.0](https://github.com/icaruszezen/endfield-ui/tree/68c81171caa644ed73e98cb1d13c78439930c1f6) 的侧栏、标题、页签、表格和对话框等组件，在 `docs/.vitepress/components/ui/` 中用 Vue 3 实现。参考库采用 [MIT 许可](https://github.com/K-zhaochao/Draven-Blogs/blob/HEAD/docs/public/credits/endfield-ui.txt)。Archivo、Outfit 和 Space Grotesk 字体随站点提供，许可文件位于 [credits](https://github.com/K-zhaochao/Draven-Blogs/tree/main/docs/public/credits)。
+
 ## 本地运行
 
 使用 Node.js 22 和 npm，在仓库根目录运行下面的命令。静态站开发和构建都可以使用仓库里的项目资料，无需 GitHub 或 TinaCMS 密钥。

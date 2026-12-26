@@ -27,6 +27,13 @@ export function configureMarkdown(md: MarkdownIt) {
       const end = new state.Token('html_block', '', 0)
       start.content = '<main>'
       end.content = '</main>'
+      const heading = state.tokens.findIndex(token => token.type === 'heading_close' && token.tag === 'h1')
+      if (heading >= 0) {
+        start.content += '<EfPageHeader latin="Notes">'
+        const close = new state.Token('html_block', '', 0)
+        close.content = '</EfPageHeader>'
+        state.tokens.splice(heading + 1, 0, close)
+      }
       state.tokens.unshift(start)
       state.tokens.push(end)
     }

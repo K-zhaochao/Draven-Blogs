@@ -1,0 +1,131 @@
+/* 全站主导航。文章用窄侧栏，章节和本文目录各自独立滚动。 */
+.Layout .VPSkipLink { display: none; }
+.jump {
+  position: fixed; top: 12px; left: 12px; z-index: 999; padding: 8px 16px; font-size: 14px;
+  background: var(--ef-action); color: var(--ef-on-action); transform: translateY(-150%);
+}
+.jump:focus { transform: none; }
+.site-nav {
+  display: flex; position: sticky; top: 0; z-index: var(--vp-z-index-nav);
+  flex: none; height: 56px; align-items: center; padding: 0 8px 0 var(--edge);
+  background: var(--ef-paper); border-bottom: 1px solid var(--ef-line);
+}
+.site-nav .brand { display: flex; gap: 10px; align-items: center; margin-right: auto; color: var(--ef-ink); }
+.site-nav .brand span { font: 900 16px/1 var(--ef-display); font-variation-settings: 'wdth' 125; text-transform: uppercase; letter-spacing: -.5px; }
+.site-nav .brand .brand-compact { display: none; }
+.site-nav .brand small { display: block; font: 550 9px/1.5 var(--ef-tech); letter-spacing: .16em; }
+.site-nav .brand svg { flex: none; width: 31px; }
+.site-nav .rail-links, .site-nav .rail-action, .site-nav .rail-foot { display: none; }
+.site-nav .VPNavBarSearch { padding: 0; flex: none; }
+.site-nav #local-search { width: 100%; }
+.rail-tools { display: flex; gap: 4px; }
+.site-nav .DocSearch-Button, .Layout .tool {
+  display: flex; width: 42px; height: 42px; padding: 0; margin: 0;
+  align-items: center; justify-content: center; flex: none; font-size: 15px;
+  background: transparent; color: var(--ef-ink); border: 0; border-radius: 2px; transition: background .2s;
+}
+.site-nav .DocSearch-Button :is(.DocSearch-Button-Keys, .DocSearch-Button-Placeholder) { display: none; }
+.site-nav .DocSearch-Button .DocSearch-Search-Icon { width: 19px; height: 19px; margin: 0; color: currentColor; }
+.site-nav .DocSearch-Button:hover, .Layout .tool:hover { background: var(--ef-hover); }
+.site-nav .DocSearch-Button:focus-visible, .tool:focus-visible { outline: 2px solid var(--ef-focus); outline-offset: -3px; }
+.site-nav .rss, .site-nav .fold { display: none; }
+.site-nav .show-menu { display: flex; }
+.site-nav .tool.to-top { background: var(--ef-ink); color: var(--ef-paper); }
+.site-nav .tool.to-top:hover { background: var(--ef-action); color: var(--ef-on-action); }
+.site-nav .tool.to-top:focus-visible { outline-color: currentColor; }
+.to-top svg { transition: transform .2s; }
+.to-top:hover svg { transform: translateY(-2px); }
+@media (max-width: 959px) {
+  .site-nav .rail-tools { display: contents; }
+  .site-nav .brand { order: -2; }
+  .site-nav .tool.to-top { order: -1; width: 34px; height: 34px; margin-right: 4px; }
+}
+.nav-screen {
+  position: fixed; inset: 0; box-sizing: border-box; margin: 0; padding: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none; border: none;
+  background: var(--ef-paper); color: var(--ef-ink); overscroll-behavior: contain;
+}
+.nav-screen[open] { display: flex; flex-direction: column; }
+.nav-screen header { display: flex; align-items: center; padding: 0 8px 0 18px; min-height: 56px; border-bottom: 1px solid var(--ef-line); }
+.nav-screen header span { flex-grow: 1; font-size: 17px; font-weight: 700; }
+.nav-screen > .ef-button { margin: auto 16px max(18px, env(safe-area-inset-bottom)); min-height: 46px; }
+@media (min-width: 960px) {
+  .site-nav {
+    container: rail / inline-size;
+    position: fixed; inset: 0 auto 0 0; height: 100%; width: var(--rail); padding: 0;
+    border-right: 1px solid var(--ef-line); border-bottom: 0;
+    box-shadow: 1px 0 6px #00000009; flex-direction: column; align-items: stretch;
+  }
+  .site-nav .brand { height: 75px; flex: none; margin: 0; padding: 0 20px; gap: 12px; }
+  .site-nav .brand svg { width: 34px; }
+  .site-nav .brand span { font-size: 17px; }
+  .site-nav .brand small { font-size: 10px; }
+  .site-nav .rail-links { display: block; flex: 1; padding-bottom: 14px; }
+  .site-nav .VPNavBarSearch { margin: 0 12px 12px; }
+  .site-nav .DocSearch-Button {
+    width: 100%; height: 38px; justify-content: space-between;
+    background: var(--ef-sunken); color: var(--ef-secondary); padding: 0 9px 0 12px;
+  }
+  .site-nav .DocSearch-Button .DocSearch-Search-Icon { width: 17px; height: 17px; }
+  .site-nav .DocSearch-Button:hover { background: var(--ef-muted); color: var(--ef-ink); }
+  .site-nav .DocSearch-Button .DocSearch-Button-Placeholder { display: block; padding-left: 9px; font-size: 14px; margin: 0; }
+  .site-nav .DocSearch-Button::after { content: 'Ctrl K'; font: 500 12px/1.6 var(--ef-tech); padding: 0 5px; border: 1px solid var(--ef-line-strong); }
+  .mac .site-nav .DocSearch-Button::after { content: '⌘ K'; }
+  .site-nav .rail-tools { margin: 10px 12px 16px; }
+  .site-nav .tool { width: 40px; height: 40px; display: flex; background: var(--ef-sunken); }
+  .site-nav .tool:hover { background: var(--ef-muted); }
+  .site-nav .show-menu { display: none; }
+  .site-nav .fold { order: -1; }
+  .site-nav .rail-action { display: flex; margin: 0 12px 12px; min-height: 46px; font-weight: 600; }
+  .site-nav .rail-action .vpi-social-github { font-size: 17px; }
+  .site-nav .rail-foot { display: flex; gap: 11px; align-items: center; padding: 10px 14px; font: 500 13px/1.4 var(--ef-tech); border-top: 1px solid var(--ef-line); }
+  .rail-foot img { flex: none; }
+  .site-nav .rail-foot:focus-visible, .site-nav .brand:focus-visible { outline-offset: -3px; }
+  .site-nav .rail-foot:hover { background: var(--ef-hover); }
+}
+@container rail (max-width: 100px) {
+  .site-nav .brand span, .site-nav .rail-foot span, .site-nav .nav-row a span, .site-nav .nav-row button,
+  .site-nav .nav-label, .site-nav .subnav, .site-nav .ef-button-icon::after,
+  .site-nav .DocSearch-Button::after, .site-nav .DocSearch-Button .DocSearch-Button-Placeholder { display: none; }
+  .site-nav .rail-links .nav-group { height: 1px; padding: 0; font-size: 0; margin: 10px 16px; background: var(--ef-line); }
+  .site-nav .brand .brand-compact { display: block; }
+  .site-nav .rail-foot, .site-nav .rail-action, .site-nav .brand, .site-nav .nav-row a, .site-nav .DocSearch-Button {
+    justify-content: center; padding-inline: 0;
+  }
+  .site-nav .rail-tools { flex-direction: column; }
+  .site-nav .rail-action { min-height: 40px; }
+}
+@media (min-width: 960px) and (max-width: 1179px) {
+  .site-nav .fold { display: none; }
+}
+@media (max-height: 645px) and (min-width: 960px) {
+  .site-nav .brand { height: 54px; }
+  .site-nav .rail-links .nav-group { height: 1px; padding: 0; margin: 5px 16px; background: var(--ef-line); font-size: 0; }
+  .site-nav .nav-row { min-height: 41px; }
+  .site-nav .rail-tools { margin-block: 5px; }
+  .site-nav .rail-foot { display: none; }
+}
+@media (max-height: 450px) and (min-width: 960px) {
+  .site-nav { overflow: auto; scrollbar-width: thin; }
+  .site-nav .rail-links { flex: none; }
+}
+@media (max-width: 355px) {
+  .site-nav .brand { gap: 6px; }
+  .site-nav .brand span { font-size: 14px; }
+  .site-nav .brand small { letter-spacing: .06em; }
+}
+
+/* 本地搜索弹层 */
+.VPLocalSearchBox[role] .shell, .VPLocalSearchBox .shell :is(.search-bar, .results .result, .titles, kbd, button) { border-radius: 0; }
+.VPLocalSearchBox .shell { border-top: 4px solid var(--ef-ink); }
+.VPLocalSearchBox .shell .search-bar { background: var(--ef-sunken); border: 0; border-bottom: 2px solid var(--ef-line-strong); }
+.VPLocalSearchBox .shell .search-bar:focus-within { border-bottom-color: var(--ef-ink); }
+.VPLocalSearchBox .shell .results { gap: 0; }
+.VPLocalSearchBox .results .result { border: 0; border-bottom: 1px solid var(--ef-line); padding: 0; }
+.VPLocalSearchBox .results .result > div { margin: 12px 14px; }
+.VPLocalSearchBox .results .result.selected { --vp-c-brand-1: var(--ef-ink); box-shadow: inset 4px 0 var(--ef-ink); background: var(--ef-sunken); }
+.VPLocalSearchBox .results .title-icon { color: var(--ef-secondary); opacity: 1; }
+.VPLocalSearchBox .shell .search-input::-webkit-search-cancel-button { appearance: none; }
+.VPLocalSearchBox form:has(.search-input:not(:placeholder-shown)) + .results:not(:has(li))::before {
+  content: "正在搜索…"; display: block; color: var(--ef-secondary); padding: 16px; text-align: center; animation: ef-fade .1s .3s both;
+}

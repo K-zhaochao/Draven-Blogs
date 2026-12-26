@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EfSlider from '../ui/EfSlider.vue'
 import { computed, ref } from 'vue'
 
 const mode = ref('互斥锁')
@@ -22,7 +23,7 @@ const description = computed(() => {
       <button v-for="option in ['互斥锁', '逻辑过期']" :key="option" type="button"
               :aria-pressed="option === mode" @click="mode = option">{{ option }}</button>
     </div>
-    <label>并发请求数 <input type="range" min="2" max="8" v-model.number="readers" />{{ readers }}</label>
+    <label>并发请求数 <EfSlider min="2" max="8" v-model="readers" />{{ readers }}</label>
     <div class="requests">
       <div v-for="n in readers" :key="n" :class="{ ready: stage === 2 || (stage && logical) }">
         请求 {{ n }}
@@ -40,7 +41,7 @@ const description = computed(() => {
 
 <style scoped>
 .requests { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.requests div { color: var(--vp-c-text-2); text-align: center; border-radius: 9px; background: var(--vp-c-bg-soft); padding: 7px 3px; font-size: 13px; }
+.requests div { color: var(--vp-c-text-2); text-align: center; background: var(--vp-c-bg-soft); padding: 7px 3px; font-size: 13px; }
 .requests b { display: block; color: var(--vp-c-text-1); }
 .requests .ready { background: var(--vp-c-brand-soft); }
 .requests .ready b { color: var(--vp-c-brand-1); }

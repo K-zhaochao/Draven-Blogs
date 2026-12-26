@@ -94,10 +94,10 @@ const summary = computed(() => props.rotation ? states.value[frame.value][0]
 .node circle { fill: var(--vp-c-bg); stroke: var(--vp-c-text-2); stroke-width: 1.5; }
 .node text { font: 600 17px var(--vp-font-family-mono); fill: var(--vp-c-text-1); }
 .node.visited circle { fill: var(--vp-c-bg-soft); stroke: var(--vp-c-brand-1); stroke-width: 2.5; }
-.node.active circle { fill: var(--vp-c-brand-3); stroke: var(--vp-c-brand-3); }
-.node.active text { fill: white; }
+.node.active circle { fill: var(--ef-ink); stroke: var(--ef-ink); }
+.node.active text { fill: var(--ef-paper); }
 .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.modes [aria-pressed="true"] { color: white; background: var(--vp-c-brand-3); }
+.modes [aria-pressed="true"] { color: var(--ef-paper); background: var(--ef-ink); }
 .tree output { color: var(--vp-c-text-1); font-variant-numeric: tabular-nums; }
 .tree-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tree-controls span { color: var(--vp-c-text-2); font-size: 13px; min-width: 3em; text-align: center; }

@@ -4,7 +4,6 @@ import { buildSidebar, parentLinks } from './lib/sidebar'
 import { configureMarkdown } from './lib/markdown'
 import { lastUpdate } from './lib/history'
 import { createFeed } from './lib/feed'
-import { notes, thoughts } from './shared/sections'
 
 const origin = 'https://matehub.top'
 const title = "Draven's Blog"
@@ -19,6 +18,7 @@ export default defineConfig({
   title,
   description,
   appearance: true,
+  scrollOffset: { selector: ['.VPLocalNav.has-sidebar', '.site-nav .show-menu'], padding: 22 },
   // 大型代码笔记只在访问时下载，避免侧栏出现时同时预取几十篇。
   router: { prefetchLinks: false },
   ignoreDeadLinks: false,
@@ -42,7 +42,7 @@ export default defineConfig({
     ['meta', { name: 'author', content: 'Draven' }],
     ['meta', { property: 'og:site_name', content: title }],
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
-    ['meta', { property: 'og:image', content: origin + '/sunset.webp' }],
+    ['meta', { property: 'og:image', content: origin + '/ridge-day.webp' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ],
   sitemap: {
@@ -51,6 +51,8 @@ export default defineConfig({
   },
   transformPageData(page, { siteConfig }) {
     const { frontmatter: fm, relativePath } = page
+    fm.navbar = false
+    if (/^notes\/.+\/index\.md$/.test(relativePath)) fm.pageClass = 'chapter-index'
     const url = new URL(relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html'), origin).href
     const article = /^(notes|thoughts)\//.test(relativePath) && !relativePath.endsWith('/index.md')
     if (fm.layout !== 'page') fm.breadcrumbs = parentLinks(relativePath, siteConfig.pages)
@@ -84,7 +86,7 @@ export default defineConfig({
         link.rel = 'preload'
         link.as = 'image'
         link.fetchPriority = 'high'
-        link.href = (document.documentElement.classList.contains('dark') ? '/moonlight' : '/sunset')
+        link.href = (document.documentElement.classList.contains('dark') ? '/ridge-night' : '/ridge-day')
           + (matchMedia('(max-width: 1024px)').matches ? '-small' : '') + '.webp'
         document.head.appendChild(link)
       }`])
@@ -117,28 +119,6 @@ export default defineConfig({
     externalLinks: { target: '_blank', rel: 'noopener noreferrer' },
   },
   themeConfig: {
-    logo: { src: '/avatar.webp', alt: '', width: 36, height: 36 },
-    nav: [
-      { text: '首页', link: '/' },
-      {
-        text: '学习笔记', activeMatch: '^/(notes|labs)/',
-        items: [
-          { text: '全部笔记', link: '/notes/' },
-          { text: '互动演示', link: '/labs/' },
-          ...notes.map(({ name }) => ({ text: name, link: `/notes/${name}/` }))
-        ],
-      },
-      { text: '项目实战', link: '/projects/', activeMatch: '^/projects/' },
-      {
-        text: '我的博客', activeMatch: '^/thoughts/',
-        items: [
-          { text: '全部文章', link: '/thoughts/' },
-          ...thoughts.map(({ name }) => ({ text: name, link: `/thoughts/${name}/` }))
-        ]
-      },
-      { text: '友链', link: '/friends/' },
-    ],
-    socialLinks: [{ icon: 'github', link: 'https://github.com/K-zhaochao', ariaLabel: 'Draven 的 GitHub 主页' }],
     search: {
       provider: 'local',
       options: {
@@ -176,7 +156,7 @@ export default defineConfig({
     darkModeSwitchTitle: '切换到深色主题',
     lightModeSwitchTitle: '切换到浅色主题',
     footer: {
-      message: 'Released under the MIT License.' + (production
+      message: 'Released under the MIT License. · <a href="/credits/endfield-ui.txt">Endfield UI</a>' + (production
         ? ' · <a href="/feed.xml" target="_blank" rel="noopener noreferrer">RSS 订阅</a>' : ''),
       copyright: 'Copyright © 2026-present Draven · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">黔ICP备2025056580号</a><br><a href="https://beian.mps.gov.cn/#/query/webSearch?code=52052302000396" rel="noopener noreferrer" target="_blank"><img src="/gongan.png" alt="" width="16" height="17" loading="lazy">贵公网安备52052302000396号</a>'
     }

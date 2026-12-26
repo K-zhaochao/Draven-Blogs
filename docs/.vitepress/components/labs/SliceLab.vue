@@ -51,10 +51,10 @@ const result = computed(() => indexes.value.map(i => letters[i]).join(''))
 <style scoped>
 .figure-lab { display: grid; gap: 12px; margin-top: 16px; font-size: 14px; }
 .sequence, .controls { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; text-align: center; }
-.sequence b { display: block; border-radius: 6px; background: var(--vp-c-bg-soft); line-height: 36px; }
-.sequence .chosen { color: #fff; background: var(--vp-c-brand-3); }
+.sequence b { display: block; background: var(--vp-c-bg-soft); line-height: 36px; }
+.sequence .chosen { color: var(--ef-paper); background: var(--ef-ink); }
 .controls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: left; }
-.controls select { display: block; width: 100%; padding: 5px 6px; appearance: auto; background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); border-radius: 6px; color: inherit; }
+.controls select { display: block; width: 100%; padding: 5px 6px; appearance: auto; background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); color: inherit; }
 .options { display: flex; gap: 8px; }
 output { font: 14px/1.8 var(--vp-font-family-mono); }
 small { color: var(--vp-c-text-2); font-size: 13px; }

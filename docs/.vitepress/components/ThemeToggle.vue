@@ -29,23 +29,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <button class="ThemeToggle" type="button" :title="label" :aria-label="label" @click="mode = next">
-    <component :is="icons[mode]" :size="20" aria-hidden="true" />
+  <button class="ThemeToggle tool" type="button" :title="label" :aria-label="label" @click="mode = next">
+    <component :is="icons[mode]" :size="18" aria-hidden="true" />
   </button>
 </template>
-
-<style scoped>
-.ThemeToggle {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-left: 6px;
-  border-radius: 10px;
-  color: var(--vp-c-text-1);
-}
-.ThemeToggle:hover {
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-brand-1);
-}
-</style>

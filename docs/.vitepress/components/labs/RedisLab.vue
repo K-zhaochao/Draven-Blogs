@@ -94,11 +94,11 @@ function reset() {
 <style scoped>
 .figure-lab { display: grid; gap: 12px; margin-top: 14px; font-size: 14px; }
 .state { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.state > div { border-radius: 9px; background: var(--vp-c-bg-soft); text-align: center; padding: 8px 4px; font-size: 13px; }
+.state > div { background: var(--vp-c-bg-soft); text-align: center; padding: 8px 4px; font-size: 13px; }
 .state b { display: block; color: var(--vp-c-brand-1); font-size: 16px; }
 .actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.ttl { height: 8px; border-radius: 6px; background: var(--vp-c-bg-soft); overflow: hidden; }
-.ttl > div { height: 100%; background: var(--vp-c-brand-3); }
+.ttl { height: 8px; background: var(--ef-muted); overflow: hidden; }
+.ttl > div { height: 100%; background: var(--ef-ink); }
 small { color: var(--vp-c-text-2); font-size: 13px; }
 @media (prefers-reduced-motion: no-preference) { .ttl > div { transition: width .35s ease-out; } }
 </style>
