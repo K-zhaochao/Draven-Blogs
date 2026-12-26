@@ -1,0 +1,15 @@
+[
+  {"image": "Pasted image 20260525165701.png", "id": "f9686e026c18a42397b0", "title": "ECharts 用于哪些数据展示", "text": "Apache ECharts 是基于 JavaScript 的开源可视化图表库。案例通过折线图观察营业额、用户和订单随日期的变化，再用柱状图比较商品销量。"},
+  {"image": "Pasted image 20260525175148.png", "id": "0380f49180d68650c874", "title": "营业额只统计已完成订单", "text": "选择时间区间后，按天汇总状态为已完成的订单金额。折线图横轴是日期，纵轴是营业额，可以用来比较各天的经营情况。"},
+  {"image": "Pasted image 20260525201717.png", "id": "7e19e3960adc7833b5ac", "title": "营业额统计接口", "table": [["项目", "定义"], ["请求", "GET /admin/report/turnoverStatistics"], ["查询参数", "begin 是开始日期，end 是结束日期"], ["dateList", "用逗号分隔的日期"], ["turnoverList", "同一顺序的每日营业额"]], "text": "日期和值按位置一一对应。"},
+  {"image": "Pasted image 20260525201811.png", "id": "d9d934e9ff29faab88be", "title": "把 TurnoverReportVO 的示例画成折线", "text": "图中的两个字符串按逗号拆开后，2022 年 10 月 1 至 3 日的营业额依次为 406、1,520 和 75 元。", "lab": "turnover"},
+  {"image": "Pasted image 20260525212222.png", "id": "6fda9a6bf4a2965ae0f4", "title": "用两条线比较总用户和新增用户", "text": "图中横轴是日期，纵轴是用户数。一条线表示截至相应日期的用户总量，另一条线记录当天新增人数，时间范围由页面顶部的选项控制。"},
+  {"image": "Pasted image 20260525212259.png", "id": "65422c05b248fcbe7288", "title": "用户统计接口", "text": "`GET /admin/report/userStatistics` 接收开始日期 begin 和结束日期 end。", "table": [["响应字段", "含义"], ["dateList", "日期序列"], ["newUserList", "各日新增用户数"], ["totalUserList", "各日用户总量"]]},
+  {"image": "Pasted image 20260525212346.png", "id": "585f0a48762fde7adc10", "title": "UserReportVO 的三条数据序列", "table": [["日期", "用户总量", "新增用户"], ["2022-10-01", "200", "20"], ["2022-10-02", "210", "21"], ["2022-10-03", "220", "10"]], "text": "这里按原图的字段示例逐项对应。总量和新增量是两组示例值，不能据此推断总量一定等于前一天总量加当日新增。", "lab": "users"},
+  {"image": "Pasted image 20260526084500.png", "id": "ebe3f04ed35a2f9f306b", "title": "有效订单和完成率怎样计算", "text": "原型按日展示订单总数与已完成的有效订单数。区间完成率按「有效订单数 ÷ 总订单数 × 100%」计算。图中的 1,556 笔有效订单除以 1,667 笔总订单约为 93.34%，与原型上标注的 90% 不一致。"},
+  {"image": "Pasted image 20260526084600.png", "id": "62b92bca11cebe93ccff", "title": "订单统计接口返回两类结果", "text": "用 begin 和 end 请求 `GET /admin/report/ordersStatistics`。", "table": [["范围", "字段"], ["逐日序列", "dateList、orderCountList、validOrderCountList"], ["整个区间", "totalOrderCount、validOrderCount、orderCompletionRate"]]},
+  {"image": "Pasted image 20260526085441.png", "id": "48c5c78b72dff9e50494", "title": "根据订单示例计算区间完成率", "text": "图中 2022 年 10 月 1 至 3 日的订单数分别为 260、210、215，有效订单数为 20、21、10。先分别求和，再用有效订单总数除以订单总数。", "lab": "orders"},
+  {"image": "Pasted image 20260526094455.png", "id": "16a6599752145a0a04f3", "title": "商品销量前十名如何排序", "text": "把所选时间范围内的菜品和套餐按售出份数合计，按销量从高到低取前十名。图中用柱高表示份数，金额不参与排名。"},
+  {"image": "Pasted image 20260526142530.png", "id": "35cbae66750b8a1379ed", "title": "销量排名接口的返回约定", "text": "`GET /admin/report/top10` 使用 begin 和 end 确定统计区间。nameList 表示商品名称列表，numberList 表示销售份数列表，两者都用逗号分隔，顺序保持一致。"},
+  {"image": "Pasted image 20260526142604.png", "id": "dc60710708fa30cb71f0", "title": "从 SalesTop10ReportVO 读出商品排名", "text": "接口可以返回前十名，图中的字段注释只列了三种商品。按给出的次序，鱼香肉丝 260 份，宫保鸡丁 215 份，水煮鱼 200 份。", "lab": "sales"}
+]

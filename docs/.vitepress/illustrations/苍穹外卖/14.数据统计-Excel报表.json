@@ -1,0 +1,11 @@
+[
+  {"image": "Pasted image 20260526164204.png", "id": "8f4d756cd1f5b1e74d25", "title": "工作台把哪些运营信息放在一起", "table": [["区域", "数据与操作"], ["今日数据", "营业额、有效订单、完成率、平均客单价、新增用户"], ["订单管理", "按状态汇总数量，提供处理订单的入口"], ["菜品与套餐总览", "查看启售、停售数量及新增入口"], ["待处理列表", "查看明细、接单或拒单"]]},
+  {"image": "Pasted image 20260526164910.png", "id": "0d58c21408cd614c7e2d", "title": "从工作台原型拆分接口", "text": "按页面区域划分为今日数据、订单管理、菜品总览和套餐总览四个接口。上方汇总当天的经营表现，下方分别展示订单状态、菜品和套餐的售卖情况。"},
+  {"image": "Pasted image 20260526164951.png", "id": "b23ed1d5aeb29e45095c", "title": "今日经营数据接口", "text": "`GET /admin/workspace/businessData` 返回当天的五项指标。", "table": [["字段", "含义"], ["turnover", "营业额"], ["validOrderCount", "有效订单数"], ["orderCompletionRate", "订单完成率"], ["unitPrice", "平均客单价"], ["newUsers", "新增用户数"]]},
+  {"image": "Pasted image 20260526165001.png", "id": "b07a2a10d8c3d72cd83a", "title": "订单总览接口的状态分组", "text": "`GET /admin/workspace/overviewOrders` 返回订单计数。", "table": [["字段", "含义"], ["allOrders", "全部订单"], ["cancelledOrders", "已取消"], ["completedOrders", "已完成"], ["deliveredOrders", "待派送"], ["waitingOrders", "待接单"]]},
+  {"image": "Pasted image 20260526165019.png", "id": "a63a35d6d4de201ee0e8", "title": "菜品总览接口", "text": "`GET /admin/workspace/overviewDishes` 不需要查询参数。响应 data 中的 discontinued 是已停售菜品数，sold 是已启售菜品数。"},
+  {"image": "Pasted image 20260526172525.png", "id": "d87de2b23e1b7a67be5d", "title": "用 Apache POI 读写 Excel", "text": "Apache POI 是 Java 处理 Microsoft Office 文件的开源项目。图中 Java 程序与 hello.xlsx 之间有读、写两个方向，报表导出主要用到工作簿和单元格的写入。"},
+  {"image": "Pasted image 20260526180001.png", "id": "193d20d8a1a3de4f59b8", "title": "从图形统计页面导出报表", "text": "图中统计页面同时展示营业额、用户、订单和销量排名。顶部可以切换昨日、近 7 日、近 30 日、本周和本月等视图，旁边提供单独的数据导出入口。"},
+  {"image": "Pasted image 20260526180040.png", "id": "716e9f00ab8aca6aebc7", "title": "最近 30 天的运营报表布局", "table": [["区域", "内容"], ["概览数据", "区间营业额、有效订单、订单完成率、平均客单价、新增用户数"], ["明细数据", "以日期为首列，每行展示当天对应的五项指标"]], "text": "业务要求将最近 30 天的运营数据导出为 Excel 文件。"},
+  {"image": "Pasted image 20260526180135.png", "id": "71214d18df602f28db46", "title": "Excel 下载接口如何返回数据", "text": "浏览器访问 `GET /admin/report/export`。服务器通过响应输出流把生成的 Excel 文件发送给浏览器，下载按钮接收的是文件内容，无需再从 JSON 中提取报表。"}
+]

@@ -1,0 +1,5 @@
+[
+  {"image": "JavaWeb/SpringBootWeb/10.Web后端总结/10. Web后端总结_01.png", "id": "b1b05be31f212824113e", "title": "一次后端请求贯穿哪些组件", "steps": ["入口：过滤器和拦截器负责通用检查。", "Controller：接收请求并组织响应。", "Service：处理业务逻辑，结合 AOP 和事务管理。", "Dao：由 MyBatis 访问 MySQL。"], "text": "IoC 与 DI 连接各层，全局异常处理负责统一失败响应，文件可交给 OSS 保存。"},
+  {"image": "JavaWeb/SpringBootWeb/10.Web后端总结/10. Web后端总结_02.png", "id": "47f5ecced03828aa4261", "title": "SSM 中每一层负责什么", "table": [["框架", "主要内容"], ["Spring MVC", "接收请求、返回数据、拦截器和全局异常处理"], ["Spring Framework", "IoC、DI、AOP 和事务管理"], ["MyBatis", "完成 Java 对象与数据库操作之间的映射"]], "text": "案例还组合了 Java Web 的会话技术、JWT 和 OSS，使用 Spring Boot 整合各部分。"},
+  {"image": "JavaWeb/SpringBootWeb/10.Web后端总结/10. Web后端总结_03.png", "id": "5d0040c65adb1905f336", "title": "Web 开发知识地图", "table": [["模块", "学习内容"], ["前端", "HTML、CSS、JavaScript、Vue、Axios、Element、Nginx"], ["后端基础", "HTTP 协议与 Tomcat"], ["MySQL", "DDL、DML、DQL、事务与索引"], ["数据访问", "JDBC、连接池、MyBatis 和动态 SQL"], ["Spring 与 MVC", "容器、切面、事务、请求响应和异常处理"], ["Spring Boot", "工程使用与自动配置原理"]]}
+]

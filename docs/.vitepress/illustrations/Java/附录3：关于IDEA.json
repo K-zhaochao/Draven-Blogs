@@ -1,0 +1,6 @@
+[
+  {"image": "Java/附录3：关于IDEA/附录3：关于IDEA_IDEA项目结构：_01.png", "id": "986547d6367469d475f9", "title": "IDEA 工程的四级结构", "steps": ["Project：一个工程。", "Module：工程中的模块。", "Package：模块内组织相关代码的包。", "Class：包中具体的类。"]},
+  {"image": "Java/附录3：关于IDEA/附录3：关于IDEA_IDEA项目结构：_02.png", "id": "931396342e758e2e0420", "title": "包名和全限定类名", "text": "包用于组织功能相关的类，通常用倒写的域名加功能名，全小写。示例类 `Student` 属于 `com.itheima.domain`，全限定名是 `com.itheima.domain.Student`。", "code": "package com.itheima.domain;"},
+  {"image": "Java/附录3：关于IDEA/附录3：关于IDEA_IDEA项目结构：_03.png", "id": "71262af3ddfc45382b6d", "title": "导入后怎样使用类名", "text": "在 `Test` 上方导入 `Student` 的全限定名，类体中就可以直接用短类名创建对象。", "code": "import com.itheima.domain.Student;\n\nStudent s = new Student();"},
+  {"image": "Java/附录3：关于IDEA/附录3：关于IDEA_导包的注意事项：_04.png", "id": "bd91e378a2b42314a066", "title": "哪些类可以省略 import", "points": ["当前包内的类可以直接使用。", "`java.lang` 中的类会自动导入。", "使用其他包的类时，可以导入它或写全限定名。", "同时使用两个包的同名类时，用全限定名区分。"]}
+]

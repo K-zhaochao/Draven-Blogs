@@ -10,6 +10,10 @@ const pages = new Map()
 const issues = new Set()
 const targets = new Set()
 const images = new Set()
+const originals = new Set()
+const figures = new Set()
+const missingFigures = new Set()
+let illustrations = 0
 const links = []
 const canonicalUrls = new Set()
 const robots = readFileSync(join(root, 'robots.txt'), 'utf8')
@@ -39,6 +43,16 @@ for (const file of files) {
         canonicalUrls.add(attrs.href)
       }
       if (tag === 'img' && attrs.alt == null) issues.add(`${file} 图片缺少 alt 属性：${attrs.src}`)
+      if (tag === 'figure' && attrs['data-figure'] === '') missingFigures.add(file)
+      if (tag === 'figure' && attrs['data-figure']) {
+        illustrations++
+        figures.add(attrs['data-figure'])
+      }
+      // 原图只能以可点击的链接出现。懒加载、缩略图和预取仍会消耗流量。
+      if (tag !== 'a' && [attrs.src, attrs.srcset, attrs.href, attrs.poster, attrs.style, attrs.imagesrcset]
+        .some(value => value && /\/(Draven_Note_Images|note-previews)\//.test(value))) {
+        issues.add(`${file} 的 <${tag}> 会提前请求笔记图片`)
+      }
       const link = ['img', 'script', 'source'].includes(tag) ? attrs.src
         : ['a', 'link'].includes(tag) ? attrs.href : null
       if (link == null) return
@@ -47,6 +61,10 @@ for (const file of files) {
         if (url.origin !== base) return
         const path = decodeURIComponent(url.pathname)
         const target = path.endsWith('/') ? path + 'index.html' : path
+        if (tag === 'a' && target.startsWith('/Draven_Note_Images/')) {
+          originals.add(target)
+          if (attrs.class === 'note-illustration' && !attrs['data-caption']) issues.add(`${file} 的原图按钮缺少说明`)
+        }
         targets.add(target)
         if (tag === 'img') images.add(target)
         links.push({ file, target, hash: decodeURIComponent(url.hash.slice(1)) })
@@ -93,5 +111,7 @@ if (issues.size) {
   for (const issue of issues) console.error(issue)
   process.exitCode = 1
 } else {
-  console.log(`已检查 ${pages.size} 个页面、${targets.size} 个站内地址（含 ${images.size} 张不同的本地图片）。`)
+  console.log(`已检查 ${pages.size} 个页面、${targets.size} 个站内地址（含 ${images.size} 张内嵌本地图片）。`)
+  console.log(`笔记使用 ${illustrations} 处图解（${figures.size} 份不同内容），${originals.size} 个原图地址均可访问。`)
+  if (missingFigures.size) console.warn('以下页面有新图片尚未补写图解，仅提供原图按钮：', ...missingFigures)
 }

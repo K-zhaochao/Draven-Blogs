@@ -1,0 +1,17 @@
+[
+  {"image": "苍穹外卖/8.缓存商品&购物车/8. 缓存商品&购物车_01.png", "id": "41257afd7cb029d7c036", "title": "浏览、选规格与购物车联动", "text": "首页展示某个分类下的商品，选好规格或点击加号后，页面同步更新商品数量和底部购物车金额。图中有三份单价 88 元的商品，合计 264 元。"},
+  {"image": "苍穹外卖/8.缓存商品&购物车/8. 缓存商品&购物车_问题说明：_02.png", "id": "d093b727d0e90200acf5", "title": "为什么要缓存菜品列表", "text": "多位顾客在小程序里反复切换分类，每次都让后端查询数据库，就会累积大量相同查询。图中的多条箭头最终都指向数据库，展示了访问量增加时响应变慢的原因。"},
+  {"image": "苍穹外卖/8.缓存商品&购物车/8. 缓存商品&购物车_实现思路：_03.png", "id": "eae61a398e64605ebcbc", "title": "通过 Redis 分担读取请求", "steps": ["查询菜品：后端先检查 Redis。", "缓存命中：直接读取并返回这份列表。", "未命中分支：访问数据库取得菜品。", "写入缓存：保存本次查询结果，供后续请求复用。"]},
+  {"image": "苍穹外卖/8.缓存商品&购物车/8. 缓存商品&购物车_实现思路：_04.png", "id": "d443d7d3c7cd9da8884b", "title": "按分类划分菜品缓存", "text": "图中用 `dish_1`、`dish_2`、`dish_3` 区分各个分类，每个键对应一份菜品列表。数据库里的菜品发生变化时，需要清理受影响的分类缓存。"},
+  {"image": "Pasted image 20260510162421.png", "id": "c8b0e4b93259db40a9e2", "title": "Spring Cache 将缓存操作抽象成注解", "text": "图中引入 spring-boot-starter-cache 2.7.3。业务代码通过统一注解声明缓存行为，底层实现可以使用 Ehcache、Caffeine 或 Redis 等组件。"},
+  {"image": "028043714292599a226a80d8ab6e12c7.png", "id": "e60f899c7f6632b76b5e", "title": "四个缓存注解对照", "table": [["注解", "行为"], ["@EnableCaching", "启用缓存注解，通常放在启动类上"], ["@Cacheable", "调用前查询缓存，命中则直接返回，否则执行方法并保存返回值"], ["@CachePut", "执行方法并将结果放入缓存"], ["@CacheEvict", "清除一条或多条缓存"]]},
+  {"image": "176f2b9efc94150896f44f0f83a3e10d.png", "id": "914855013422c263d2a9", "title": "@CachePut 怎样确定用户缓存键", "table": [["表达式", "ID 从哪里来"], ["#user.id", "名为 user 的入参"], ["#result.id", "方法的返回对象"], ["#p0.id 或 #a0.id", "第一个参数"], ["#root.args[0].id", "参数数组的首个对象"]], "text": "当缓存名为 userCache、ID 为 2 时，图中显示的键是 `userCache::2`。"},
+  {"image": "Pasted image 20260511173154.png", "id": "74d21057622d1c6cb83d", "title": "为套餐列表接入 Spring Cache", "steps": ["引入：添加 Spring Cache 和 Redis 依赖。", "启用：在启动类上声明 @EnableCaching。", "读列表：给用户端 SetmealController.list 增加 @Cacheable。", "写操作：在管理端新增、删除、修改和起停售方法上用 @CacheEvict 清理相关缓存。"]},
+  {"image": "Pasted image 20260511195116.png", "id": "bb002e9314815850f57f", "title": "购物车暂存了哪些商品", "text": "图中顾客选了一份 45 元的人气套餐和一份 72 元的鱼，购物车合计 117 元。结算前可以核对每一项的价格、份数与口味。"},
+  {"image": "Pasted image 20260511195213.png", "id": "9f680e57524ca5a34a09", "title": "数量变化怎样影响结算栏", "steps": ["未选商品：购物车初始金额为 0。", "选择商品：按需要选规格后加入购物车。", "调整数量：列表和底部合计同步变化。", "准备结算：确认商品与总价后进入下一步。"]},
+  {"image": "Pasted image 20260511195421.png", "id": "109c1e1ca6fd9b875ba0", "title": "向购物车添加菜品或套餐", "text": "`POST /user/shoppingCart/add` 接收 JSON。添加菜品时通过 dishId 指向目标，可用 dishFlavor 区分不同口味。添加套餐时使用 setmealId。"},
+  {"image": "Pasted image 20260512143807.png", "id": "4395aad949e5d11f665b", "title": "shopping_cart 表保存哪些数据", "table": [["字段", "用途"], ["id、user_id", "标识购物车明细及所属用户"], ["dish_id、setmeal_id", "区分菜品或套餐"], ["dish_flavor", "记录选定口味"], ["number", "商品数量"], ["name、image、amount", "冗余保存商品名、图片地址和单价"], ["create_time", "加入时间"]]},
+  {"image": "Pasted image 20260512193905.png", "id": "00d248d46134c10584e4", "title": "核对两项商品的合计金额", "text": "按原型中的单价调整份数，可以看到各项小计和购物车总额的变化。", "lab": "cart"},
+  {"image": "Pasted image 20260512193920.png", "id": "2eab58f8a291653c99a2", "title": "查询当前用户的购物车", "text": "`GET /user/shoppingCart/list` 返回明细数组。每一项有名称、图片、单价、数量、所属用户和创建时间，并通过 dishId、setmealId 与 dishFlavor 描述购买的商品和规格。"},
+  {"image": "Pasted image 20260513102854.png", "id": "14ae2cb9a252dc0fd00c", "title": "清空购物车", "text": "`DELETE /user/shoppingCart/clean` 不要求额外的商品编号。它清理当前用户的购物车内容，响应通过 code 和可选的 msg、data 表达结果。"}
+]

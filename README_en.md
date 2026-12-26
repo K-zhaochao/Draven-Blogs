@@ -31,7 +31,7 @@ I write my notes in Obsidian and keep project examples alongside the problems th
 
 - Git history on the source files determines the update dates. The theme can follow the system or use a saved light or dark preference.
 - Local search accepts Chinese phrases and code terms. Use `Ctrl + K` or `⌘ + K` to open search and `Esc` to close it.
-- Articles use compact WebP previews where they reduce download size. Open an image with a click or the keyboard to view the original.
+- Illustrated notes include searchable text, tables, step players and interactive examples. The original image is requested only when a reader activates its link. The link shows the file size.
 - Projects have category filters, previews and permanent pages. Blog entries appear in their sections automatically. Friend links can include an RSS feed.
 - [Subscribe to the site feed](https://matehub.top/feed.xml) for the 20 most recently updated notes and blog posts.
 
@@ -44,7 +44,7 @@ npm ci
 npm run dev:site
 ```
 
-Visit `http://localhost:5173/`. To preview changes while writing in Obsidian, run `npm run watch` in a second terminal. The first production build generates article previews. Later builds reuse previews for identical image content.
+Visit `http://localhost:5173/`. To preview changes while writing in Obsidian, run `npm run watch` in a second terminal.
 
 ```bash
 npm run check
@@ -57,13 +57,16 @@ npm run preview
 | Content | Edit here | How it updates |
 | --- | --- | --- |
 | Notes | `Draven_Note/` | Write in Obsidian and run `npm run sync:notes` |
-| Illustrations | `Draven_Note/Draven_Note_Images/` | Sync originals, then generate previews during the build |
+| Illustrations | `Draven_Note/Draven_Note_Images/` | Preserve originals and load them on demand |
+| Explanations | `docs/.vitepress/illustrations/` | Edit chapter JSON to build searchable HTML |
 | Posts | `docs/thoughts/<section>/<post>.md` | Edit Markdown or use TinaCMS |
 | Projects | `docs/projects/<project>/index.md` | Write the introduction and metadata, then sync GitHub information as needed |
 | Friends | `docs/friends/friends.json` | Set a name, URL and description, plus an optional avatar, topics and RSS |
 | Resources | `docs/.vitepress/shared/resources.ts` | Maintain the homepage links by topic |
 
 `docs/notes/` contains generated pages tracked in Git. Edit source notes and commit the synchronized copies with them. The script converts Obsidian links, embedded images and callouts while preserving code examples and generic types.
+
+An explanation matches the first 20 hex characters of the image’s SHA-256 digest. Duplicates reuse the explanation. New or changed files without a match show a size-labelled link and a build warning. Records use `image`, `id`, `title` and at least one of `text`, `table`, `steps`, `points` and `code`. The optional `lab` key activates a Vue exercise. Keep real credentials out of examples.
 
 On directory pages the script manages the text between `@auto-index:start` and `@auto-index:end`. Keep handwritten content outside that region. The same principle applies to the project markers `@sync-readme:start` and `@sync-readme:end`.
 
@@ -76,10 +79,9 @@ On directory pages the script manages the text between `@auto-index:start` and `
 | `npm run watch` | Watch note and image changes, renames and deletions |
 | `npm run sync:projects` | Refresh repository metadata and README sections from GitHub |
 | `npm run sync` | Sync notes and projects |
-| `npm run optimize:images` | Generate previews and dimensions from the synchronized originals |
-| `npm run check` | Run type checks, regression tests and site Markdown linting |
-| `npm run lint:md` | Include raw Obsidian notes in Markdown linting |
-| `npm run build` | Sync notes, process images, build and validate the static site |
+| `npm run check` | Run type checks, regression tests and Markdown linting for site and source notes |
+| `npm run lint:md` | Lint site and raw Obsidian notes, preserving literal tabs inside code blocks |
+| `npm run build` | Sync notes, render explanations, build and validate the static site |
 | `npm run build:strict` | Compatibility alias for the standard build, which always checks internal links |
 | `npm run check:site` | Check generated headings, canonical links, assets and fragment targets |
 | `npm run build:full` | Update GitHub data, build the TinaCMS Cloud admin and generate the site |
@@ -88,7 +90,7 @@ On directory pages the script manages the text between `@auto-index:start` and `
 
 The local editor runs at `http://localhost:5173/admin/index.html`. For a TinaCMS Cloud build, copy `.env.example` to `.env` and set `TINA_CLIENT_ID` and a read-only `TINA_TOKEN`. You can set the optional environment variable `GITHUB_TOKEN` to raise the API limit for local GitHub sync. Keep tokens and `.env` out of Git.
 
-On pushes to `main` or manual runs, `.github/workflows/deploy-vitepress.yml` checks out the full history, installs dependencies, runs checks and restores cached image previews. It refreshes projects, builds TinaCMS and VitePress, then deploys `docs/.vitepress/dist/` to GitHub Pages. Store both TinaCMS values in repository secrets. GitHub Actions supplies `GITHUB_TOKEN`.
+On pushes to `main` or manual runs, `.github/workflows/deploy-vitepress.yml` checks out the full history, installs dependencies, and runs checks. It refreshes projects, builds TinaCMS and VitePress, then deploys `docs/.vitepress/dist/` to GitHub Pages. Store both TinaCMS values in repository secrets. GitHub Actions supplies `GITHUB_TOKEN`.
 
 The published URL is `https://matehub.top`. If it changes, update the canonical links and sitemap in `docs/.vitepress/config.mts` and check `docs/public/robots.txt`.
 

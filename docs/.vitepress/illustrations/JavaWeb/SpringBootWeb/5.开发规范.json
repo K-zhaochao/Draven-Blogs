@@ -1,0 +1,6 @@
+[
+  {"image": "JavaWeb/SpringBootWeb/5.开发规范/5. 开发规范_开发规范：_01.png", "id": "cbcb32864aaa2824b2cc", "title": "前端和后端怎样并行开发", "steps": ["由原型和需求确定数据与交互。", "编写接口文档，双方约定 URL、请求参数和响应结构。", "前端编写 HTML、CSS 与交互，后端用 Java 实现接口。", "通过 HTTP 请求和响应联调，图中由 Nginx 提供前端入口。"]},
+  {"image": "JavaWeb/SpringBootWeb/5.开发规范/5. 开发规范_开发规范：_02.png", "id": "a06153e248f24071d7f0", "title": "URL 标识资源，HTTP 方法表达动作", "text": "REST 是一种架构风格。资源路径常用复数名词，以下沿用图中用户模块的约定。", "table": [["请求方式", "路径", "操作"], ["GET", "/users/1", "查询编号 1 的用户"], ["POST", "/users", "新增用户"], ["PUT", "/users", "修改用户"], ["DELETE", "/users/1", "删除编号 1 的用户"]]},
+  {"image": "JavaWeb/SpringBootWeb/5.开发规范/5. 开发规范_开发规范：_03.png", "id": "eea301edc28098558dc9", "title": "用 Result 组织成功与失败响应", "text": "`Result` 包含 Integer 类型的 `code`、String 类型的 `msg` 和 Object 类型的 `data`。示例为它提供无参、全参构造以及静态工厂方法。", "table": [["调用", "返回内容"], ["`success()`", "成功码 1 和成功信息"], ["`success(data)`", "成功码 1、成功信息及数据"], ["`error(msg)`", "失败码 0、错误说明和空数据"]]},
+  {"image": "JavaWeb/SpringBootWeb/5.开发规范/5. 开发规范_开发流程：_04.png", "id": "26c9d518f07d422ee3ac", "title": "一项接口需求的开发顺序", "steps": ["查看页面原型，明确业务要求。", "阅读接口文档，确认请求与响应。", "分析实现思路。", "完成接口开发。", "单独测试接口。", "前后端联调，核对页面效果。"]}
+]

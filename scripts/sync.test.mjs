@@ -10,7 +10,7 @@ function fixture(t) {
   const root = mkdtempSync(join(base, '.sync-test-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   mkdirSync(join(root, 'scripts'))
-  for (const script of ['sync.mjs', 'markdown.mjs', 'optimize-images.mjs', 'sync-projects.mjs']) {
+  for (const script of ['sync.mjs', 'markdown.mjs', 'sync-projects.mjs']) {
     copyFileSync(join(base, 'scripts', script), join(root, 'scripts', script))
   }
   const write = (path, data) => {
@@ -86,36 +86,29 @@ test('同名输出或目录标记不完整时保留原文并提示修复', t => 
   assert.throws(run, /笔记重名/)
 })
 
-test('只为明显更小的图片输出预览，保留原图，并可复用及清理缓存', t => {
-  const { root, write, read, run } = fixture(t)
-  const src = '/Draven_Note_Images/测试.webp'
-  const duplicate = '/Draven_Note_Images/副本/测试.webp'
-  const image = readFileSync(new URL('../docs/public/sunset.webp', import.meta.url))
-  write('Draven_Note' + src, image)
-  write('Draven_Note' + duplicate, image)
-  mkdirSync(join(root, 'docs/.vitepress'), { recursive: true })
-  run()
-  run('optimize-images')
-  const manifest = JSON.parse(read('docs/.vitepress/note-images.json'))
-  const entry = manifest[src]
-  assert.deepEqual(manifest[duplicate], entry)
-  assert.ok(entry.width > 1200 && entry.height > 0)
-  assert.match(entry.preview, /^\/note-previews\/[\da-f]{24}\.webp$/)
-  const preview = join(root, 'docs/public', entry.preview)
-  const { mtimeMs, size } = statSync(preview)
-  assert.ok(size < image.length * 0.9)
-  assert.deepEqual(readFileSync(join(root, 'docs/public', src)), image)
-  run('optimize-images')
-  assert.equal(statSync(preview).mtimeMs, mtimeMs)
-  writeFileSync(preview, '')
-  rmSync(join(root, 'Draven_Note', src))
-  run()
-  run('optimize-images')
-  assert.equal(statSync(preview).size, size)
-  rmSync(join(root, 'Draven_Note', duplicate))
-  run()
-  run('optimize-images')
-  assert.ok(!existsSync(preview))
+test('笔记图解按原图内容匹配，输出可读正文且不下载图片', async () => {
+  const { renderFigure } = await import('../docs/.vitepress/lib/figures.ts')
+  const { default: MarkdownIt } = await import('markdown-it')
+  const md = new MarkdownIt()
+  const src = '/Draven_Note_Images/Java/1.JDK与JRE/1.%20JDK与JRE_01.png'
+  const html = renderFigure(md, md.normalizeLink(src), 'JDK')
+  assert.ok(html.includes('<table>') && html.includes('运行环境'))
+  assert.ok(html.includes('class="note-illustration"') && html.includes('href='))
+  assert.doesNotMatch(html, /<img|src=|note-previews|preload/)
+  const future = renderFigure(md, '/Draven_Note_Images/new.png', '<script>new</script>')
+  assert.ok(future.includes('&lt;script&gt;new&lt;/script&gt;'))
+  assert.doesNotMatch(future, /<script>|<img/)
+})
+
+test('Python 切片区分省略的终点、负下标与方向，越界时按序列长度截取', async () => {
+  const { sliceIndexes } = await import('../docs/.vitepress/lib/slice.ts')
+  assert.deepEqual(sliceIndexes(8, 1, 7, 2), [1, 3, 5])
+  assert.deepEqual(sliceIndexes(4, null, null, -1), [3, 2, 1, 0])
+  assert.deepEqual(sliceIndexes(4, null, -1, -1), [])
+  assert.deepEqual(sliceIndexes(4, -1, -10, -2), [3, 1])
+  assert.deepEqual(sliceIndexes(4, -6, 10, 2), [0, 2])
+  assert.deepEqual(sliceIndexes(0, null, null, 1), [])
+  assert.throws(() => sliceIndexes(8, 0, 1, 0), RangeError)
 })
 
 test('项目同步只替换 README 区块，重复运行不增加空行，离线时保留上次资料', t => {

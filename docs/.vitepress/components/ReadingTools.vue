@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import { useEventListener, useWindowScroll } from '@vueuse/core'
 import { ArrowUp, ChevronRight, ExternalLink, X, ZoomIn, ZoomOut } from 'lucide-vue-next'
 import { githubLink } from '../shared/project'
+import { useFigures } from './useFigures'
 import { websiteLink } from '../shared/links'
 
 const { page } = useData()
@@ -19,19 +20,24 @@ const { y } = useWindowScroll()
 const crumbs = computed<{ url: string, label: string }[]>(() => page.value.frontmatter.breadcrumbs || [])
 
 const dialog = ref<HTMLDialogElement>()
-const current = ref<{ src: string, preview: string, alt: string }>()
+const current = ref<{ src: string, alt: string }>()
 const expanded = ref(false)
 const failed = ref(false)
+const loading = ref(false)
 const article = ref<HTMLElement>()
+
+const labs = useFigures(article)
+const FigureLab = defineAsyncComponent(() => import('./FigureLab.vue'))
 
 async function openImage(e: MouseEvent) {
   if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !(e.target instanceof Element)) return
   const link = e.target.closest<HTMLAnchorElement>('a.note-illustration')
   const img = link?.querySelector('img')
-  if (!img || !link || !dialog.value?.showModal) return
+  if (!link || !dialog.value?.showModal) return
   e.preventDefault()
   link.focus({ preventScroll: true })
-  current.value = { src: link.href, preview: img.src, alt: img.alt }
+  current.value = { src: link.href, alt: link.dataset.caption || img?.alt || '笔记插图' }
+  loading.value = true
   failed.value = expanded.value = false
   await nextTick()
   dialog.value?.showModal()
@@ -66,6 +72,9 @@ onBeforeUnmount(() => dialog.value?.close())
     <a v-for="link in projectLinks" :key="link.name" class="external" :href="link.url"
        target="_blank" rel="noopener noreferrer">{{ link.name }}<ExternalLink :size="14" /></a>
   </nav>
+  <Teleport v-for="(target, i) in labs" :key="page.relativePath + i" :to="target">
+    <FigureLab :kind="target.dataset.lab" />
+  </Teleport>
   <div class="reading-progress" aria-hidden="true"></div>
   <button v-if="y > 600" type="button" class="to-top" aria-label="返回顶部" title="返回顶部" @click="backToTop">
     <ArrowUp :size="20" />
@@ -77,13 +86,16 @@ onBeforeUnmount(() => dialog.value?.close())
         <a :href="current.src" target="_blank" rel="noopener noreferrer" title="在新窗口打开原图" aria-label="在新窗口打开原图">
           <ExternalLink :size="19" />
         </a>
-        <button :aria-label="expanded ? '适应屏幕' : '查看实际大小'" @click="expanded = !expanded">
+        <button v-if="!failed" :aria-label="expanded ? '适应屏幕' : '查看实际大小'" @click="expanded = !expanded">
           <component :is="expanded ? ZoomOut : ZoomIn" :size="20" />
         </button>
         <button autofocus aria-label="关闭图片" @click="dialog?.close()"><X :size="22" /></button>
       </div>
       <div class="canvas" :class="{ expanded }" @click.self="dialog?.close()">
-        <img :src="failed ? current.preview : current.src" :alt="current.alt"
+        <span v-if="failed" role="alert">原图加载失败，请检查网络后重试。</span>
+        <span v-else-if="loading" role="status">正在加载原图…</span>
+        <img v-if="!failed" :key="current.src" :src="current.src" :alt="current.alt"
+             :class="{ loading }" @load="loading = false"
              @click="expanded = !expanded" @error="failed = true" />
       </div>
     </template>
@@ -150,6 +162,8 @@ onBeforeUnmount(() => dialog.value?.close())
 .viewer-bar :is(a, button) { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 8px; }
 .viewer-bar :is(a, button):hover { background: #ffffff28; }
 .canvas { display: flex; overflow: auto; flex: 1; padding: 0 12px 28px; }
+.canvas span { margin: auto; }
+.canvas img.loading { display: none; }
 .canvas img { flex: none; margin: auto; object-fit: contain; max-height: 100%; cursor: zoom-in; }
 .canvas.expanded img { max-width: none; max-height: none; cursor: zoom-out; }
 </style>

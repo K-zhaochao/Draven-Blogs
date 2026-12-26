@@ -35,13 +35,6 @@ jobs:
         run: npm ci
       - name: Check site and synchronization scripts
         run: npm run check
-      - name: Restore image previews
-        uses: actions/cache@v4
-        with:
-          path: docs/public/note-previews
-          key: previews-${{ hashFiles('scripts/optimize-images.mjs') }}-${{ hashFiles('Draven_Note/Draven_Note_Images/**') }}
-          restore-keys: |
-            previews-${{ hashFiles('scripts/optimize-images.mjs') }}-
       - name: Update project information
         run: npm run sync:projects
         env:

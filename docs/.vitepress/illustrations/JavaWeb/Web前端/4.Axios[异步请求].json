@@ -1,0 +1,11 @@
+[
+  {"image": "JavaWeb/Web前端/前身_79.png", "id": "a2a85d78fa486067f521", "title": "Ajax 更新页面的哪一部分", "text": "搜索时输入 java，联想列表就可以请求并展示相关词条。注册时也能单独查询用户名是否可用。这些交互只更新需要变化的区域，页面其他部分仍可使用。"},
+  {"image": "JavaWeb/Web前端/操作步骤：_80.png", "id": "a920ce29a175bdb56939", "title": "XMLHttpRequest 的基本过程", "steps": ["准备地址：使用示例员工列表数据接口。", "创建对象：初始化 XMLHttpRequest。", "发送：配置请求方法和 URL，调用 send。", "处理结果：检查请求状态与响应状态码，成功时把 responseText 展示到指定位置。"]},
+  {"image": "JavaWeb/Web前端/同步与异步_81.png", "id": "52c7cb7b4ccc63b177fd", "title": "服务器处理的三秒里客户端在做什么", "table": [["模式", "请求发出后", "收到响应后"], ["同步", "当前执行流程等待示例中的 3 秒处理时间", "继续执行后续操作"], ["异步", "还可以处理其他操作", "在回调中使用响应数据"]]},
+  {"image": "JavaWeb/Web前端/Axios开始_82.png", "id": "61d0f266d5309e5eb1a1", "title": "Axios 简化了请求代码", "text": "图中将 Axios 放在原生 Ajax 的基础上理解。它封装了发送 HTTP 请求和处理响应的常用操作，可以用较少的代码完成数据交换。"},
+  {"image": "JavaWeb/Web前端/操作步骤：_83.png", "id": "9fedea8888794810307e", "title": "通过配置对象发送 Axios 请求", "steps": ["引入脚本：示例页面加载 axios-0.18.0.js。", "指定方法与地址：用 method 和 url 描述 GET 或 POST 请求。", "提交数据：POST 示例通过 data 传入 id=1。", "读取结果：在 then 成功回调中访问 result.data。"]},
+  {"image": "JavaWeb/Web前端/常用方法：_84.png", "id": "ebbf8002c07fe5e4dda6", "title": "Axios 请求方法的简写", "table": [["调用", "常用参数"], ["axios.get", "url，另可传 config"], ["axios.delete", "url，另可传 config"], ["axios.post", "url、data 和可选 config"], ["axios.put", "url、data 和可选 config"]], "text": "示例获取员工列表时用 get，提交员工 ID 时用 post。"},
+  {"image": "JavaWeb/Web前端/案例：_85.png", "id": "41cf6bf49dd643a949f2", "title": "异步取得员工列表并展示", "text": "页面挂载后发起请求，取得员工记录再按行显示。性别字段 1 显示为男，2 显示为女。", "table": [["姓名", "性别", "职位", "入职日期"], ["谢逊", "男", "班主任", "2008-05-09"], ["殷天正", "男", "讲师", "2012-05-09"], ["韦一笑", "男", "讲师", "2020-05-09"], ["黛绮丝", "女", "讲师", "2018-05-09"]]},
+  {"image": "JavaWeb/Web前端/案例：_86.png", "id": "5dffe29ac20974e4fb48", "title": "由员工对象生成表格行", "points": ["tr 使用 v-for 遍历 emps，行号等于 index + 1", "姓名用插值展示，头像的 src 绑定到 emp.image，宽 70、高 50 像素", "用 v-if 转换性别编码，后面依次放入职位、入职日期和更新时间"]},
+  {"image": "JavaWeb/Web前端/案例：_87.png", "id": "caf7177d7c6359145c1d", "title": "从空数组到有数据的表格", "steps": ["初始化：在 Vue 实例的 data 中声明空数组 emps。", "挂载：mounted 钩子发起 axios.get。", "赋值：成功回调将 result.data.data 写入 this.emps。", "更新：依赖 emps 的表格自动重新渲染。"]}
+]

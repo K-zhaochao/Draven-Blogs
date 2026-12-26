@@ -5,6 +5,7 @@ import ThemeToggle from '../components/ThemeToggle.vue'
 import ReadingTools from '../components/ReadingTools.vue'
 import NotFound from '../components/NotFound.vue'
 import './custom.css'
+import './figures.css'
 
 export default {
   extends: DefaultTheme,

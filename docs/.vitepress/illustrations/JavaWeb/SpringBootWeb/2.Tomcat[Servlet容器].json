@@ -1,0 +1,7 @@
+[
+  {"image": "JavaWeb/SpringBootWeb/2.Tomcat[Servlet容器]/2. Tomcat_Servlet容器_介绍：_01.png", "id": "521d3c61c2f77c7842d4", "title": "Tomcat 在 Java Web 中的角色", "text": "Apache Tomcat 是开源的轻量级 Web 服务器，支持 Servlet、JSP 等规范，也常称为 Web 容器或 Servlet 容器。Servlet 程序由支持相应规范的容器加载和运行。"},
+  {"image": "JavaWeb/SpringBootWeb/2.Tomcat[Servlet容器]/2. Tomcat_Servlet容器_使用方式：_02.png", "id": "64a6040a9eda820c7ebe", "title": "Windows 版 Tomcat 的目录与启停", "text": "示例为 Tomcat 9.0.27 的 ZIP 包，解压后可直接使用。", "table": [["位置", "用途"], ["bin/startup.bat", "启动"], ["bin/shutdown.bat", "正常关闭，控制台也可用 Ctrl+C"], ["conf", "服务器和日志配置，控制台乱码时检查 logging.properties"], ["lib、logs", "依赖包和日志"], ["webapps、work、temp", "应用、工作目录和临时文件"]]},
+  {"image": "JavaWeb/SpringBootWeb/2.Tomcat[Servlet容器]/2. Tomcat_Servlet容器_使用方式：_03.png", "id": "a6747f6f9b97fd1075ea", "title": "访问地址中的端口由谁决定", "text": "`conf/server.xml` 中 HTTP Connector 的 `port` 是监听端口。图中使用 8080，`connectionTimeout` 为 20000，`redirectPort` 为 8443。若监听默认 HTTP 端口 80，普通 HTTP 地址可以省略端口号。"},
+  {"image": "JavaWeb/SpringBootWeb/2.Tomcat[Servlet容器]/2. Tomcat_Servlet容器_入门程序及其解析：_04.png", "id": "c6927442fcc44c942288", "title": "从 Maven 依赖树理解 starter", "text": "图中的 `spring-boot-starter-web` 集中引入 Web 开发常用依赖，包括内嵌 Tomcat 和 Spring MVC 等。`spring-boot-starter-test` 则负责常用的单元测试依赖。"},
+  {"image": "JavaWeb/SpringBootWeb/2.Tomcat[Servlet容器]/2. Tomcat_Servlet容器_入门程序及其解析：_05.png", "id": "27bea9ff182988323e5c", "title": "为什么运行启动类就能访问 Web 服务", "text": "Web 起步依赖传递引入内嵌 Tomcat。运行 Spring Boot 启动类时，应用会启动容器并监听配置的端口。图中日志显示 Tomcat 在 8080 端口启动。"}
+]

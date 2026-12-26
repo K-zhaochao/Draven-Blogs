@@ -1,0 +1,8 @@
+[
+  {"image": "Python/13.可视化开发/13. 可视化开发_定义：_01.png", "id": "f5299def990ddbf838de", "title": "JSON 在程序之间传递数据", "text": "JSON 是一种轻量级文本数据格式。各个程序按照相同的格式组织和解析数据，可以在不同编程语言之间交换信息。"},
+  {"image": "Python/13.可视化开发/13. 可视化开发_作用：_02.png", "id": "710ec4739fa7bad48d28", "title": "Python 和 C 怎样交换结构化数据", "steps": ["发送端：将 Python 字典等本地数据转换成 JSON 文本。", "传输：双方交换约定格式的文本。", "接收端：C 程序解析 JSON，转成自己使用的数据结构。", "反向传递：C 也可以把结果序列化，再交给 Python 解析。"]},
+  {"image": "Python/13.可视化开发/13. 可视化开发_格式：_03.png", "id": "571c2e76aad122dbfbf2", "title": "单个对象与对象数组", "text": "一条用户记录可以用包含 name、age 的 JSON 对象表示。多条记录可以用方括号组成数组，每个对象各有一组属性。", "code": "[{\"name\":\"admin\",\"age\":18},{\"name\":\"root\",\"age\":16},{\"name\":\"张三\",\"age\":20}]"},
+  {"image": "Python/13.可视化开发/13. 可视化开发_常用操作：_04.png", "id": "1f5cc084d9a79d78503b", "title": "Python 和 JSON 的双向转换", "table": [["步骤", "数据形态"], ["准备数据", "由老王和张三两条记录组成的 Python 列表"], ["json.dumps(data)", "序列化成 JSON 字符串"], ["json.loads(data)", "解析字符串，还原为可操作的 Python 数据"]]},
+  {"image": "Python/13.可视化开发/13. 可视化开发_pyecharts_05.png", "id": "78d542ed3a582b108cb9", "title": "pyecharts 连接数据处理和图表展示", "text": "图中把 Python 侧的数据处理与 ECharts 的交互式可视化结合起来。通过 pyecharts 可以用 Python 组织数据与配置，生成浏览器能够展示的图表。"},
+  {"image": "Python/13.可视化开发/13. 可视化开发_pyecharts_06.png", "id": "d65054a6b0d5c30414a8", "title": "pyecharts 的两类配置", "table": [["配置类别", "作用范围"], ["全局配置项", "影响整张图表，例如标题和图例"], ["系列配置项", "作用于某个数据系列，例如标签与样式"]]}
+]

@@ -1,0 +1,7 @@
+[
+  {"image": "Java/附录1：细节/附录1：细节_随机数的获取：_01.png", "id": "602fcfb97805baf1165c", "title": "用 Random 生成随机整数", "steps": ["在类定义前导入 `java.util.Random`。", "创建对象 `Random r = new Random();`。", "调用 `int number = r.nextInt(随机数的范围);` 保存生成的整数。"]},
+  {"image": "Java/附录1：细节/附录1：细节_随机数的获取：_02.png", "id": "8ea5ec0a6785f00d9630", "title": "上界为什么取不到", "text": "`r.nextInt(100)` 的范围是从 0 到 99，包含 0，不包含 100。传入正整数 n 时，最大结果为 n − 1。"},
+  {"image": "Java/附录1：细节/附录1：细节_随机数的获取：_03.png", "id": "fc34002e08767c793d36", "title": "生成 7 到 15 之间的随机整数", "steps": ["平移：两端同时减 7，得到 0 到 8。", "计算个数：共有 9 个可能值，使用 `nextInt(9)`。", "移回原区间：把得到的数加 7，即 `r.nextInt(9) + 7`。"]},
+  {"image": "Java/附录1：细节/附录1：细节_成员变量与局部变量的使用规则_04.png", "id": "fa0c5bc541d90a093b63", "title": "同名变量的就近原则", "text": "类中有私有成员 `age`，方法里又声明 `int age = 10;`。直接打印 `age` 会优先用局部变量，结果是 10。访问成员变量可以明确写 `this.age`。"},
+  {"image": "Java/附录1：细节/附录1：细节_IDEA快捷键_05.png", "id": "1826444465d3412d6ae0", "title": "在 IDEA 中生成 JavaBean 代码", "text": "按 `Alt + Insert` 打开生成菜单。部分键盘需要同时按 `Fn`。图中还提到 PTG 插件可以快捷生成标准 JavaBean 代码。"}
+]

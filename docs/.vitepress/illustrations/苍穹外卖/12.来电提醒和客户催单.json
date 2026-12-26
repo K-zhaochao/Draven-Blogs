@@ -1,0 +1,8 @@
+[
+  {"image": "Pasted image 20260520222540.png", "id": "e6f9ca20d3ff9a42a023", "title": "WebSocket 如何让服务端主动通知浏览器", "text": "图中 HTTP 以一次请求、一次响应为例。WebSocket 完成握手后保持全双工连接，客户端和服务端都能主动发送消息，一条连接可以承载多次通知。"},
+  {"image": "Pasted image 20260521113245.png", "id": "f360cbbef5db510fd59b", "title": "来单提醒在什么时候出现", "text": "顾客完成支付后，管理端立即收到来单提示。图中页面顶部弹出包含订单号和接单入口的提示框，并配合语音播报提醒商家处理。"},
+  {"image": "Pasted image 20260521113540.png", "id": "c6793b6eae685824811c", "title": "来单提醒的消息路径", "steps": ["连接：管理端页面与服务器保持 WebSocket 连接。", "触发：客户支付成功，服务端推送 JSON 消息。", "解析：浏览器读取 type、orderId 和 content。", "提示：type 为 1 时显示来单提醒并播报，2 表示客户催单。"]},
+  {"image": "Pasted image 20260523164500.png", "id": "c359ec9d09563516ef8f", "title": "催单如何呈现在商家端", "text": "顾客在小程序的订单详情页点击“催单”，商家后台弹出对应订单的催单提示，并通过语音提醒。商家从通知进入订单处理页面。"},
+  {"image": "Pasted image 20260523171728.png", "id": "0286d72ca7966abc71a0", "title": "用同一条连接区分两种消息", "table": [["JSON 字段", "含义"], ["type", "1 表示新订单，2 表示客户催单"], ["orderId", "需要处理的订单 ID"], ["content", "展示或播报的提示内容"]], "text": "服务端利用既有 WebSocket 连接推送，管理端按消息类型选择不同提示。"},
+  {"image": "Pasted image 20260523172650.png", "id": "030393994778831ac278", "title": "催单接口如何指定目标订单", "text": "图中调用 `GET /user/order/reminder/{id}`，路径中的 id 表示订单主键，示例值为 101。接口以 code 和可选的 msg、data 表达处理结果。"}
+]

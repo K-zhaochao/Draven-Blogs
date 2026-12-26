@@ -35,7 +35,7 @@ Hi，我是 **[K-zhaochao](https://github.com/K-zhaochao)**，一名 24 级计�
 
 - 首页用 Git 中源文件的提交时间排序，支持浅色、深色和跟随系统三种主题。
 - 站内搜索支持中文词组和代码关键字。按 `Ctrl + K` 或 `⌘ + K` 打开，按 `Esc` 退出。
-- 笔记正文优先使用压缩后的 WebP 预览图。点击插图或用键盘打开，可查看原始分辨率。
+- 笔记原图已整理成正文、表格、可播放的步骤和交互示例。浏览器只在点击「原图」时请求对应文件，按钮旁标出下载大小。
 - 项目支持分类、快速预览和独立详情页。博客按栏目列出文章，友链支持 RSS 和邮件申请。
 - [订阅本站 RSS](https://matehub.top/feed.xml) 可以在阅读器里查看最近更新的 20 篇笔记和博客文章。
 
@@ -48,7 +48,7 @@ npm ci
 npm run dev:site
 ```
 
-浏览器打开 `http://localhost:5173/`。如需一边在 Obsidian 写作一边预览，另开一个终端运行 `npm run watch`。首次生产构建会为插图生成预览，后续构建按图片内容复用缓存。
+浏览器打开 `http://localhost:5173/`。如需一边在 Obsidian 写作一边预览，另开一个终端运行 `npm run watch`。
 
 ```bash
 npm run check
@@ -61,13 +61,16 @@ npm run preview
 | 内容 | 编辑位置 | 更新方式 |
 | --- | --- | --- |
 | 学习笔记 | `Draven_Note/` | Obsidian 写作，运行 `npm run sync:notes` |
-| 笔记插图 | `Draven_Note/Draven_Note_Images/` | 同步原图，构建时生成较小的预览 |
+| 笔记插图 | `Draven_Note/Draven_Note_Images/` | 保留原文件，点击「原图」时加载 |
+| 图片讲解 | `docs/.vitepress/illustrations/` | 按章节编辑 JSON，构建时生成可搜索的正文 |
 | 博客文章 | `docs/thoughts/<栏目>/<文章>.md` | Markdown 或 TinaCMS 编辑，列表自动生成 |
 | 项目 | `docs/projects/<项目>/index.md` | 手写简介和元数据，按需从 GitHub 同步 |
 | 友链 | `docs/friends/friends.json` | 填写站名、网址、简介，可添加头像、标签、RSS |
 | 首页资源 | `docs/.vitepress/shared/resources.ts` | 按类别维护外部学习资料 |
 
 `docs/notes/` 是同步生成并纳入版本管理的网页副本。请在源目录中修改笔记，提交时一并带上同步结果。同步会转换 Obsidian 双链、嵌入图片和提示块，并保留代码里的泛型与示例语法。
+
+图片讲解由原图内容的 SHA-256 前 20 位匹配，同图在不同章节的副本共用讲解。新增或替换的图片没有匹配项时，页面只显示原图链接和大小，构建日志会提示待补写的页面。每条记录包含 `image`、`id` 和 `title`，按需填写 `text`、`table`、`steps`、`points` 或 `code`。复杂演示通过 `lab` 关联 Vue 组件。图解中的代码与配置只作教学说明，避免抄录密钥。
 
 目录页中 `@auto-index:start` 和 `@auto-index:end` 之间的内容由脚本生成。手写文字放在标记外。项目详情页的 `@sync-readme:start` 与 `@sync-readme:end` 同理。
 
@@ -80,10 +83,9 @@ npm run preview
 | `npm run watch` | 监听源笔记和图片的新增、修改、重命名及删除 |
 | `npm run sync:projects` | 获取 GitHub 项目的状态和 README，保留手写部分 |
 | `npm run sync` | 依次同步笔记和项目 |
-| `npm run optimize:images` | 根据已同步的原图生成预览和尺寸清单 |
-| `npm run check` | 类型检查、脚本回归测试、站点 Markdown 格式检查 |
-| `npm run lint:md` | 额外检查 Obsidian 原始笔记的 Markdown 风格 |
-| `npm run build` | 同步笔记、生成预览图、严格构建并检查输出 |
+| `npm run check` | 类型检查、回归测试、站点及源笔记 Markdown 格式检查 |
+| `npm run lint:md` | 检查站点和源笔记。代码块内保留原有的 Tab 缩进 |
+| `npm run build` | 同步笔记、渲染图解、严格构建并检查输出 |
 | `npm run build:strict` | 兼容原命令，所有构建默认检查死链 |
 | `npm run check:site` | 重新检查已生成 HTML 中的标题、链接、图片、锚点和规范网址 |
 | `npm run build:full` | 更新 GitHub 项目、构建 TinaCMS Cloud 后台并构建静态站 |
@@ -92,7 +94,7 @@ npm run preview
 
 本地编辑器入口为 `http://localhost:5173/admin/index.html`。连接 TinaCMS Cloud 时可将 `.env.example` 复制为 `.env` 并填写 `TINA_CLIENT_ID` 和只读的 `TINA_TOKEN`。本地 GitHub 项目同步可以选择设置环境变量 `GITHUB_TOKEN` 提高请求额度。请勿提交密钥或 `.env`。
 
-推送到 `main` 或手动触发 `.github/workflows/deploy-vitepress.yml` 后，GitHub Actions 检出完整历史、安装依赖、运行检查并复用插图缓存，随后同步项目、构建管理后台和网站，最后将 `docs/.vitepress/dist/` 发布到 GitHub Pages。请在仓库 Secrets 中配置两个 TinaCMS 值。GitHub Actions 自动提供 `GITHUB_TOKEN`。
+推送到 `main` 或手动触发 `.github/workflows/deploy-vitepress.yml` 后，GitHub Actions 检出完整历史、安装依赖、运行检查，随后同步项目、构建管理后台和网站，最后将 `docs/.vitepress/dist/` 发布到 GitHub Pages。请在仓库 Secrets 中配置两个 TinaCMS 值。GitHub Actions 自动提供 `GITHUB_TOKEN`。
 
 站点地址为 `https://matehub.top`。换域名时一并检查 `docs/.vitepress/config.mts` 的规范网址、站点地图和 `docs/public/robots.txt`。
 

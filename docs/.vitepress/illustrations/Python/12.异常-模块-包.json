@@ -1,0 +1,19 @@
+[
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_作用：_01.png", "id": "5e750145300c64819355", "title": "捕获异常的目的", "text": "预先识别可能失败的操作，并为失败准备后续处理。例如打开文件时，如果目标不存在，就可以执行相应的备用逻辑。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_①捕获所有的异常_02.png", "id": "7f7f5476bfa7f71cdc6b", "title": "尝试读取不存在的文件", "steps": ["try：先以 r 模式打开 linux.txt。", "进入异常分支：图中假设文件不存在，读取失败。", "except：示例改用 w 模式创建文件。"], "text": "图中演示的是宽泛捕获。实际处理文件不存在的情况可以专门捕获 FileNotFoundError，避免其他失败也触发写入。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_②捕获指定的异常_03.png", "id": "8fecd7154568b71724d3", "title": "只捕获 NameError", "text": "访问尚未定义的 name 会触发 NameError。用 `except NameError as e` 捕获它并给出提示，其他类型的异常不会被这一分支处理。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_③捕获多个异常_04.png", "id": "5efbe74146f9f3bcce3a", "title": "一个分支处理多类异常", "text": "`except (NameError, ZeroDivisionError)` 用元组列出要捕获的异常类型。图中尝试计算 1 / 0，命中的是 ZeroDivisionError。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_异常的else：_05.png", "id": "fd162f476076dbb895c2", "title": "try 后的 else 在什么时候执行", "text": "示例在 try 里打印 1。由于操作成功，跳过 except，进入 else 输出“我是else，是没有异常的时候执行的代码”。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_异常的finally：_06.png", "id": "bdc2405373935002e9f8", "title": "用 finally 处理收尾工作", "table": [["分支", "图中的文件操作"], ["try", "尝试以只读方式打开 test.txt"], ["except", "读取失败时改用写入模式"], ["else", "读取成功时输出提示"], ["finally", "无论走哪条路径，都尝试关闭已打开的文件"]]},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_定义：_07.png", "id": "9c4d98e22e2fa2895536", "title": "异常如何沿调用链向上传递", "steps": ["func01：执行 1 / 0 触发异常，后面的语句被跳过。", "func02：调用 func01 时也未捕获，异常继续传给上层。", "main：通过 except 接收并打印异常。"], "text": "如果整条调用链都没有合适的处理器，异常会继续抛出。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_定义：_08.png", "id": "a7853b6f09541e200724", "title": "模块可以提供哪些功能", "text": "一个 .py 文件可以组织函数、类、变量和可执行语句。使用前导入相应模块，就能复用这些功能，例如通过 time 模块进行时间相关操作。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_导入方式：_09.png", "id": "f0ad3957a5fbd65d1c60", "title": "模块导入方式对照", "table": [["语法", "使用目的"], ["import 模块名", "导入整个模块"], ["from 模块名 import 名称", "导入指定类、变量或函数"], ["from 模块名 import *", "导入对外公开的名称"], ["import 模块名 as 别名", "给模块起别名"], ["from 模块名 import 功能 as 别名", "给单个功能起别名"]]},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_自定义模块：_10.png", "id": "a05502c3a79bbf153c3a", "title": "创建并调用自己的模块", "steps": ["定义文件：新建 my_module1.py。", "编写函数：test(a, b) 打印两个参数之和。", "导入：在另一个 Python 文件里 import my_module1。", "调用：执行 my_module1.test(10, 20)，输出 30。"]},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_模块测试（_name_变量）：_11.png", "id": "e2b7238fc9d400b1c553", "title": "模块被导入时怎样跳过测试", "text": "直接把 test(1, 1) 放在顶层，其他文件首次导入模块时也会执行它。把这次调用放进 `if __name__ == '__main__':` 分支，就只会在直接运行模块时触发测试。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_all_变量：_12.png", "id": "8b36749c0de170b9ad36", "title": "__all__ 决定星号导入的内容", "text": "示例模块里同时定义 test_A 和 test_B，但 `__all__ = ['test_A']` 只列出前者。调用方用 `from my_module1 import *` 时，只有 test_A 通过这种方式被导入。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_定义：_13.png", "id": "72195bdc6937b5a942f7", "title": "包如何组织多个模块", "text": "图中的常规 Python 包用一个目录收纳 my_module1 至 my_module6 等模块，并放置 `__init__.py` 负责包的初始化。借助包名，可以给相关模块划分共同的命名空间。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_导入方式_14.png", "id": "00c50c1010900d7e3080", "title": "用完整路径导入包内模块", "text": "先写 `import 包名.模块名`，调用时再以 `包名.模块名.目标` 逐级访问模块提供的函数、类或变量。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_导入方式_15.png", "id": "fe3f52d6187e0c26716c", "title": "在包里控制星号导入", "text": "在包的 `__init__.py` 中通过 __all__ 列出希望导出的子模块。使用 `from 包名 import *` 后，可以通过这些模块名访问其中的功能。"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_pip网络优化：_16.png", "id": "1b5a02febd43cb3f36df", "title": "为 pip 临时指定下载源", "text": "图中的 -i 参数只为这条安装命令选择清华大学提供的 PyPI 镜像地址。将末尾的“包名称”替换为所需的第三方包。", "code": "pip install -i https://pypi.tuna.tsinghua.edu.cn/simple 包名称"},
+  {"image": "Python/12.异常-模块-包/12. 异常-模块-包_as定义别名_17.png", "id": "6773379ea3ecf6d4132d", "title": "用 as 给模块或函数起别名", "table": [["导入方式", "调用方式"], ["import time as tt", "tt.sleep(2)"], ["from time import sleep as sl", "sl(2)"]], "text": "两种示例都等待两秒，然后打印 hello。"}
+]

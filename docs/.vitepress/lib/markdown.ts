@@ -1,12 +1,7 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { renderFigure } from './figures'
 import type MarkdownIt from 'markdown-it'
 import taskLists from 'markdown-it-task-lists'
 import { displayTitle } from '../shared/sections'
-
-type ImageInfo = { width: number, height: number, preview?: string }
-const manifest = new URL('../note-images.json', import.meta.url)
-const images: Record<string, ImageInfo> = process.env.NODE_ENV === 'production' && existsSync(manifest)
-  ? JSON.parse(readFileSync(manifest, 'utf8')) : {}
 
 export function configureMarkdown(md: MarkdownIt) {
   md.use(taskLists)
@@ -16,9 +11,11 @@ export function configureMarkdown(md: MarkdownIt) {
   md.renderer.rules.image = (tokens, index, options, env, self) => {
     const token = tokens[index]
     const source = token.attrGet('src') || ''
+    if (token.meta?.linkedFigure) return `<span v-pre>${md.utils.escapeHtml(token.meta.caption)}</span>`
+    if (token.meta?.figure) return renderFigure(md, source, token.meta.caption, token.meta.compact)
     const image = renderImage(tokens, index, options, env, self)
     if (!token.meta?.zoom) return image
-    const url = md.utils.escapeHtml(token.meta.original || source)
+    const url = md.utils.escapeHtml(source)
     return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="note-illustration" title="放大图片">${image}</a>`
   }
 
@@ -60,7 +57,7 @@ export function configureMarkdown(md: MarkdownIt) {
     let count = 0
     let level = 0
     const topics: string[] = []
-    for (const token of state.tokens) {
+    for (const [index, token] of state.tokens.entries()) {
       if (token.type === 'heading_open') level = Number(token.tag[1])
       if (token.type === 'heading_close') level = 0
       if (!token.children) continue
@@ -80,17 +77,19 @@ export function configureMarkdown(md: MarkdownIt) {
         if (child.type === 'link_close') linked = false
         if (child.type !== 'image') continue
         const src = child.attrGet('src') || ''
-        const local = /^\/(?:Draven_Note_Images|uploads)\//.test(src)
-        const info = local ? images[md.utils.lib.mdurl.decode(src)] : undefined
-        child.meta = { zoom: local && !linked && !child.attrGet('class')?.includes('no-zoom'), original: src }
-        if (info) {
-          child.attrSet('width', String(info.width))
-          child.attrSet('height', String(info.height))
-          if (info.preview) {
-            child.attrSet('src', info.preview)
-          }
-        }
         count++
+        if (src.startsWith('/Draven_Note_Images/')) {
+          const open = state.tokens[index - 1]
+          const close = state.tokens[index + 1]
+          const paragraph = open?.type === 'paragraph_open' && close?.type === 'paragraph_close'
+          // figure 不能放在 p 内，否则浏览器修正 HTML 后会导致 Vue 水合失败。
+          if (paragraph && !linked) open.tag = close.tag = 'div'
+          const caption = child.content && child.content !== 'img'
+            ? child.content : `${headings.filter(Boolean).join(' · ') || '笔记'}，图 ${count}`
+          child.meta = { figure: true, caption, compact: !paragraph, linkedFigure: linked }
+          continue
+        }
+        child.meta = { zoom: src.startsWith('/uploads/') && !linked && !child.attrGet('class')?.includes('no-zoom') }
         if (count > 1 || (token.map?.[0] ?? 0) > 16) child.attrSet('loading', 'lazy')
         child.attrSet('decoding', 'async')
         if (!child.content || child.content === 'img') {

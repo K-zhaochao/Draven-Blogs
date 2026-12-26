@@ -131,7 +131,7 @@
 .vp-doc div[class*="language-"] pre { overscroll-behavior-x: contain; }
 .vp-doc .task-list-item { list-style: none; }
 .vp-doc .task-list-item-checkbox { margin-left: -20px; margin-right: 6px; }
-.vp-doc .note-illustration { display: block; cursor: zoom-in; margin-block: 16px; }
+.vp-doc .note-illustration:not([data-caption]) { display: block; cursor: zoom-in; margin-block: 16px; }
 .vp-doc .note-illustration img { margin-inline: auto; }
 html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 639px) {

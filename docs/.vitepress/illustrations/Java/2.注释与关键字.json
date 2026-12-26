@@ -1,0 +1,7 @@
+[
+  {"image": "Java/2.注释与关键字/2. 注释与关键字_注释分类：_01.png", "id": "b5eeb532e3f71855456d", "title": "三种注释的边界", "table": [["类型", "写法"], ["单行注释", "`// 注释信息`"], ["多行注释", "`/* 注释信息 */`"], ["文档注释", "`/** 注释信息 */`"]]},
+  {"image": "Java/2.注释与关键字/2. 注释与关键字_注释的使用细节：_02.png", "id": "ac2b567dbb7aa901cd78", "title": "写注释时要注意什么", "text": "注释用来解释代码，其中的内容不会作为程序语句执行。不要嵌套注释，尤其是块注释会在遇到第一个 `*/` 时结束。"},
+  {"image": "Java/2.注释与关键字/2. 注释与关键字_关键字的特点：_03.png", "id": "51945c5006026e2f5ecd", "title": "怎样识别关键字", "text": "Java 为一些英文单词规定了特定含义。关键字使用小写字母，编辑器通常会用不同的颜色标出它们。"},
+  {"image": "Java/2.注释与关键字/2. 注释与关键字_关键字的特点：_04.png", "id": "0a3595acbc1000d6b18e", "title": "按用途认识 Java 关键字", "table": [["用途", "关键字"], ["基本类型与无返回值", "boolean byte short int long float double char void"], ["类与接口", "class interface enum extends implements abstract new this super instanceof"], ["访问和修饰", "public protected private static final native strictfp transient volatile synchronized"], ["分支与循环", "if else switch case default for while do break continue return"], ["异常与断言", "try catch finally throw throws assert"], ["包与导入", "package import"], ["保留字", "const goto"]]},
+  {"image": "Java/2.注释与关键字/2. 注释与关键字_关键字总结：_05.png", "id": "d601e9bd681b6faee60d", "title": "class 后面写什么", "text": "关键字 `class` 用来定义类，后面跟类名。以 `class Student` 为例，`class` 由 Java 规定，`Student` 由开发者命名。"}
+]

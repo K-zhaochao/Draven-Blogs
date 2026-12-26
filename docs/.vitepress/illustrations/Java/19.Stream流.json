@@ -1,0 +1,6 @@
+[
+  {"image": "Java/19.Stream流/19. Stream流_作用与步骤_01.png", "id": "c902d23349d8af65d214", "title": "使用 Stream 的三个阶段", "steps": ["取得流：为集合、数组等数据源建立 `Stream`。", "中间操作：用 Lambda 等描述过滤、转换规则，继续连接后续操作。", "终结操作：打印、统计或收集结果。流消费完毕后不能再次使用。"]},
+  {"image": "Java/19.Stream流/19. Stream流_获取流水线_02.png", "id": "a08f67f5dfd63890f58d", "title": "不同数据怎样取得流", "table": [["数据源", "获取方式"], ["单列集合", "`collection.stream()`"], ["Map", "先取 `keySet()`、`values()` 或 `entrySet()`，再调用 stream"], ["数组", "`Arrays.stream(array)`"], ["若干独立的值", "`Stream.of(values)`"]]},
+  {"image": "Java/19.Stream流/19. Stream流_中间方法_03.png", "id": "155204d332b77a7d94c3", "title": "把中间操作连起来", "text": "中间操作返回流，适合链式书写。过滤、截取等操作本身不会改动源集合的结构。", "table": [["方法", "作用"], ["`filter`", "按条件保留"], ["`limit(n)`", "只取前 n 项"], ["`skip(n)`", "跳过前 n 项"], ["`distinct()`", "按相等性去重"], ["`Stream.concat(a, b)`", "连接两个流"], ["`map`", "把元素映射成新的结果"]]},
+  {"image": "Java/19.Stream流/19. Stream流_终结方法_04.png", "id": "ec57f2d41b09982c4456", "title": "用终结操作取得结果", "table": [["方法", "用途"], ["`forEach(action)`", "逐项执行动作"], ["`count()`", "返回 long 类型的元素个数"], ["`toArray()`", "收集到数组"], ["`collect(collector)`", "按收集器规则生成集合等结果"]]}
+]

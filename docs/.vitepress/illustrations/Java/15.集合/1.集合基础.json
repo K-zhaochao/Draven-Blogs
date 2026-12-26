@@ -1,0 +1,6 @@
+[
+  {"image": "Java/15.集合/index/15. 集合_ArrayList_E_类_01.png", "id": "f320e54e5794966956cf", "title": "ArrayList 增删改查", "table": [["方法", "动作", "返回结果"], ["`add(E e)`", "添加元素", "是否添加成功"], ["`remove(Object o)`", "按元素删除首个匹配项", "是否删除成功"], ["`remove(int index)`", "按索引删除", "被删除的元素"], ["`set(int index, E e)`", "替换指定位置的元素", "原元素"], ["`get(int index)`", "读取指定位置", "该元素"], ["`size()`", "查询长度", "元素个数"]]},
+  {"image": "Java/15.集合/index/15. 集合_泛型_02.png", "id": "7ad442720c791c666dea", "title": "用泛型限定元素类型", "text": "`ArrayList<String>` 只保存字符串。JDK 7 起，创建对象时可以用菱形运算符让编译器推断右侧的类型参数。", "code": "ArrayList<String> list = new ArrayList<>();"},
+  {"image": "Java/15.集合/index/15. 集合_基本数据类型的包装类_03.png", "id": "a0f48feb9c74a5694979", "title": "基本类型对应的包装类", "table": [["基本类型", "包装类"], ["byte", "Byte"], ["short", "Short"], ["char", "Character"], ["int", "Integer"], ["long", "Long"], ["float", "Float"], ["double", "Double"], ["boolean", "Boolean"]]},
+  {"image": "Java/15.集合/index/15. 集合_集合与数组的区别_04.png", "id": "20e02e8c54a4f34f636b", "title": "数组与可变集合如何选", "table": [["对比项", "数组", "ArrayList 等可变集合"], ["长度", "创建后固定", "可随增删变化"], ["元素类型", "可以是基本类型或引用类型", "使用引用类型"], ["保存整数", "可以直接用 int", "使用包装类 Integer，可自动装箱"]]}
+]

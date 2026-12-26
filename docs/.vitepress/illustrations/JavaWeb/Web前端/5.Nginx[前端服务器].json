@@ -1,0 +1,5 @@
+[
+  {"image": "JavaWeb/Web前端/5.Nginx[前端服务器]/5. Nginx_前端服务器_01.png", "id": "5ab7e7205ad710256d29", "title": "Nginx 在前后端分离中的位置", "text": "开发双方依照原型和接口文档协作。图中前端页面由 Nginx 提供，后端 Java 应用负责业务处理，二者通过约定的请求与响应格式交换数据。"},
+  {"image": "JavaWeb/Web前端/5.Nginx[前端服务器]/5. Nginx_前端服务器_介绍：_02.png", "id": "17669905135764f8901e", "title": "认识 Nginx 的安装目录", "text": "Nginx 可以提供静态 Web 服务，也可以充当反向代理。", "table": [["目录或文件", "用途"], ["conf", "配置文件"], ["html", "默认站点文件"], ["logs", "运行日志"], ["nginx.exe", "示例 Windows 环境的启动程序"]]},
+  {"image": "JavaWeb/Web前端/5.Nginx[前端服务器]/5. Nginx_前端服务器_部署：_03.png", "id": "98d2272d5b09901acd69", "title": "将前端构建结果交给 Nginx", "steps": ["准备产物：找到 dist 内的 index.html、CSS、JS 和字体文件。", "复制文件：将 dist 中的内容放进 Nginx 的 html 目录。", "启动：运行 nginx.exe，默认监听 80 端口。", "检查：若端口冲突，在 nginx.conf 调整监听端口后再验证访问。"]}
+]

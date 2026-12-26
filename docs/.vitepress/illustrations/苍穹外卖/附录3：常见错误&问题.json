@@ -1,0 +1,3 @@
+[
+  {"image": "苍穹外卖/附录3常见错误&问题/附录3 常见错误&问题_前端请求数据_01.png", "id": "662a67eecded3e28826a", "title": "对照请求体检查套餐修改字段", "text": "检查主对象中是否包含 id、categoryId、image、name、price 和 setmealDishes。明细数组内每项应包含 dishId、name、price 与 copies，课件将关系主键、套餐关联 ID 和售卖状态等列为可选字段。"}
+]

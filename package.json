@@ -9,7 +9,6 @@
     "htmlparser2": "^10.1.0",
     "markdown-it-task-lists": "^2.1.1",
     "markdownlint-cli": "^0.48.0",
-    "sharp": "^0.34.5",
     "typescript": "~5.9.3",
     "vitepress": "^1.6.4",
     "vitepress-sidebar": "^1.33.2",
@@ -29,12 +28,11 @@
     "sync:notes": "node scripts/sync.mjs",
     "sync:projects": "node scripts/sync-projects.mjs",
     "sync": "npm run sync:notes && npm run sync:projects",
-    "optimize:images": "node scripts/optimize-images.mjs",
     "tina:dev": "tinacms dev -c \"vitepress dev docs\"",
     "tina:build": "tinacms build",
     "dev": "npm run sync:notes && npm run tina:dev",
     "dev:site": "npm run sync:notes && vitepress dev docs",
-    "build": "npm run sync:notes && npm run optimize:images && vitepress build docs && npm run check:site",
+    "build": "npm run sync:notes && vitepress build docs && npm run check:site",
     "build:full": "npm run sync:projects && npm run tina:build && npm run build",
     "build:strict": "npm run build",
     "preview": "vitepress preview docs",
@@ -44,6 +42,6 @@
     "lint:md": "npm run lint:site && markdownlint \"Draven_Note/**/*.md\"",
     "test": "node --test scripts/*.test.mjs",
     "check:site": "node scripts/check-site.mjs",
-    "check": "npm run typecheck && npm test && npm run lint:site"
+    "check": "npm run typecheck && npm test && npm run lint:md"
   }
 }

@@ -1,0 +1,14 @@
+[
+  {"image": "Java/16.GUI/16. GUI_界面_01.png", "id": "e5123792ef73e3c737f1", "title": "拆分 Swing 主界面", "table": [["组件", "负责的部分"], ["JFrame", "最外层的应用窗体"], ["JMenuBar", "窗体顶部的菜单栏"], ["JLabel", "显示文字、步数和图片"]]},
+  {"image": "Java/16.GUI/16. GUI_界面_02.png", "id": "4f550d5e4da877a059bf", "title": "每个窗口各自继承 JFrame", "text": "将窗口相关的代码分别收进对应的子类，多个界面可以复用窗体已有的能力。", "table": [["类名", "职责"], ["LoginJFrame", "登录界面"], ["RegisterJFrame", "注册界面"], ["GameJFrame", "游戏主界面"]]},
+  {"image": "Java/16.GUI/16. GUI_菜单_03.png", "id": "057e9da93e4e5971b038", "title": "菜单栏里的三层关系", "steps": ["最外层 `JMenuBar` 承载菜单。", "`JMenu` 对应“功能”这一组。", "`JMenuItem` 分别对应“重新游戏”“一键通关”和“退出”等可选项。"]},
+  {"image": "Java/16.GUI/16. GUI_菜单_04.png", "id": "0118663edcaa0eab69b2", "title": "从零组装菜单", "steps": ["创建 `JMenuBar` 菜单栏。", "创建 `JMenu` 菜单。", "创建 `JMenuItem` 菜单项。", "把菜单项放入菜单。", "把菜单放入菜单栏。", "把菜单栏设置到 `JFrame` 窗体上。"]},
+  {"image": "Java/16.GUI/16. GUI_添加图片_05.png", "id": "eeb500029f8ca1d62fb9", "title": "图片和文字由谁显示", "text": "用 `ImageIcon` 表示图片资源，交给 `JLabel` 展示。标签也能管理文字。图中按默认布局添加到窗体内容区，标签占据中间区域。"},
+  {"image": "Java/16.GUI/16. GUI_添加图片_06.png", "id": "ffa1a5efbd55f320d48c", "title": "将图片放入 603 × 680 的窗口", "steps": ["创建 `JFrame`，用 `setSize(603, 680)` 设置宽高。", "根据图片路径创建 `ImageIcon`。", "把图标传给 `JLabel` 的构造方法。", "将标签添加到窗体，再调用 `setVisible(true)`。"]},
+  {"image": "Java/16.GUI/16. GUI_添加图片_07.png", "id": "dac68d992c25f7e12227", "title": "内容面板与默认布局", "text": "通过 `窗体.getContentPane()` 获取内容面板，图片标签等组件都可以添加到这里。使用默认的边界布局且没有指定区域时，组件会放入中央区域。"},
+  {"image": "Java/16.GUI/16. GUI_事件_08.png", "id": "393bb811bdadaca8c1d5", "title": "界面怎样响应操作", "text": "事件是组件能识别的操作。发生指定操作后，已经注册的处理逻辑就有机会运行，例如点击按钮后执行对应的代码。"},
+  {"image": "Java/16.GUI/16. GUI_事件_09.png", "id": "976060f482bbefbef0ba", "title": "事件源、事件与监听器", "text": "按钮、图片标签或窗体都可以成为事件源。单击、鼠标进入等操作产生事件，把监听器绑定到组件之后，就能由对应方法处理。", "table": [["接口", "监听内容"], ["KeyListener", "键盘"], ["MouseListener", "鼠标"], ["ActionListener", "按钮等组件的动作"]]},
+  {"image": "Java/16.GUI/16. GUI_事件_10.png", "id": "f405a4b8c45289fd7102", "title": "一次鼠标点击经历什么", "steps": ["鼠标进入组件区域。", "在组件上按下鼠标按钮。", "松开鼠标按钮。", "满足单击条件时触发单击事件。", "指针移出组件，触发离开事件。"]},
+  {"image": "Java/16.GUI/16. GUI_事件_11.png", "id": "a34b4b1af336926cd951", "title": "MouseListener 的五个回调", "text": "每个回调接收一个 `MouseEvent` 参数。", "table": [["方法", "触发时机"], ["`mouseClicked`", "在组件上完成单击"], ["`mouseEntered`", "指针进入组件"], ["`mouseExited`", "指针离开组件"], ["`mousePressed`", "按下鼠标按钮"], ["`mouseReleased`", "释放鼠标按钮"]]},
+  {"image": "Java/16.GUI/16. GUI_事件_12.png", "id": "3ea5e7717013d36d6d78", "title": "KeyListener 的三个回调", "table": [["方法", "接收的键盘事件"], ["`keyPressed(KeyEvent e)`", "按键按下"], ["`keyReleased(KeyEvent e)`", "按键释放"], ["`keyTyped(KeyEvent e)`", "键入字符"]]}
+]

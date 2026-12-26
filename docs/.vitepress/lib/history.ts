@@ -5,7 +5,7 @@ function readHistory() {
   const dates = new Map<string, number>()
   try {
     const history = execFileSync('git', [
-      'log', '-z', '--format=@%ct', '--name-only', '--',
+      'log', '--invert-grep', '--grep=^Notes-Format-Only: true$', '-z', '--format=@%ct', '--name-only', '--',
       'Draven_Note/*.md', 'docs/*.md', ':(exclude)docs/notes/**',
       ':(exclude)Draven_Note/Draven_Note_Images/**'
     ], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })

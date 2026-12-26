@@ -1,0 +1,7 @@
+[
+  {"image": "JavaWeb/SpringBootWeb/1.简介/1. 简介_Spring_01.png", "id": "7e1799c62530126bc567", "title": "围绕 Spring Framework 的子项目", "table": [["子项目", "主要用途"], ["Spring Boot", "简化 Spring 应用的构建与启动"], ["Spring Data", "统一常见的数据访问方式"], ["Spring Cloud", "提供分布式系统和微服务开发工具"], ["Spring Security", "提供身份认证、授权等安全能力"]]},
+  {"image": "JavaWeb/SpringBootWeb/1.简介/1. 简介_Spring_02.png", "id": "f1bd75ca77b628d534e1", "title": "第一个 Web 应用要完成什么", "text": "浏览器向 `http://localhost:8080/hello` 发起请求。Spring Boot 应用处理后向浏览器返回字符串 `Hello World ~`。"},
+  {"image": "JavaWeb/SpringBootWeb/1.简介/1. 简介_操作步骤：_03.png", "id": "72899df7f6b097ba6eaf", "title": "用向导创建 Web 工程", "steps": ["在 IDEA 的新建模块向导中选择 Spring Initializr。", "按示例填写 `springboot-web-quickstart` 等模块信息，选择 Java 和 Maven。", "在依赖列表中勾选 Spring Web，完成创建。"]},
+  {"image": "JavaWeb/SpringBootWeb/1.简介/1. 简介_操作步骤：_04.png", "id": "81f8827697c2ee7bad31", "title": "将 /hello 映射到控制器", "text": "类上标注 `@RestController`，`hello()` 方法用 `@RequestMapping(\"/hello\")` 声明请求路径。方法向控制台打印 `Hello World ~`，并把同一段文字返回给浏览器。"},
+  {"image": "JavaWeb/SpringBootWeb/1.简介/1. 简介_操作步骤：_05.png", "id": "b5a88ad6e68c5ed4bc76", "title": "从启动日志到浏览器响应", "steps": ["运行应用启动类，查看 Spring Boot 和内嵌服务器的启动日志。", "浏览器访问 `localhost:8080/hello`。", "检查浏览器响应及控制台，都应能看到 `Hello World ~`。"]}
+]

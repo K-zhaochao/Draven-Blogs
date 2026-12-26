@@ -1,0 +1,5 @@
+[
+  {"image": "Java/22.IO流/其他流/其他流_字符集_01.jpeg", "id": "04cbec20f1be8b902906", "title": "字符集与编码方式的对应关系", "table": [["字符集", "例子中的编码方式"], ["ASCII", "ASCII"], ["GBK", "GBK"], ["Unicode", "UTF-8、UTF-16、UTF-32"]]},
+  {"image": "Java/22.IO流/其他流/其他流_转换流理解图解_02.jpeg", "id": "ea43359775c7364b8869", "title": "解码和编码方向相反", "table": [["转换流", "动作", "最终交给谁"], ["InputStreamReader", "读入字节，解码为字符", "使用字符的程序"], ["OutputStreamWriter", "接收字符，编码为字节", "底层字节输出流"]]},
+  {"image": "Java/22.IO流/其他流/其他流_3.1概述_03.jpeg", "id": "aa4c3f3d8d329cf161a3", "title": "在对象与字节之间转换", "text": "序列化由 `ObjectOutputStream` 将对象状态写成字节。反序列化由 `ObjectInputStream` 读取字节，重建相应对象。"}
+]

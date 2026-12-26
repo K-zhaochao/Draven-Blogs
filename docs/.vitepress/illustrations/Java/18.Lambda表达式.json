@@ -1,0 +1,7 @@
+[
+  {"image": "Java/18.Lambda表达式/18. Lambda表达式_函数式编程：_01.png", "id": "eff5f7c3b8ee60d16625", "title": "把要执行的动作作为参数", "text": "函数式编程关注要完成的操作。Java 的 Lambda 表达式可以直接描述一段行为，把它传给需要这个行为的方法，省去部分匿名内部类的声明。"},
+  {"image": "Java/18.Lambda表达式/18. Lambda表达式_标准格式：_02.png", "id": "dfcf0fcdb2e2f333eab3", "title": "Lambda 的三个组成部分", "text": "JDK 8 引入了这种表达式。", "table": [["部分", "含义"], ["`(参数列表)`", "对应目标方法的形参"], ["`->`", "连接参数和实现的箭头"], ["`{ 方法体 }`", "接收参数后执行的代码"]]},
+  {"image": "Java/18.Lambda表达式/18. Lambda表达式_标准格式：_03.png", "id": "dd5b64eac28d890815d5", "title": "用 Lambda 表达比较规则", "text": "`Arrays.sort` 接收一个比较器。原来匿名 `Comparator<Integer>` 中的 `compare` 方法保留两个形参与比较逻辑，即可写成 Lambda。", "code": "Arrays.sort(arr, (Integer o1, Integer o2) -> {\n    return o1 - o2;\n});"},
+  {"image": "Java/18.Lambda表达式/18. Lambda表达式_标准格式：_04.png", "id": "f324803560488acc86de", "title": "哪些匿名内部类可以简化", "text": "目标类型要是函数式接口，即只有一个需要实现的抽象方法。可以在接口声明前加 `@FunctionalInterface`，让编译器检查这个条件。"},
+  {"image": "Java/18.Lambda表达式/18. Lambda表达式_省略规则：_05.png", "id": "c9ab36cb7861763d34fa", "title": "什么时候可以省略符号", "points": ["参数类型能推断时可以省略。", "只有一个参数并且省略类型时，还可以去掉参数外的圆括号。", "方法体可写成单个表达式时，同时省去大括号、return 和末尾分号。"]}
+]

@@ -1,0 +1,5 @@
+[
+  {"image": "Java/23.多线程/23. 多线程_常用方法：_06.png", "id": "bccc041fcd59045d15ab", "title": "Thread 方法速查", "table": [["方法", "用途"], ["`getName()`、`setName(name)`", "读取或设置线程名"], ["`currentThread()`", "获取当前执行的线程对象"], ["`sleep(time)`", "让当前线程休眠指定毫秒数"], ["`setPriority(n)`、`getPriority()`", "设置和读取优先级"], ["`setDaemon(on)`", "设置是否为守护线程"], ["`yield()`", "提示调度器当前线程愿意让出机会"], ["`join()`", "等待目标线程结束"]]},
+  {"image": "Java/23.多线程/23. 多线程_常用方法：_07.png", "id": "4180425c6f44be1f545e", "title": "currentThread 与 sleep 作用于谁", "text": "JVM 启动后有多条线程，其中 `main` 线程调用入口方法。`Thread.currentThread()` 返回正在执行这段代码的线程。哪条线程执行到 `Thread.sleep(1000)`，哪条就暂停约一秒，再等待调度。"},
+  {"image": "Java/23.多线程/23. 多线程_守护线程：_08.png", "id": "805ab980d87b26400446", "title": "守护线程何时结束", "text": "在线程启动前调用 `setDaemon(true)` 可将它设为守护线程。当所有非守护线程都结束时，JVM 可以退出，仍在运行的守护线程未必有机会完成收尾工作。"}
+]
