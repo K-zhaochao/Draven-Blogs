@@ -162,8 +162,6 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .filters button:hover { color: var(--vp-c-brand-1); }
 .filters button[aria-pressed="true"] { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
-.project-filters { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 30px 0 22px; }
-.project-filters p { font-size: 14px; color: var(--vp-c-text-2); }
 .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-grid, .friend-grid { display: grid; gap: 20px; }
 .friend-grid { margin: 30px 0 48px; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }

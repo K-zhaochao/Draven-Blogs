@@ -140,6 +140,51 @@ test('项目同步只替换 README 区块，重复运行不增加空行，离线
   assert.equal(read(page), content)
 })
 
+test('同一作者的项目共用公开目录，手写项目不拉取 README，私有和未收录仓库不发布', t => {
+  const { write, read, run, root } = fixture(t)
+  const page = slug => 'docs/projects/' + slug + '/index.md'
+  const source = name => [
+    '---', 'title: ' + name, 'github: K-zhaochao/' + name, 'description: 自己写的导读', '---',
+    '', '# 项目', '', '保留这段。即使行内写了 `<!-- @sync-readme:start -->`，也不添加 README。', ''
+  ].join('\n')
+  for (const name of ['first', 'second', 'secret']) write(page(name), source(name))
+  write('github.mjs', `
+    globalThis.fetch = async url => {
+      console.log("GET " + url)
+      return Response.json(['first', 'second', 'extra', 'secret'].map((name, i) => ({
+        full_name: 'K-zhaochao/' + name, private: name === 'secret', stargazers_count: i + 1,
+        language: 'TypeScript', pushed_at: '2026-10-01T12:00:00Z'
+      })))
+    }
+  `)
+  const log = run('sync-projects', ['--import', './github.mjs'])
+  assert.equal(log.match(/^GET /gm)?.length, 1)
+  assert.ok(log.includes('GET https://api.github.com/users/K-zhaochao/repos?'))
+  for (const name of ['first', 'second']) {
+    const content = read(page(name))
+    assert.match(content, /language: TypeScript/)
+    assert.match(content, /lastPush: '2026-10-01'/)
+    assert.ok(content.endsWith(source(name).split('---\n').at(-1)))
+  }
+  assert.match(read(page('first')), /stars: 1/)
+  assert.match(read(page('second')), /stars: 2/)
+  assert.equal(read(page('secret')), source('secret'))
+  assert.ok(!existsSync(join(root, page('extra'))))
+})
+
+test('README 标记残缺、重复或颠倒时拒绝覆盖手写内容', t => {
+  const { write, read, run } = fixture(t)
+  const path = 'docs/projects/tutorial/index.md'
+  const start = '<!-- @sync-readme:start -->'
+  const end = '<!-- @sync-readme:end -->'
+  for (const markers of [[start], [end], [end, start], [start, start, end], [start, end, end]]) {
+    const source = ['---', 'github: author/tutorial', '---', '# 原文', ...markers].join('\n')
+    write(path, source)
+    assert.throws(() => run('sync-projects'), /同步标记不完整或重复/)
+    assert.equal(read(path), source)
+  }
+})
+
 test('多段 Obsidian 提示框保留标题、正文和内部代码，后续段落不被吞入', async t => {
   const { root, write, read, run } = fixture(t)
   write('Draven_Note/提示框.md', [

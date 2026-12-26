@@ -90,14 +90,14 @@ function coverFor(title: string, category: string) {
         <section v-if="data.projects.length" class="panel work" aria-labelledby="work">
           <div class="section-head">
             <h2 id="work"><FolderGit2 />项目实战</h2>
-            <a class="all" href="/projects/">全部<ArrowRight :size="16" /></a>
+            <a class="all" href="/projects/">全部 {{ data.projectCount }} 个<ArrowRight :size="16" /></a>
           </div>
           <ul>
-            <li v-for="project in data.projects.slice(0, 4)" :key="project.url">
+            <li v-for="project in data.projects" :key="project.url">
               <a :href="project.url">
                 <span class="dot" :data-language="project.language"></span>
                 {{ project.title }}
-                <span class="status">{{ project.status }}</span>
+                <span class="status">{{ project.status || project.language }}</span>
               </a>
             </li>
           </ul>
@@ -298,6 +298,8 @@ h2 svg { color: var(--vp-c-brand-1); width: 24px; height: 24px; }
 }
 .collections .work li a { min-height: 40px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: #ec8540; }
+[data-language="HTML"] { background: #e35d36; }
+[data-language="TypeScript"] { background: #3273c1; }
 [data-language="Python"] { background: #458cdc; }
 [data-language="JavaScript"] { background: #dfad1b; }
 .resources { grid-column: 1 / -1; }

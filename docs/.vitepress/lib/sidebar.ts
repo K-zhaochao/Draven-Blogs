@@ -28,6 +28,7 @@ function projectGroups(): DefaultTheme.SidebarItem[] {
     const file = join(root, entry.name, 'index.md')
     if (!entry.isDirectory() || !existsSync(file)) return []
     const { data } = matter(readFileSync(file, 'utf8'))
+    if (data.draft) return []
     return [{
       text: String(data.title || entry.name),
       link: `/projects/${entry.name}/`,

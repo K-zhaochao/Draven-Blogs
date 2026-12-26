@@ -28,7 +28,7 @@ onBeforeUnmount(() => dialog.value?.close())
             <Globe :size="16" />访问网站<ArrowUpRight :size="14" />
           </a>
         </nav>
-        <p class="meta">{{ [project.status, project.language, project.lastPush, project.stars ? project.stars + ' Stars' : ''].filter(Boolean).join(' · ') }}</p>
+        <p class="meta">{{ [project.status, project.language, project.lastPush, project.stars ? project.stars + ' 个收藏' : ''].filter(Boolean).join(' · ') }}</p>
         <p v-if="project.techStack.length" class="meta">{{ project.techStack.join(' / ') }}</p>
         <div v-if="project.contentHtml" class="vp-doc" v-html="project.contentHtml"></div>
         <p v-else>{{ project.description || '暂无详细介绍。' }}</p>

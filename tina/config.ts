@@ -1,4 +1,5 @@
 import { defineConfig } from "tinacms";
+import { PROJECT_CATEGORY_GROUPS } from "../docs/.vitepress/shared/project";
 
 export default defineConfig({
   clientId: process.env.TINA_CLIENT_ID,
@@ -90,12 +91,7 @@ export default defineConfig({
             type: "string",
             name: "category",
             label: "项目类型",
-            options: [
-              { label: "手搓/协助项目", value: "manual" },
-              { label: "AI Vibe Coding 项目", value: "ai-vibe" },
-              { label: "其他项目", value: "other" },
-              { label: "Demo", value: "demo" },
-            ],
+            options: PROJECT_CATEGORY_GROUPS.map(({ category, text }) => ({ label: text, value: category })),
             required: true,
           },
           {

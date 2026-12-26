@@ -1,6 +1,6 @@
 ---
 title: 智题坊
-category: ai-vibe
+category: learning
 github: K-zhaochao/AnswerSystem
 status: 进行中
 techStack:
@@ -8,7 +8,7 @@ techStack:
   - Element Plus
   - FastAPI
   - PyInstaller
-order: 2
+order: 7
 stars: 1
 lastPush: '2026-01-01'
 language: Python
@@ -16,6 +16,10 @@ description: 从题库中按题型和难度组卷，支持在线答题、自动�
 ---
 
 # 智题坊
+
+智题坊把题库管理、出卷和答题放在同一个桌面应用里。可以从[配套题库 QuestionBank](https://github.com/K-zhaochao/QuestionBank)了解题库资料，再选几道题走一遍组卷、计时作答、判分和回顾的流程。
+
+前端用 Vue 3 和 Element Plus 组织题目、答题卡和结果页，后端使用 FastAPI。导入资料时，还可以选择文本解析或图片识别来辅助录题。
 
 <!-- @sync-readme:start -->
 

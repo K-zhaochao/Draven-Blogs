@@ -18,7 +18,7 @@
  *   └── answer-system/
  *       └── index.md
  *
- * 写入 index.md 时，README 内容包裹在标记注释之间，便于增量更新：
+ * 只在 index.md 主动放入以下两处标记时更新 README，其他项目保留手写正文：
  *   <!-- @sync-readme:start --> … <!-- @sync-readme:end -->
  *
  * 注意：README 只写入项目 Markdown，不再额外生成 readme-cache.json。
@@ -37,7 +37,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const PROJECTS_DIR = path.join(ROOT_DIR, "docs", "projects");
 
 // ------------------------------------------------------------------ GitHub 请求
-const GITHUB_API = "https://api.github.com/repos";
+const GITHUB_API = "https://api.github.com";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 const BLOG_REPO = "K-zhaochao/Draven-Blogs";
 
@@ -58,27 +58,34 @@ function buildHeaders() {
   return headers;
 }
 
-/**
- * 调用 GitHub API 获取仓库信息
- * @param {string} ownerRepo - 格式 "owner/repo"
- * @returns {Promise<object|null>} 仓库信息或 null（失败时）
- */
-async function fetchRepoInfo(ownerRepo) {
-  const url = `${GITHUB_API}/${ownerRepo}`;
+async function fetchJson(url) {
   try {
     const res = await fetch(url, {
       headers: { ...buildHeaders(), Accept: "application/vnd.github+json" },
       signal: AbortSignal.timeout(12000),
     });
-    if (!res.ok) {
-      console.warn(`  ⚠ GitHub API 返回 ${res.status}：${ownerRepo}`);
-      return null;
-    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
-    console.warn(`  ⚠ 请求失败：${ownerRepo} — ${err.message}`);
+    console.warn(`  ⚠ GitHub 请求失败：${url} — ${err.message}`);
     return null;
   }
+}
+
+// 博主的公开仓库共用一次请求。仅更新本地已收录项目，不自动发布新仓库或私有资料。
+const owner = BLOG_REPO.split("/")[0];
+let catalog;
+
+async function fetchRepoInfo(ownerRepo) {
+  if (ownerRepo.startsWith(owner + "/")) {
+    catalog ??= fetchJson(`${GITHUB_API}/users/${owner}/repos?type=owner&per_page=100&sort=pushed`);
+    const repos = await catalog;
+    if (!Array.isArray(repos)) return null;
+    const repo = repos.find(r => r.full_name === ownerRepo && !r.private);
+    if (repo || repos.length < 100) return repo;
+  }
+  const repo = await fetchJson(`${GITHUB_API}/repos/${ownerRepo}`);
+  return repo?.private ? null : repo;
 }
 
 /**
@@ -88,7 +95,7 @@ async function fetchRepoInfo(ownerRepo) {
  * @returns {Promise<string|null>} README 文本或 null
  */
 async function fetchReadme(ownerRepo) {
-  const url = `${GITHUB_API}/${ownerRepo}/readme`;
+  const url = `${GITHUB_API}/repos/${ownerRepo}/readme`;
   try {
     const res = await fetch(url, {
       headers: { ...buildHeaders(), Accept: "application/vnd.github.raw+json" },
@@ -127,27 +134,17 @@ function wrapReadme(readmeMd, ownerRepo) {
   ].join("\n");
 }
 
-/**
- * 将 README 区块写入或替换到文件正文中
- * @param {string} fileContent - 原文件内容（不含 frontmatter 的 body 部分）
- * @param {string} readmeWrapped - 包裹好标记的 README 区块
- * @returns {string} 更新后的 body 内容
- */
-function upsertReadmeSection(fileContent, readmeWrapped) {
-  const startIdx = fileContent.indexOf(README_START);
-  const endIdx = fileContent.indexOf(README_END);
-
-  if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
-    // 已有标记 → 替换区间
-    const before = fileContent.slice(0, startIdx);
-    const after = fileContent.slice(endIdx + README_END.length);
-    // 保留 before 尾部空白但确保 README 与上文有间距
-    return before.trimEnd() + "\n\n" + readmeWrapped + (after.trim() ? "\n\n" + after.trimStart() : "\n");
+// 只识别独占一行的标记，避免文档内展示的行内代码触发同步。
+function readmeSection(content, dir) {
+  const markers = [...content.matchAll(/^<!-- @sync-readme:(start|end) -->[ \t]*$/gm)];
+  if (!markers.length) return null;
+  if (markers.length !== 2 || markers[0][1] !== "start" || markers[1][1] !== "end") {
+    throw new Error(dir + "/ 项目 README 同步标记不完整或重复，已保留原文件");
   }
-
-  if (startIdx !== -1 || endIdx !== -1) throw new Error("项目 README 同步标记不完整，已保留原文件");
-  // 首次写入 → 追加到文件末尾
-  return fileContent.trimEnd() + "\n\n" + readmeWrapped + "\n";
+  return {
+    before: content.slice(0, markers[0].index),
+    after: content.slice(markers[1].index + markers[1][0].length),
+  };
 }
 
 // ------------------------------------------------------------------ 主流程
@@ -194,15 +191,14 @@ async function main() {
     console.log(`🔍 ${dir}/ — 正在获取 ${github} …`);
 
     // ---------------------------------------------------------------- 拉取数据
-    const [repo, readme] = await Promise.all([
-      fetchRepoInfo(github),
-      github === BLOG_REPO ? blogReadme() : fetchReadme(github),
-    ]);
-
+    const section = readmeSection(content, dir);
+    const repo = await fetchRepoInfo(github);
     if (!repo) {
+      console.warn(`  ⚠ 未获取到公开项目信息：${github}，已保留本地内容`);
       failed++;
       continue;
     }
+    const readme = section && (github === BLOG_REPO ? blogReadme() : await fetchReadme(github));
 
     // ---------------------------------------------------------------- 写回 frontmatter
     frontmatter.stars = repo.stargazers_count ?? 0;
@@ -217,7 +213,7 @@ async function main() {
     // ---------------------------------------------------------------- 写回 README
     let newContent = content;
     if (readme) {
-      newContent = upsertReadmeSection(content, wrapReadme(readme, github));
+      newContent = section.before + wrapReadme(readme, github) + section.after;
     }
 
     // ---------------------------------------------------------------- 写回文件
@@ -225,7 +221,7 @@ async function main() {
     if (raw !== finalMd) fs.writeFileSync(indexMdPath, finalMd, "utf-8");
 
     const starInfo = frontmatter.stars != null ? `⭐ ${frontmatter.stars}` : "";
-    const readmeStatus = readme ? "📄 README ✓" : "📄 README ✗";
+    const readmeStatus = !section ? "手写介绍" : readme ? "📄 README ✓" : "保留上次 README";
     console.log(
       `✅ ${dir}/ — ${starInfo}  📅 ${frontmatter.lastPush}  🔤 ${frontmatter.language}  ${readmeStatus}`
     );

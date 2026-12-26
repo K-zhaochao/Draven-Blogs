@@ -4,7 +4,6 @@ import { websiteLink } from '../.vitepress/shared/links'
 import {
   DEFAULT_PROJECT_ORDER,
   githubLink,
-  PROJECT_CATEGORY_GROUPS,
   normalizeProjectCategory,
   type Project,
 } from '../.vitepress/shared/project'
@@ -49,11 +48,12 @@ function sanitizeProjectHtml(html?: string): string {
   })
 }
 
-export default createContentLoader('projects/*/index.md', {
+const loader = createContentLoader('projects/*/index.md', {
   render: true,
+  // 预览只带手写导读，仓库 README 留在项目详情页。
+  excerpt: '<!-- @sync-readme:start -->',
   transform(pages): Project[] {
-    const categories = PROJECT_CATEGORY_GROUPS.map(group => group.category)
-    return pages.map(({ url, frontmatter: fm, html }) => ({
+    return pages.filter(p => !p.frontmatter.draft).map(({ url, frontmatter: fm, html, excerpt }) => ({
       url,
       slug: url.split('/')[2],
       title: String(fm.title || '未命名项目'),
@@ -67,8 +67,10 @@ export default createContentLoader('projects/*/index.md', {
       websiteUrl: websiteLink(fm.websiteUrl),
       language: fm.language,
       order: Number(fm.order ?? DEFAULT_PROJECT_ORDER),
-      contentHtml: sanitizeProjectHtml(html),
-    })).sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category)
-      || a.order - b.order || a.title.localeCompare(b.title, 'zh-CN'))
+      contentHtml: sanitizeProjectHtml(excerpt || html),
+    })).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, 'zh-CN'))
   }
 })
+
+export declare const data: Project[]
+export default loader

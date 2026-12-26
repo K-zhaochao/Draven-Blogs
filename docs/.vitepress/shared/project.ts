@@ -1,8 +1,10 @@
 export const PROJECT_CATEGORY_GROUPS = [
-  { category: 'manual', text: '手搓 / 协作项目' },
-  { category: 'ai-vibe', text: 'AI Vibe Coding' },
+  { category: 'sites', text: '网站与应用' },
+  { category: 'tools', text: '开发与工具' },
+  { category: 'learning', text: '学习与题库' },
+  { category: 'backend', text: '后端实战' },
+  { category: 'guides', text: '专题指南' },
   { category: 'other', text: '其他项目' },
-  { category: 'demo', text: 'Demo' },
 ] as const
 
 export type ProjectCategory = typeof PROJECT_CATEGORY_GROUPS[number]['category']

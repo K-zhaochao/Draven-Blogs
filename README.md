@@ -36,7 +36,7 @@ Hi，我是 **[K-zhaochao](https://github.com/K-zhaochao)**，一名 24 级计�
 - 首页用 Git 中源文件的提交时间排序，支持浅色、深色和跟随系统三种主题。
 - 站内搜索支持中文词组和代码关键字。按 `Ctrl + K` 或 `⌘ + K` 打开，按 `Esc` 退出。
 - 笔记原图已整理成正文、表格、可播放的步骤和交互示例。浏览器只在点击「原图」时请求对应文件，按钮旁标出下载大小。
-- 项目支持分类、快速预览和独立详情页。博客按栏目列出文章，友链支持 RSS 和邮件申请。
+- [项目实战](https://matehub.top/projects/)按用途整理 GitHub 作品，可以搜项目名或技术栈，预览导读，再从详情页进入源码、在线体验或配套笔记。博客按栏目列出文章，友链支持 RSS 和邮件申请。
 - [订阅本站 RSS](https://matehub.top/feed.xml) 可以在阅读器里查看最近更新的 20 篇笔记和博客文章。
 
 ## 本地运行
@@ -72,7 +72,9 @@ npm run preview
 
 图片讲解由原图内容的 SHA-256 前 20 位匹配，同图在不同章节的副本共用讲解。新增或替换的图片没有匹配项时，页面只显示原图链接和大小，构建日志会提示待补写的页面。每条记录包含 `image`、`id` 和 `title`，按需填写 `text`、`table`、`steps`、`points` 或 `code`。复杂演示通过 `lab` 关联 Vue 组件。图解中的代码与配置只作教学说明，避免抄录密钥。
 
-目录页中 `@auto-index:start` 和 `@auto-index:end` 之间的内容由脚本生成。手写文字放在标记外。项目详情页的 `@sync-readme:start` 与 `@sync-readme:end` 同理。
+目录页中 `@auto-index:start` 和 `@auto-index:end` 之间的内容由脚本生成。手写文字放在标记外。
+
+项目实战只收录在 `docs/projects/` 下创建了详情页的作品。用 `github` 指定公开仓库，`category` 选择栏目，`order` 决定推荐顺序，前四个项目出现在首页。同步脚本更新收藏数、主要语言和最近推送日期。需要附上仓库文档时，在导读后单独写两行 HTML 注释，分别为 `<!-- @sync-readme:start -->` 和 `<!-- @sync-readme:end -->`。只替换这两行之间的内容，缺少网络连接时保留原有资料。
 
 ### 开发命令
 
@@ -81,7 +83,7 @@ npm run preview
 | `npm run dev:site` | 同步笔记并启动 VitePress |
 | `npm run dev` | 同步笔记，同时启动 TinaCMS 编辑器和 VitePress |
 | `npm run watch` | 监听源笔记和图片的新增、修改、重命名及删除 |
-| `npm run sync:projects` | 获取 GitHub 项目的状态和 README，保留手写部分 |
+| `npm run sync:projects` | 更新已收录的 GitHub 项目数据和带标记的 README 区块 |
 | `npm run sync` | 依次同步笔记和项目 |
 | `npm run check` | 类型检查、回归测试、站点及源笔记 Markdown 格式检查 |
 | `npm run lint:md` | 检查站点和源笔记。代码块内保留原有的 Tab 缩进 |

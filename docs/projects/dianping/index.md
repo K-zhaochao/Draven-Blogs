@@ -1,6 +1,6 @@
 ---
 title: 黑马点评
-category: manual
+category: backend
 github: K-zhaochao/dianping
 status: 进行中
 techStack:
@@ -8,15 +8,22 @@ techStack:
   - MyBatis-Plus
   - Redis
   - MySQL
-order: 2
+order: 8
 stars: 0
 lastPush: '2026-06-09'
 language: Java
-description: 用 Spring Boot 和 Redis 实践会话共享、缓存与优惠券秒杀。
+description: 把 Redis 放进短信登录和商铺查询流程，比较互斥锁与逻辑过期两种缓存重建方法。
 ---
 
 # 黑马点评
 
-基于 Spring Boot、Redis 和 MySQL 实现的黑马点评项目，用来练习 Redis 在实际业务中的应用。
+同一间热门商铺的缓存刚过期，突然来了许多查询，哪些请求该去查数据库？这是我在黑马点评里练习 Redis 时重点看的问题。
 
-[阅读黑马点评实战笔记](/notes/Redis/黑马点评/)
+## 两条代码路线
+
+- **登录和会话**。读[用户服务](https://github.com/K-zhaochao/dianping/blob/main/src/main/java/com/hmdp/service/impl/UserServiceImpl.java)里的 `sendCode` 和 `login`，跟着手机号、验证码和登录令牌，看它们各自用在什么地方。
+- **商铺查询**。从[商铺服务](https://github.com/K-zhaochao/dianping/blob/main/src/main/java/com/hmdp/service/impl/ShopServiceImpl.java)的 `queryById` 开始，对照 `queryWithMutex` 和 `queryWithLogicalExpire`。前者要处理没抢到锁的请求，后者要考虑旧数据还能提供多久。
+
+## 先观察现象，再回头读实现
+
+在[缓存基础](/notes/Redis/黑马点评/2.缓存基础.html)里调整两个线程的执行顺序，看看读线程稍晚一步回填时，数据库和缓存里的值是否还一致。优惠券秒杀等后续练习按章节收在[黑马点评实战笔记](/notes/Redis/黑马点评/)里。

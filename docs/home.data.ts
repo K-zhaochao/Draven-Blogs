@@ -17,12 +17,14 @@ const loader = createContentLoader(['notes/**/*.md', 'thoughts/**/*.md', 'projec
       return { url, title, group, category, date }
     })
     // 首页只传递项目摘要，避免把所有项目的 README 一并打包。
-    const projects = pages.filter(page => page.url.startsWith('/projects/') && !page.frontmatter.draft)
+    const catalog = pages.filter(page => page.url.startsWith('/projects/') && !page.frontmatter.draft)
+    const projects = catalog
       .sort((a, b) => (a.frontmatter.order ?? DEFAULT_PROJECT_ORDER) - (b.frontmatter.order ?? DEFAULT_PROJECT_ORDER))
+      .slice(0, 4)
       .map(({ url, frontmatter: fm }) => ({
-        url, title: fm.title, description: fm.description, language: fm.language, status: fm.status
+        url, title: fm.title, language: fm.language, status: fm.status
       }))
-    return { categories, recent, projects }
+    return { categories, recent, projects, projectCount: catalog.length }
   }
 })
 

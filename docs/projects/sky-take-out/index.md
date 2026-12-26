@@ -1,6 +1,6 @@
 ---
 title: 苍穹外卖
-category: manual
+category: backend
 github: K-zhaochao/sky-take-out
 status: 已完成
 techStack:
@@ -9,16 +9,19 @@ techStack:
   - Redis
   - MySQL
   - 微信小程序
-order: 1
+order: 4
 stars: 1
 lastPush: '2026-05-26'
 language: Java
-description: 基于 Spring Boot 的点餐系统，包含商家管理后台和用户端微信小程序。
+description: 跟着课程完成一套点餐系统，从小程序购物车和下单，到商家后台的订单管理和营业额报表。
 ---
 
 # 苍穹外卖 (Sky Take-Out)
 
-这是我跟随课程完成的点餐系统。[阅读苍穹外卖实战笔记](/notes/苍穹外卖/)
+这是我跟随课程完成的点餐系统。可以从[苍穹外卖实战笔记](/notes/苍穹外卖/)按顺序学习，也可以挑一笔订单，沿着它从购物车走到报表。
+
+- **加一份菜**。在[购物车笔记](/notes/苍穹外卖/8.缓存商品&购物车.html)试着增减数量，对照[购物车服务](https://github.com/K-zhaochao/sky-take-out/blob/main/sky-server/src/main/java/com/sky/service/impl/ShoppingCartServiceImpl.java)看同一道菜什么时候合并。
+- **看这一天的营收**。切换[图形报表](/notes/苍穹外卖/13.数据统计-图形报表.html)里的日期，再看[统计服务](https://github.com/K-zhaochao/sky-take-out/blob/main/sky-server/src/main/java/com/sky/service/impl/ReportServiceImpl.java)怎样把订单汇总成图表需要的数据。
 
 <!-- @sync-readme:start -->
 

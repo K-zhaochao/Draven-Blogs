@@ -32,7 +32,7 @@ I write my notes in Obsidian and keep project examples alongside the problems th
 - Git history on the source files determines the update dates. The theme can follow the system or use a saved light or dark preference.
 - Local search accepts Chinese phrases and code terms. Use `Ctrl + K` or `⌘ + K` to open search and `Esc` to close it.
 - Illustrated notes include searchable text, tables, step players and interactive examples. The original image is requested only when a reader activates its link. The link shows the file size.
-- Projects have category filters, previews and permanent pages. Blog entries appear in their sections automatically. Friend links can include an RSS feed.
+- [Projects](https://matehub.top/projects/) are grouped by purpose. Search by name or technology, preview a guide, then open the source, live site or related notes. Blog entries appear in their sections automatically. Friend links can include an RSS feed.
 - [Subscribe to the site feed](https://matehub.top/feed.xml) for the 20 most recently updated notes and blog posts.
 
 ## Run locally
@@ -68,7 +68,9 @@ npm run preview
 
 An explanation matches the first 20 hex characters of the image’s SHA-256 digest. Duplicates reuse the explanation. New or changed files without a match show a size-labelled link and a build warning. Records use `image`, `id`, `title` and at least one of `text`, `table`, `steps`, `points` and `code`. The optional `lab` key activates a Vue exercise. Keep real credentials out of examples.
 
-On directory pages the script manages the text between `@auto-index:start` and `@auto-index:end`. Keep handwritten content outside that region. The same principle applies to the project markers `@sync-readme:start` and `@sync-readme:end`.
+On directory pages the script manages the text between `@auto-index:start` and `@auto-index:end`. Keep handwritten content outside that region.
+
+Only projects with a page under `docs/projects/` appear in the catalog. Set `github` to the public repository, choose a `category`, and use `order` to rank projects. The first four appear on the homepage. Sync refreshes stars, primary language and the last push date. To include the repository README, put `<!-- @sync-readme:start -->` and `<!-- @sync-readme:end -->` on separate lines after the introduction. Sync replaces only the marked section and keeps previous data when offline.
 
 ### Commands
 

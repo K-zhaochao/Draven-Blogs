@@ -1,5 +1,17 @@
 // tina/config.ts
 import { defineConfig } from "tinacms";
+
+// docs/.vitepress/shared/project.ts
+var PROJECT_CATEGORY_GROUPS = [
+  { category: "sites", text: "\u7F51\u7AD9\u4E0E\u5E94\u7528" },
+  { category: "tools", text: "\u5F00\u53D1\u4E0E\u5DE5\u5177" },
+  { category: "learning", text: "\u5B66\u4E60\u4E0E\u9898\u5E93" },
+  { category: "backend", text: "\u540E\u7AEF\u5B9E\u6218" },
+  { category: "guides", text: "\u4E13\u9898\u6307\u5357" },
+  { category: "other", text: "\u5176\u4ED6\u9879\u76EE" }
+];
+
+// tina/config.ts
 var config_default = defineConfig({
   clientId: process.env.TINA_CLIENT_ID,
   token: process.env.TINA_TOKEN,
@@ -87,12 +99,7 @@ var config_default = defineConfig({
             type: "string",
             name: "category",
             label: "\u9879\u76EE\u7C7B\u578B",
-            options: [
-              { label: "\u624B\u6413/\u534F\u52A9\u9879\u76EE", value: "manual" },
-              { label: "AI Vibe Coding \u9879\u76EE", value: "ai-vibe" },
-              { label: "\u5176\u4ED6\u9879\u76EE", value: "other" },
-              { label: "Demo", value: "demo" }
-            ],
+            options: PROJECT_CATEGORY_GROUPS.map(({ category, text }) => ({ label: text, value: category })),
             required: true
           },
           {
